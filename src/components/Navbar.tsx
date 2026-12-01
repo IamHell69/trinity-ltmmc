@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, RotateCcw, X } from 'lucide-react';
+
+interface NavbarProps {
+  visible: boolean;
+  onReplayIntro?: () => void;
+}
+
+const NAV_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'Events', to: '/events' },
+  { label: 'Workshops', to: '/workshops' },
+  { label: 'TEDx', to: '/tedx' },
+  { label: 'About', to: '/about' },
+];
+
+export function Navbar({ visible, onReplayIntro }: NavbarProps) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleReplay = () => {
+    setMobileOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/');
+    }
+    onReplayIntro?.();
+  };
+
+  return (
+    <>
+      <header className={`trinity-nav ${visible ? '' : 'trinity-nav--hidden'}`}>
+        <Link
+          to="/"
+          className="trinity-nav__brand"
+          onClick={() => setMobileOpen(false)}
+        >
+          <span className="trinity-nav__sigil" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M2 12h4l2.5-6.5L12 19l3-10 2 3h5"
+                stroke="#f3d57a"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+          <span>
+            <span className="trinity-nav__title">TRINITY</span>
+            <span className="trinity-nav__sub">LTMMC · SION</span>
+          </span>
+        </Link>
+
+        <nav className="trinity-nav__links" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => {
+            const active =
+              item.to === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`trinity-nav__link ${active ? 'trinity-nav__link--active' : ''}`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="trinity-nav__actions">
+          {onReplayIntro && (
+            <button
+              type="button"
+              className="trinity-nav__replay"
+              onClick={handleReplay}
+              title="Replay ECG & Skull Intro"
+            >
+              <RotateCcw size={13} />
+              <span className="trinity-nav__replay-text">Replay Intro</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="trinity-nav__menu-btn"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </header>
+
+      {mobileOpen && visible && (
+        <div className="trinity-mobile-drawer" role="dialog" aria-label="Mobile menu">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setMobileOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+          {onReplayIntro && (
+            <button type="button" onClick={handleReplay}>
+              Replay Intro
+            </button>
+          )}
+        </div>
+      )}
+    </>
+  );
+}

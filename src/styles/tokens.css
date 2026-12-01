@@ -1,0 +1,46 @@
+:root {
+  /* Obsidian & Surgical Gold Palette */
+  --bg-void: #040404;
+  --bg-obsidian: #090807;
+  --bg-surface: #12100d;
+  --bg-elevated: #191611;
+  --bg-glass: rgba(14, 12, 9, 0.78);
+
+  --ink-primary: #f4efe6;
+  --ink-secondary: #b4ab9a;
+  --ink-muted: #766e61;
+
+  --gold-pure: #d4af37;
+  --gold-luminous: #f3d57a;
+  --gold-bronze: #8e7022;
+  --gold-hairline: rgba(212, 175, 55, 0.24);
+  --gold-glow: rgba(212, 175, 55, 0.14);
+
+  --line-subtle: rgba(244, 239, 230, 0.1);
+  --line-strong: rgba(244, 239, 230, 0.2);
+
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.7rem, 0.65rem + 0.2vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.8rem + 0.2vw, 0.94rem);
+  --text-base: clamp(0.98rem, 0.94rem + 0.22vw, 1.08rem);
+  --text-lg: clamp(1.18rem, 1.08rem + 0.5vw, 1.45rem);
+  --text-xl: clamp(1.55rem, 1.3rem + 1.1vw, 2.25rem);
+  --text-2xl: clamp(2.1rem, 1.65rem + 2.2vw, 3.6rem);
+  --text-hero: clamp(2.6rem, 1.9rem + 3.4vw, 5.2rem);
+
+  /* Layout & Rhythm */
+  --nav-height: 72px;
+  --container-max: 1120px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --radius-sharp: 2px;
+  --radius-plate: 4px;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
