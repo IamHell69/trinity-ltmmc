@@ -28,9 +28,15 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
     onReplayIntro?.();
   };
 
+  const isTedx = location.pathname.startsWith('/tedx');
+
   return (
     <>
-      <header className={`trinity-nav ${visible ? '' : 'trinity-nav--hidden'}`}>
+      <header
+        className={`trinity-nav ${visible ? '' : 'trinity-nav--hidden'} ${
+          isTedx ? 'trinity-nav--tedx' : ''
+        }`}
+      >
         <Link
           to="/"
           className="trinity-nav__brand"
