@@ -54,6 +54,13 @@ export function TedxPage() {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
+    const onOverlayLock = (e: Event) => {
+      const detail = (e as CustomEvent<{ locked?: boolean }>).detail;
+      if (detail?.locked) lenis.stop();
+      else lenis.start();
+    };
+    window.addEventListener('trinity:overlay-lock', onOverlayLock);
+
     const ctx = gsap.context(() => {
       // Master scroll progress tracker across the entire page
       ScrollTrigger.create({
@@ -203,6 +210,7 @@ export function TedxPage() {
     }, root);
 
     return () => {
+      window.removeEventListener('trinity:overlay-lock', onOverlayLock);
       ctx.revert();
       gsap.ticker.remove(tickerFn);
       lenis.destroy();

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, RotateCcw, X } from 'lucide-react';
+import { preloadWorld } from '../utils/routeLoaders';
 
 interface NavbarProps {
   visible: boolean;
@@ -19,6 +20,41 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const wasMobileOpenRef = useRef(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (mobileOpen && visible) {
+      wasMobileOpenRef.current = true;
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      window.dispatchEvent(new CustomEvent('trinity:overlay-lock', { detail: { locked: true } }));
+
+      const firstLink = drawerRef.current?.querySelector<HTMLElement>('a, button');
+      window.setTimeout(() => firstLink?.focus(), 0);
+
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setMobileOpen(false);
+      };
+      window.addEventListener('keydown', onKey);
+      return () => {
+        window.removeEventListener('keydown', onKey);
+        document.body.style.overflow = prevOverflow;
+        window.dispatchEvent(new CustomEvent('trinity:overlay-lock', { detail: { locked: false } }));
+      };
+    }
+
+    if (wasMobileOpenRef.current) {
+      wasMobileOpenRef.current = false;
+      menuBtnRef.current?.focus();
+    }
+    return undefined;
+  }, [mobileOpen, visible]);
 
   const handleReplay = () => {
     setMobileOpen(false);
@@ -77,6 +113,8 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
               <Link
                 key={item.to}
                 to={item.to}
+                onMouseEnter={() => preloadWorld(item.to)}
+                onFocus={() => preloadWorld(item.to)}
                 className={`trinity-nav__link ${active ? 'trinity-nav__link--active' : ''}`}
               >
                 {item.label}
@@ -98,6 +136,7 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
             </button>
           )}
           <button
+            ref={menuBtnRef}
             type="button"
             className="trinity-nav__menu-btn"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -111,8 +150,10 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
 
       {mobileOpen && visible && (
         <div
+          ref={drawerRef}
           className={`trinity-mobile-drawer ${isAtlas ? 'trinity-mobile-drawer--atlas' : ''}`}
           role="dialog"
+          aria-modal="true"
           aria-label="Mobile menu"
         >
           {NAV_ITEMS.map((item) => (

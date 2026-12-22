@@ -7,14 +7,15 @@ import {
   SCHEDULE_DAYS,
   SUBMISSION_STANDARDS,
   WORKSHOPS_DATA,
+  type WorkshopEntry,
 } from '../data/trinityData';
 import {
-  AtlsExhibitVisual,
-  EcgExhibitVisual,
-  EfastExhibitVisual,
-  EscapeFolioVisual,
-  ManuscriptFlipVisual,
-  SuturingExhibitVisual,
+  AtlsExhibitComposition,
+  ClinicExhibitComposition,
+  EcgExhibitComposition,
+  EfastExhibitComposition,
+  EscapeExhibitComposition,
+  SuturingExhibitComposition,
 } from '../components/atlas/AtlasExhibits';
 import { RegistrationDrawer } from '../components/RegistrationDrawer';
 import '../styles/atlas.css';
@@ -129,20 +130,24 @@ export function WorkshopsPage() {
     };
   }, []);
 
-  const renderInteractiveExhibit = (slugKey: string) => {
-    switch (slugKey) {
+  const renderInteractiveExhibit = (w: WorkshopEntry) => {
+    const onReg = () => {
+      setRegCode(w.code);
+      setRegOpen(true);
+    };
+    switch (w.slug) {
       case 'code-red-atls':
-        return <AtlsExhibitVisual />;
+        return <AtlsExhibitComposition workshop={w} onRegister={onReg} />;
       case 'microsurgical-suturing':
-        return <SuturingExhibitVisual />;
+        return <SuturingExhibitComposition workshop={w} onRegister={onReg} />;
       case 'ecg-arrhythmia-mastery':
-        return <EcgExhibitVisual />;
+        return <EcgExhibitComposition workshop={w} onRegister={onReg} />;
       case 'efast-ultrasound':
-        return <EfastExhibitVisual />;
+        return <EfastExhibitComposition workshop={w} onRegister={onReg} />;
       case 'medical-escape-room':
-        return <EscapeFolioVisual />;
+        return <EscapeExhibitComposition workshop={w} onRegister={onReg} />;
       case 'abstract-prep-clinic':
-        return <ManuscriptFlipVisual />;
+        return <ClinicExhibitComposition workshop={w} onRegister={onReg} />;
       default:
         return null;
     }
@@ -252,28 +257,7 @@ export function WorkshopsPage() {
                 </div>
               </div>
 
-              <div className="atlas-exhibit__grid">
-                <div>
-                  <p className="atlas-exhibit__copy">{w.description}</p>
-                  <ul className="atlas-exhibit__points">
-                    {w.highlights.map((hl) => (
-                      <li key={hl}>{hl}</li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    className="atlas-btn-primary"
-                    onClick={() => {
-                      setRegCode(w.code);
-                      setRegOpen(true);
-                    }}
-                  >
-                    Register for {w.code}
-                  </button>
-                </div>
-
-                <div>{renderInteractiveExhibit(w.slug)}</div>
-              </div>
+              <div>{renderInteractiveExhibit(w)}</div>
             </section>
           ))}
 
