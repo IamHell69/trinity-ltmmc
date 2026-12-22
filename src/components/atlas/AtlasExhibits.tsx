@@ -282,8 +282,8 @@ export function EcgExhibitComposition({
       }
 
       ctx.clearRect(0, 0, cw, ch);
-      const midY = ch * 0.62;
-      const amp = ch * 0.38;
+      const midY = ch * 0.72;
+      const amp = ch * 0.3;
 
       ctx.beginPath();
       const step = Math.max(2, Math.floor(cw / 420));

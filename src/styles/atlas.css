@@ -283,8 +283,9 @@ header.trinity-nav.trinity-nav--atlas {
 }
 
 .atlas-exhibit {
-  padding: clamp(3rem, 6vh, 5rem) 0;
+  padding: clamp(2.75rem, 5.5vh, 4.5rem) 0;
   border-bottom: 1px solid #d9dfdc;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
 
 .atlas-exhibit__head {
@@ -540,10 +541,10 @@ header.trinity-nav.trinity-nav--atlas {
 
 .ecg-panoramic-hero {
   position: relative;
-  min-height: 240px;
+  min-height: 265px;
   display: flex;
-  align-items: center;
-  padding: 2rem clamp(1rem, 3vw, 2.25rem);
+  align-items: flex-start;
+  padding: 1.35rem clamp(1rem, 3vw, 2.25rem) 7.5rem;
   border-top: 1px solid #c9d2ce;
   border-bottom: 1px solid #c9d2ce;
   background-color: #f1f0ea;

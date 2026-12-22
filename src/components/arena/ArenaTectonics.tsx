@@ -16,6 +16,9 @@ export function ArenaTectonics({ event }: ArenaTectonicsProps) {
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
@@ -25,7 +28,7 @@ export function ArenaTectonics({ event }: ArenaTectonicsProps) {
   const resetTilt = () => setTilt({ x: 0, y: 0 });
 
   const rigStyle = {
-    transform: `perspective(1000px) rotateX(${-tilt.y * 3.5}deg) rotateY(${tilt.x * 4.5}deg)`,
+    transform: `perspective(1100px) rotateX(${-tilt.y * 2.2}deg) rotateY(${tilt.x * 2.6}deg)`,
   };
 
   const renderArchitecture = () => {
