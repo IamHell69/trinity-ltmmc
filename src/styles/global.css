@@ -1225,3 +1225,228 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* ======================================================
+   SHARED REGISTRATION DRAWER (ARENA & LIVING ATLAS)
+   ====================================================== */
+
+.reg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(5, 7, 10, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reg-drawer {
+  width: min(540px, 100vw);
+  height: 100%;
+  overflow-y: auto;
+  padding: 2rem clamp(1.25rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reg-drawer--arena {
+  background: #10131c;
+  color: #eeece5;
+  border-left: 1px solid rgba(238, 236, 229, 0.14);
+}
+
+.reg-drawer--atlas {
+  background: #f1f0ea;
+  color: #202522;
+  border-left: 1px solid #c9d2ce;
+}
+
+.reg-drawer__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.reg-drawer__badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  padding: 0.25rem 0.55rem;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.reg-drawer--arena .reg-drawer__badge {
+  background: #233fe8;
+  color: #ffffff;
+}
+
+.reg-drawer--atlas .reg-drawer__badge {
+  background: #e65b3c;
+  color: #ffffff;
+}
+
+.reg-drawer__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.reg-drawer__close {
+  padding: 0.45rem;
+  border: 1px solid currentColor;
+  opacity: 0.7;
+  border-radius: 2px;
+}
+
+.reg-drawer__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  border-radius: 2px;
+}
+
+.reg-drawer--arena .reg-drawer__notice {
+  background: rgba(35, 63, 232, 0.16);
+  color: #eeece5;
+}
+
+.reg-drawer--atlas .reg-drawer__notice {
+  background: #eae9e1;
+  color: #173c36;
+  border-left: 2px solid #e65b3c;
+}
+
+.reg-drawer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.reg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.reg-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.reg-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.reg-input {
+  padding: 0.72rem 0.85rem;
+  font-size: 0.92rem;
+  border-radius: 2px;
+  border: 1px solid rgba(163, 169, 184, 0.35);
+  background: transparent;
+  color: inherit;
+}
+
+.reg-drawer--atlas .reg-input {
+  border-color: #c9d2ce;
+  background: #ffffff;
+}
+
+.reg-drawer--arena .reg-input option {
+  background: #10131c;
+  color: #eeece5;
+}
+
+.reg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.reg-chip {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.74rem;
+  border: 1px solid rgba(163, 169, 184, 0.35);
+  border-radius: 2px;
+  text-align: left;
+}
+
+.reg-drawer--arena .reg-chip--active {
+  background: #233fe8;
+  border-color: #233fe8;
+  color: #ffffff;
+}
+
+.reg-drawer--atlas .reg-chip--active {
+  background: #173c36;
+  border-color: #173c36;
+  color: #f1f0ea;
+}
+
+.reg-drawer__footer {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(163, 169, 184, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.reg-fee-placeholder {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+}
+
+.reg-drawer__submit {
+  width: 100%;
+  padding: 0.92rem 1.25rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.reg-drawer--arena .reg-drawer__submit {
+  background: #233fe8;
+  color: #ffffff;
+}
+
+.reg-drawer--atlas .reg-drawer__submit {
+  background: #173c36;
+  color: #f1f0ea;
+}
+
+.reg-drawer__preview-done {
+  padding: 1.5rem;
+  border: 1px solid currentColor;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.reg-drawer__subnote {
+  font-size: 0.84rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .reg-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -34,7 +34,7 @@ export const PORTAL_TRACKS: PortalTrack[] = [
     route: '/workshops',
     summary:
       'Hands-on trauma simulation suites, microsurgical suturing labs, escape-room triage, and academic abstract clinics.',
-    meta: 'Clinical & Academic Labs',
+    meta: '6 Interactive Exhibits',
   },
   {
     id: 'tedx',
@@ -52,14 +52,33 @@ export type EventCategory =
   | 'Debate & Panel'
   | 'Interactive & MUN';
 
+export type TectonicArchetype =
+  | 'podium'
+  | 'lattice'
+  | 'assembly'
+  | 'gateways'
+  | 'tribunes'
+  | 'chamber'
+  | 'matrix'
+  | 'manuscript'
+  | 'gallery'
+  | 'evidence'
+  | 'modular'
+  | 'vault';
+
 export interface EventEntry {
   code: string;
+  slug: string;
+  index: string;
   category: EventCategory;
+  tectonic: TectonicArchetype;
+  tectonicLabel: string;
   title: string;
   division: string;
   description: string;
   venue: string;
   schedule: string;
+  dayTag: 'Day 01 · 4 Feb' | 'Day 02 · 5 Feb' | 'Day 03 · 6 Feb' | 'TBA';
   eligibility: string;
   teamSize: string;
   deadline?: string;
@@ -70,13 +89,18 @@ export interface EventEntry {
 export const EVENTS_DATA: EventEntry[] = [
   {
     code: 'EVT-01',
+    slug: 'symposium',
+    index: '01',
     category: 'Presentations',
+    tectonic: 'podium',
+    tectonicLabel: 'Monumental Podium · 20:00 + 05:00 · Anonymity Lock',
     title: 'Symposium',
     division: 'UG, Interns & Post-Interns',
     description:
-      'Flagship multi-speaker medical symposium where teams present original medically relevant clinical, paraclinical, laboratory, or community research with strict anonymity.',
+      'Flagship multi-speaker medical symposium where teams present original medically relevant clinical, paraclinical, laboratory, or community research under strict anonymity.',
     venue: 'Auditorium (Slot 1 & Slot 2)',
     schedule: 'Day 01 · 4 Feb 2027 · 8:00–11:00 & 14:00–17:00',
+    dayTag: 'Day 01 · 4 Feb',
     eligibility: 'UG students, interns & post-interns with valid college ID at registration confirmation',
     teamSize: '8–12 members (up to 6 speakers)',
     rules: [
@@ -98,13 +122,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-02',
+    slug: 'syntax',
+    index: '02',
     category: 'Quizzes',
+    tectonic: 'lattice',
+    tectonicLabel: 'Interlocking Research Lattice · Methodology & Biostatistics',
     title: 'Syntax — Research Quiz',
     division: 'UG Batches 2022–2026',
     description:
       'High-speed analytical quiz testing Research Methodology and Biostatistics across two offline elimination stages.',
     venue: 'PLT',
     schedule: 'Day 01 · 4 Feb 2027 · Screening 8:00–9:00 · Final 14:00–16:00',
+    dayTag: 'Day 01 · 4 Feb',
     eligibility: 'UG students only (batches 2022, 2023, 2024, 2025, and 2026)',
     teamSize: '2 members from the same institution',
     rules: [
@@ -117,13 +146,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-03',
+    slug: 'glenmark-panel-discussion',
+    index: '03',
     category: 'Debate & Panel',
+    tectonic: 'assembly',
+    tectonicLabel: 'Converging Assembly · 1,000-Word Abstract Selection',
     title: 'Glenmark Panel Discussion',
     division: 'UG, Interns & Post-Interns',
     description:
       'Individual academic panel discussion selected through rigorous long-form abstract evaluation.',
     venue: 'Auditorium',
     schedule: 'Day 01 · 4 Feb 2027 · 11:00–13:00',
+    dayTag: 'Day 01 · 4 Feb',
     eligibility: 'Undergraduate students, interns, and post-interns only',
     teamSize: 'Individual entries only',
     deadline: '20/01/2027',
@@ -139,13 +173,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-04',
+    slug: 'incepto',
+    index: '04',
     category: 'Quizzes',
+    tectonic: 'gateways',
+    tectonicLabel: 'Sequential Gateways · Online 22 Jan → PLT → Auditorium',
     title: 'Incepto — Pre & Para-Clinical Quiz',
     division: 'UG & 2021 Intern Batch',
     description:
       'Foundational medical sciences quiz spanning 1st & 2nd year MBBS disciplines across online and offline stages.',
     venue: 'Screening: PLT · Final: Auditorium',
     schedule: 'Online Screen: 22 Jan 2027 · Day 02 (5 Feb 2027): Screen 8:00–9:00 · Final 14:00–17:00',
+    dayTag: 'Day 02 · 5 Feb',
     eligibility: 'UG medical students & interns (2021 batch, max 1 intern per team); at least 1 student from 2024/2025 batch',
     teamSize: '3 members from the same college',
     deadline: '22/01/2027 (Online Screening)',
@@ -158,13 +197,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-05',
+    slug: 'genxys',
+    index: '05',
     category: 'Debate & Panel',
+    tectonic: 'tribunes',
+    tectonicLabel: 'Opposing Tribunes · FOR (#233FE8) vs AGAINST (#EEECE5)',
     title: 'Genxys — Doctor–Student Debate',
     division: 'UG, Interns & Post-Interns',
     description:
       'Structured medical dialectic debating contemporary healthcare controversies FOR or AGAINST the motion.',
     venue: 'Auditorium',
     schedule: 'Day 02 · 5 Feb 2027 · 11:00–13:00',
+    dayTag: 'Day 02 · 5 Feb',
     eligibility: 'Undergraduate students, interns, and post-interns only',
     teamSize: 'Individual entries only',
     deadline: '20/01/2027',
@@ -180,13 +224,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-06',
+    slug: 'mun',
+    index: '06',
     category: 'Interactive & MUN',
+    tectonic: 'chamber',
+    tectonicLabel: 'Deliberative Chamber · Full-Day Diplomatic Session',
     title: 'MUN — Model United Nations',
     division: 'Inter-Collegiate',
     description:
       'Full-day diplomatic & global health policy simulation debating international healthcare mandates.',
     venue: 'PLT',
     schedule: 'Day 02 · 5 Feb 2027 · 10:00–17:00',
+    dayTag: 'Day 02 · 5 Feb',
     eligibility: 'Inter-collegiate delegates',
     teamSize: 'Individual / Delegation (details forthcoming)',
     rules: [
@@ -196,13 +245,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-07',
+    slug: 'diagknows',
+    index: '07',
     category: 'Quizzes',
+    tectonic: 'matrix',
+    tectonicLabel: 'Diagnostic Matrix · All 19 MBBS Subjects',
     title: 'Diagknows — Clinical Quiz',
     division: 'UG & 2021 Intern Batch',
     description:
       'Comprehensive diagnostic championship covering all 19 MBBS subjects, culminating on the Auditorium stage.',
     venue: 'Screening: PLT · Final: Auditorium',
     schedule: 'Day 03 · 6 Feb 2027 · Screening 8:00–9:00 · Final 14:00–17:00',
+    dayTag: 'Day 03 · 6 Feb',
     eligibility: 'UG students & 2021 intern batch; at least 1 member from 3rd minor (2024) and/or 3rd major (2022 or 2023)',
     teamSize: '3 members from the same institution',
     rules: [
@@ -214,13 +268,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-08',
+    slug: 'paper-presentation',
+    index: '08',
     category: 'Presentations',
+    tectonic: 'manuscript',
+    tectonicLabel: 'Layered Manuscript Planes · UG & PG Divisions',
     title: 'Paper Presentation (UG & PG)',
     division: 'UG & PG Tracks',
     description:
       'Original research paper presentations adjudicated separately across Undergraduate and Postgraduate medical tracks.',
     venue: 'PLT',
     schedule: 'Day 03 · 6 Feb 2027 · 9:00–12:00',
+    dayTag: 'Day 03 · 6 Feb',
     eligibility: 'Separate UG and PG categories',
     teamSize: 'Individual / Co-author rules per track',
     rules: [
@@ -230,13 +289,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-09',
+    slug: 'poster-presentation',
+    index: '09',
     category: 'Presentations',
+    tectonic: 'gallery',
+    tectonicLabel: 'Exhibition Gallery Elevation · UG & PG Visual Boards',
     title: 'Poster Presentation (UG & PG)',
     division: 'UG & PG Tracks',
     description:
       'Visual scientific poster exhibition across clinical and basic sciences for Undergraduate and Postgraduate scholars.',
     venue: 'Exhibition Hall / Additional Venue',
     schedule: 'Day 03 · 6 Feb 2027 · 8:00–11:00',
+    dayTag: 'Day 03 · 6 Feb',
     eligibility: 'Separate UG and PG categories',
     teamSize: 'Individual / Co-author rules per track',
     rules: [
@@ -246,13 +310,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-10',
+    slug: 'case-presentation',
+    index: '10',
     category: 'Presentations',
+    tectonic: 'evidence',
+    tectonicLabel: 'Clinical Evidence Chamber · Bedside Case Defense',
     title: 'Case Presentation (UG & PG)',
     division: 'UG & PG Tracks',
     description:
       'Rare and instructive clinical case reports presented before senior diagnostic faculty across UG and PG divisions.',
     venue: 'Auditorium',
     schedule: 'Day 03 · 6 Feb 2027 · 8:00–12:00',
+    dayTag: 'Day 03 · 6 Feb',
     eligibility: 'Separate UG and PG categories',
     teamSize: 'Individual / Case team per division',
     rules: [
@@ -262,13 +331,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-11',
+    slug: 'medinova',
+    index: '11',
     category: 'Interactive & MUN',
+    tectonic: 'modular',
+    tectonicLabel: 'Expanding Modular Structure · Healthcare Innovation',
     title: 'Medinova',
     division: 'Inter-Collegiate',
     description:
       'Medical innovation, healthcare ideation, and clinical problem-solving showcase on the final afternoon.',
     venue: 'PLT',
     schedule: 'Day 03 · 6 Feb 2027 · 14:00–17:00',
+    dayTag: 'Day 03 · 6 Feb',
     eligibility: 'Undergraduate & medical innovators',
     teamSize: 'Team rules forthcoming',
     rules: [
@@ -278,13 +352,18 @@ export const EVENTS_DATA: EventEntry[] = [
   },
   {
     code: 'EVT-12',
+    slug: 'medical-escape-room',
+    index: '12',
     category: 'Interactive & MUN',
+    tectonic: 'vault',
+    tectonicLabel: 'Sealed Architectural Vault · Timed Clinical Triage',
     title: 'The Medical Escape Room',
     division: 'Interactive Challenge',
     description:
       'Time-pressured clinical mystery challenge combining bedside diagnostic clues, physiology puzzles, and rapid team triage.',
     venue: 'LTMMC Campus (Venue TBA)',
     schedule: 'TRINITY 2027 · Schedule TBA',
+    dayTag: 'TBA',
     eligibility: 'Medical students',
     teamSize: 'Team details forthcoming',
     rules: [
@@ -345,6 +424,8 @@ export const SCHEDULE_DAYS: ScheduleSlot[] = [
 
 export interface WorkshopEntry {
   code: string;
+  slug: string;
+  plateNumber: string;
   category: string;
   title: string;
   description: string;
@@ -356,6 +437,8 @@ export interface WorkshopEntry {
 export const WORKSHOPS_DATA: WorkshopEntry[] = [
   {
     code: 'WRK-01',
+    slug: 'code-red-atls',
+    plateNumber: 'PLATE I',
     category: 'Emergency & Trauma',
     title: 'Code Red: ATLS Trauma Triage',
     description:
@@ -363,12 +446,14 @@ export const WORKSHOPS_DATA: WorkshopEntry[] = [
     venue: 'Sion Trauma Simulation Suite',
     schedule: 'Day 01 · 4 Feb 2027',
     highlights: [
-      'Primary survey & golden-hour airway drills',
-      'Shock resuscitation & haemorrhage control',
+      'A–B–C–D–E primary survey & golden-hour airway drills',
+      'Haemorrhage control & shock resuscitation protocols',
     ],
   },
   {
     code: 'WRK-02',
+    slug: 'microsurgical-suturing',
+    plateNumber: 'PLATE II',
     category: 'Surgical Craft',
     title: 'Microsurgical Knot & Suturing Lab',
     description:
@@ -376,25 +461,29 @@ export const WORKSHOPS_DATA: WorkshopEntry[] = [
     venue: 'Skill Lab Block B',
     schedule: 'Day 02 · 5 Feb 2027',
     highlights: [
-      'Simple interrupted, mattress & subcuticular suturing',
-      'Instrument tie & microsurgical tissue handling',
+      'Simple interrupted, mattress & subcuticular closure',
+      'Instrument knot-tying & fine tissue approximation',
     ],
   },
   {
     code: 'WRK-03',
+    slug: 'ecg-arrhythmia-mastery',
+    plateNumber: 'PLATE III',
     category: 'Cardiology',
     title: '12-Lead ECG & Arrhythmia Mastery',
     description:
-      'Systematic axis interpretation, ischemic localization, and acute lethal rhythm recognition on real case strips.',
+      'Systematic axis interpretation, ischemic localization, and acute lethal rhythm recognition on real clinical strips.',
     venue: 'Lecture Theatre II',
     schedule: 'Day 02 · 5 Feb 2027',
     highlights: [
-      'Acute STEMI territory localization',
-      'Tachyarrhythmia & heart block emergency algorithms',
+      'Acute Anterior STEMI & posterior territory recognition',
+      'VTach, Complete Heart Block & emergency algorithms',
     ],
   },
   {
     code: 'WRK-04',
+    slug: 'efast-ultrasound',
+    plateNumber: 'PLATE IV',
     category: 'Point-of-Care',
     title: 'eFAST & Bedside Ultrasound',
     description:
@@ -402,25 +491,29 @@ export const WORKSHOPS_DATA: WorkshopEntry[] = [
     venue: 'Radiology Seminar Room',
     schedule: 'Day 03 · 6 Feb 2027',
     highlights: [
-      'Pericardial, Morison pouch & pelvic windows',
-      'Pneumothorax lung-sliding evaluation',
+      'Pericardial, Morison’s pouch, splenorenal & pelvic windows',
+      'Pneumothorax lung-sliding schematic assessment',
     ],
   },
   {
     code: 'WRK-05',
+    slug: 'medical-escape-room',
+    plateNumber: 'PLATE V',
     category: 'Interactive Clinical Lab',
     title: 'The Medical Escape Room',
     description:
-      'Immersive diagnostic simulation where teams crack clinical riddles, lab panels, and emergency interventions against the clock.',
+      'Sealed diagnostic case folio where teams crack physiological clues, lab panels, and emergency interventions against the clock.',
     venue: 'LTMMC Campus (Venue TBA)',
     schedule: 'TRINITY 2027 · Dates TBA',
     highlights: [
-      'Team-based bedside diagnostic reasoning',
+      'Time-boxed bedside diagnostic reasoning',
       'Cross-disciplinary clinical puzzle stations',
     ],
   },
   {
     code: 'WRK-06',
+    slug: 'abstract-prep-clinic',
+    plateNumber: 'PLATE VI',
     category: 'Research & Academic Clinic',
     title: 'Abstract, Paper & Symposium Prep Clinic',
     description:
@@ -428,7 +521,7 @@ export const WORKSHOPS_DATA: WorkshopEntry[] = [
     venue: 'Research & Biostatistics Desk',
     schedule: 'Submission Deadline · 20 Jan 2027',
     highlights: [
-      'Vancouver referencing & IMRAD structuring (500 / 1,000 word limits)',
+      'IMRAD structure & Vancouver [1] referencing (500 / 1,000 word limits)',
       'Strict anonymity & IEC approval compliance for Symposium',
     ],
   },

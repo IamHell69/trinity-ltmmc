@@ -1,0 +1,822 @@
+/* ======================================================
+   WORLD 01 — /events : THE ARENA
+   Midnight (#10131C), Electric Cobalt (#233FE8),
+   Alabaster (#EEECE5), Steel (#A3A9B8), Spotlight (#FFFFFF)
+   ====================================================== */
+
+.arena-root {
+  min-height: 100vh;
+  background-color: #10131c;
+  color: #eeece5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  padding-bottom: 5.5rem;
+}
+
+/* Adaptive Navbar for Arena */
+header.trinity-nav.trinity-nav--arena {
+  background: linear-gradient(180deg, rgba(16, 19, 28, 0.96) 0%, rgba(16, 19, 28, 0.78) 75%, rgba(16, 19, 28, 0) 100%);
+  border-bottom: 1px solid rgba(238, 236, 229, 0.08);
+}
+
+.trinity-nav--arena .trinity-nav__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.trinity-nav--arena .trinity-nav__sub {
+  color: #a3a9b8;
+}
+
+.trinity-nav--arena .trinity-nav__sigil {
+  border-color: rgba(35, 63, 232, 0.55);
+  background: rgba(35, 63, 232, 0.12);
+}
+
+.trinity-nav--arena .trinity-nav__link {
+  color: #a3a9b8;
+}
+
+.trinity-nav--arena .trinity-nav__link--active,
+.trinity-nav--arena .trinity-nav__link:hover {
+  color: #ffffff;
+}
+
+.trinity-nav--arena .trinity-nav__link::after {
+  background: #233fe8;
+  height: 2px;
+}
+
+.trinity-nav--arena .trinity-nav__replay {
+  border-color: rgba(163, 169, 184, 0.28);
+  color: #eeece5;
+  background: transparent;
+}
+
+/* State A — Monumental Arrival */
+.arena-hero {
+  position: relative;
+  padding: calc(var(--nav-height) + clamp(2.5rem, 6vh, 4.5rem)) var(--container-pad) clamp(3rem, 6vh, 4.5rem);
+  border-bottom: 1px solid rgba(238, 236, 229, 0.1);
+  overflow: hidden;
+}
+
+/* Electric Cobalt directional light shaft slicing the concrete pylons */
+.arena-light-shaft {
+  position: absolute;
+  top: -15%;
+  right: 8%;
+  width: clamp(180px, 28vw, 420px);
+  height: 140%;
+  background: linear-gradient(
+    180deg,
+    rgba(35, 63, 232, 0.36) 0%,
+    rgba(35, 63, 232, 0.14) 55%,
+    rgba(16, 19, 28, 0) 100%
+  );
+  transform: skewX(-16deg);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arena-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.arena-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a3a9b8;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.arena-eyebrow__pill {
+  background: #233fe8;
+  color: #ffffff;
+  padding: 0.22rem 0.6rem;
+  font-weight: 500;
+  border-radius: 2px;
+}
+
+.arena-monument-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.8rem, 11vw, 9.2rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.arena-monument-title__sub {
+  display: block;
+  color: #eeece5;
+  font-weight: 600;
+}
+
+.arena-hero__row {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.arena-hero__lead {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.35;
+  color: #eeece5;
+  max-width: 40ch;
+  margin: 0;
+}
+
+.arena-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.arena-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.75rem;
+  background: #233fe8;
+  color: #ffffff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.arena-btn-primary:hover {
+  background: #1b34cc;
+  transform: translateY(-1px);
+}
+
+.arena-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.55rem;
+  border: 1px solid rgba(238, 236, 229, 0.28);
+  color: #eeece5;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.arena-btn-secondary:hover {
+  border-color: #ffffff;
+  background: rgba(238, 236, 229, 0.06);
+}
+
+/* ======================================================
+   STATE B — ARCHITECTURAL SPINE & DISCIPLINE TECTONICS
+   ====================================================== */
+
+.arena-workspace {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vh, 4rem) var(--container-pad);
+}
+
+.arena-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(238, 236, 229, 0.12);
+  margin-bottom: 2.25rem;
+}
+
+.arena-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.arena-tab {
+  padding: 0.48rem 0.95rem;
+  border: 1px solid rgba(163, 169, 184, 0.25);
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a3a9b8;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.arena-tab:hover {
+  border-color: #eeece5;
+  color: #ffffff;
+}
+
+.arena-tab--active {
+  background: #233fe8;
+  border-color: #233fe8;
+  color: #ffffff;
+}
+
+.arena-spine-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  align-items: start;
+}
+
+/* 12 Monolith Fins on Continuous Architectural Spine */
+.arena-spine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid rgba(238, 236, 229, 0.14);
+}
+
+.arena-fin {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem 0.95rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(238, 236, 229, 0.07);
+  transition: background-color 0.22s ease, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arena-fin::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #233fe8;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arena-fin:hover {
+  background: rgba(238, 236, 229, 0.04);
+  padding-left: 1.5rem;
+}
+
+.arena-fin--active {
+  background: rgba(35, 63, 232, 0.16);
+  padding-left: 1.65rem;
+}
+
+.arena-fin--active::before {
+  transform: scaleY(1);
+}
+
+.arena-fin__idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: #a3a9b8;
+}
+
+.arena-fin--active .arena-fin__idx {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.arena-fin__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #eeece5;
+  line-height: 1.05;
+}
+
+.arena-fin__meta {
+  display: block;
+  font-size: 0.74rem;
+  color: #a3a9b8;
+  margin-top: 0.18rem;
+}
+
+.arena-fin__day {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: #a3a9b8;
+  white-space: nowrap;
+}
+
+/* Interactive Tectonic Stage + Dossier Container */
+.arena-stage-card {
+  position: relative;
+  border: 1px solid rgba(238, 236, 229, 0.14);
+  background: #141824;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.arena-tectonic-stage {
+  position: relative;
+  min-height: 360px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(160deg, #161b29 0%, #0f121b 100%);
+  border-bottom: 1px solid rgba(238, 236, 229, 0.1);
+}
+
+.arena-tectonic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.arena-tectonic-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a3a9b8;
+}
+
+.arena-tectonic-canvas {
+  position: relative;
+  height: 220px;
+  margin: 1.5rem 0;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+
+/* Tectonic Archetypes — Heavy Architectural Geometry */
+.tectonic-assembly {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 1. Genxys Opposing Tribunes (FOR #233FE8 vs AGAINST #EEECE5) */
+.tectonic-tribunes {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  width: min(520px, 100%);
+  height: 170px;
+  align-items: stretch;
+}
+
+.tectonic-tribune--for {
+  background: #233fe8;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  transform: perspective(600px) rotateY(8deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tectonic-tribune--against {
+  background: #eeece5;
+  color: #10131c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  text-align: right;
+  transform: perspective(600px) rotateY(-8deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tectonic-tribunes:hover .tectonic-tribune--for {
+  transform: perspective(600px) rotateY(2deg) translateX(-4px);
+}
+
+.tectonic-tribunes:hover .tectonic-tribune--against {
+  transform: perspective(600px) rotateY(-2deg) translateX(4px);
+}
+
+.tectonic-tribune__side {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+}
+
+.tectonic-tribune__divider {
+  background: #10131c;
+}
+
+/* 2. Symposium Podium (20:00 + 05:00 + Anonymity Lock) */
+.tectonic-podium {
+  width: min(520px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.tectonic-podium__block {
+  border: 1px solid rgba(238, 236, 229, 0.2);
+  background: #10131c;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tectonic-podium__block--accent {
+  background: #233fe8;
+  border-color: #233fe8;
+  color: #ffffff;
+}
+
+.tectonic-podium__val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tectonic-podium__lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* 3. Sequential Gateways (Incepto) */
+.tectonic-gateways {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.tectonic-gate {
+  flex: 1;
+  max-width: 160px;
+  height: 145px;
+  border: 1.5px solid rgba(238, 236, 229, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  background: #10131c;
+}
+
+.tectonic-gate--final {
+  background: #233fe8;
+  border-color: #233fe8;
+  color: #ffffff;
+}
+
+/* 4. Diagnostic 19-Subject Matrix (Diagknows) & Generic Architectural Monolith */
+.tectonic-matrix {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: min(440px, 100%);
+}
+
+.tectonic-cell {
+  height: 34px;
+  border: 1px solid rgba(238, 236, 229, 0.2);
+  background: rgba(16, 19, 28, 0.85);
+  display: grid;
+  place-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: #a3a9b8;
+}
+
+.tectonic-cell--cobalt {
+  background: #233fe8;
+  border-color: #233fe8;
+  color: #ffffff;
+}
+
+.tectonic-monolith-slab {
+  width: min(500px, 100%);
+  padding: 1.75rem 2rem;
+  border-left: 6px solid #233fe8;
+  background: #10131c;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tectonic-monolith-slab__big {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  line-height: 0.96;
+}
+
+.tectonic-monolith-slab__sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: #a3a9b8;
+}
+
+/* State C — Alabaster (#EEECE5) Editorial Dossier */
+.arena-dossier {
+  background: #eeece5;
+  color: #10131c;
+  padding: clamp(1.6rem, 3.5vw, 2.75rem);
+}
+
+.arena-dossier--collapsed {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.arena-dossier__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(16, 19, 28, 0.14);
+}
+
+.arena-dossier__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  margin: 0.35rem 0 0.65rem 0;
+  color: #10131c;
+}
+
+.arena-dossier__desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #2b3040;
+  max-width: 58ch;
+  margin: 0;
+}
+
+.arena-dossier__specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(16, 19, 28, 0.14);
+}
+
+.arena-dossier__spec-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4f566b;
+  display: block;
+}
+
+.arena-dossier__spec-val {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #10131c;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.arena-dossier__rules {
+  padding-top: 1.5rem;
+}
+
+.arena-dossier__rules h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem 0;
+  color: #10131c;
+}
+
+.arena-dossier__rules ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #232836;
+}
+
+.arena-dossier__actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.arena-btn-dossier {
+  padding: 0.85rem 1.6rem;
+  background: #233fe8;
+  color: #ffffff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.arena-btn-dossier-ghost {
+  padding: 0.85rem 1.35rem;
+  border: 1px solid rgba(16, 19, 28, 0.3);
+  color: #10131c;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+/* Chronological 3-Day Programme */
+.arena-programme {
+  max-width: 1240px;
+  margin: 2rem auto 0;
+  padding: 3rem var(--container-pad) 2rem;
+  border-top: 1px solid rgba(238, 236, 229, 0.12);
+}
+
+.arena-programme__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.arena-day-block {
+  border-top: 3px solid #233fe8;
+  background: #141824;
+  padding: 1.5rem;
+}
+
+.arena-day-block__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(238, 236, 229, 0.1);
+}
+
+.arena-day-block__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.arena-day-block__date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: #a3a9b8;
+}
+
+.arena-day-venue {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a3a9b8;
+  margin: 1rem 0 0.45rem 0;
+}
+
+.arena-day-slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: #eeece5;
+}
+
+/* Mobile Single Compact Bottom Command Bar */
+.arena-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .arena-spine-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .arena-programme__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tectonic-podium {
+    grid-template-columns: 1fr;
+  }
+
+  .tectonic-gateways {
+    flex-direction: column;
+  }
+
+  .tectonic-gate {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .arena-mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 540;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: rgba(16, 19, 28, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(238, 236, 229, 0.16);
+  }
+
+  .arena-mobile-bar__status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: #eeece5;
+  }
+
+  .arena-mobile-bar__btns {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .arena-mobile-bar__btn {
+    padding: 0.52rem 0.9rem;
+    border: 1px solid rgba(238, 236, 229, 0.25);
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #eeece5;
+  }
+
+  .arena-mobile-bar__btn--primary {
+    background: #233fe8;
+    border-color: #233fe8;
+    color: #ffffff;
+  }
+}

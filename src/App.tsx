@@ -56,7 +56,9 @@ function AppShell() {
           }
         />
         <Route path="/events" element={<EventsPage />} />
+        <Route path="/events/:slug" element={<EventsPage />} />
         <Route path="/workshops" element={<WorkshopsPage />} />
+        <Route path="/workshops/:slug" element={<WorkshopsPage />} />
         <Route path="/tedx" element={<TedxPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />

@@ -29,13 +29,21 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
   };
 
   const isTedx = location.pathname.startsWith('/tedx');
+  const isArena = location.pathname.startsWith('/events');
+  const isAtlas = location.pathname.startsWith('/workshops');
+
+  const worldClass = isTedx
+    ? 'trinity-nav--tedx'
+    : isArena
+      ? 'trinity-nav--arena'
+      : isAtlas
+        ? 'trinity-nav--atlas'
+        : '';
 
   return (
     <>
       <header
-        className={`trinity-nav ${visible ? '' : 'trinity-nav--hidden'} ${
-          isTedx ? 'trinity-nav--tedx' : ''
-        }`}
+        className={`trinity-nav ${visible ? '' : 'trinity-nav--hidden'} ${worldClass}`}
       >
         <Link
           to="/"
@@ -46,7 +54,7 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path
                 d="M2 12h4l2.5-6.5L12 19l3-10 2 3h5"
-                stroke="#f3d57a"
+                stroke={isAtlas ? '#173C36' : isArena ? '#EEECE5' : '#f3d57a'}
                 strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -102,7 +110,11 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
       </header>
 
       {mobileOpen && visible && (
-        <div className="trinity-mobile-drawer" role="dialog" aria-label="Mobile menu">
+        <div
+          className={`trinity-mobile-drawer ${isAtlas ? 'trinity-mobile-drawer--atlas' : ''}`}
+          role="dialog"
+          aria-label="Mobile menu"
+        >
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}
