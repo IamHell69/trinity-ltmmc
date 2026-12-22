@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { GlassShatterCanvas } from './GlassShatterCanvas';
+import { OrientationPrompt } from './OrientationPrompt';
 
 export type IntroStage = 'ecg' | 'curtain_split' | 'skull_scroll' | 'shattering' | 'done';
 
@@ -45,7 +46,6 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
   const framesRef = useRef<Array<HTMLImageElement | null>>(new Array(TOTAL_ZIP_FRAMES).fill(null));
   const finalImgRef = useRef<HTMLImageElement | null>(null);
   const targetProgressRef = useRef(0);
-  const smoothProgressRef = useRef(0);
 
   useEffect(() => {
     if (stage === 'ecg' || stage === 'curtain_split') {
@@ -202,13 +202,12 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
     window.addEventListener('resize', resize);
 
     let rafId = 0;
-    const delayMs = 260;
-    const drawDurationMs = 2150;
+    const drawDurationMs = 1950;
     const startTime = performance.now();
     let splitTriggered = false;
 
     const renderEcg = (now: number) => {
-      const elapsed = now - startTime - delayMs;
+      const elapsed = now - startTime;
       const w = canvas.width;
       const h = canvas.height;
       const midY = h * 0.5;
@@ -303,14 +302,7 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
     const tick = () => {
       if (stage === 'shattering' || stage === 'done') return;
 
-      const diff = targetProgressRef.current - smoothProgressRef.current;
-      if (Math.abs(diff) > 0.0005) {
-        smoothProgressRef.current += diff * 0.28;
-      } else {
-        smoothProgressRef.current = targetProgressRef.current;
-      }
-
-      const p = smoothProgressRef.current;
+      const p = targetProgressRef.current;
       drawFrameToCanvas(p);
       setScrollPct(p);
 
@@ -367,6 +359,7 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
 
   return (
     <div className="intro-root">
+      <OrientationPrompt active={stage === 'skull_scroll'} />
       {stage !== 'shattering' && stage !== 'done' && (
         <button
           type="button"

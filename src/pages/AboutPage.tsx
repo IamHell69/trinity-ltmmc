@@ -5,11 +5,11 @@ export function AboutPage() {
     <main id="main-content" className="subpage-shell">
       <div className="subpage-inner">
         <header className="subpage-header">
-          <div className="section-kicker">Institutional Archive · Sion, Mumbai</div>
-          <h1 className="section-display-heading section-display-heading--gold">
+          <div className="chapter-index">Institutional Archive · Sion, Mumbai</div>
+          <h1 className="monumental-heading monumental-heading--gold">
             About TRINITY &amp; LTMMC
           </h1>
-          <p className="section-subhead">
+          <p className="editorial-lead">
             Six decades of municipal medical excellence paired with India’s flagship inter-collegiate medical summit.
           </p>
           <Link to="/" className="btn-gold">

@@ -4,13 +4,13 @@ export function NotFoundPage() {
   return (
     <main id="main-content" className="subpage-shell">
       <div className="subpage-inner" style={{ textAlign: 'center', paddingTop: '6rem' }}>
-        <div className="section-kicker" style={{ justifyContent: 'center' }}>
-          404 // FLATLINE SIGNAL
+        <div className="chapter-index" style={{ justifyContent: 'center' }}>
+          404 · Signal Lost
         </div>
-        <h1 className="section-display-heading section-display-heading--gold">
+        <h1 className="monumental-heading monumental-heading--gold">
           Chamber Not Found
         </h1>
-        <p className="section-subhead" style={{ marginInline: 'auto' }}>
+        <p className="editorial-lead" style={{ marginInline: 'auto' }}>
           The requested corridor does not exist within the LTMMC Sion archive.
         </p>
         <Link to="/" className="btn-gold">

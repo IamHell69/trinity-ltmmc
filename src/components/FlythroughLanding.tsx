@@ -1,116 +1,51 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Lenis from 'lenis';
 import { ArrowUpRight } from 'lucide-react';
 import { LANDING_SECTIONS, PORTAL_TRACKS } from '../data/trinityData';
-import { FlythroughEngine } from '../engine/FlythroughEngine';
 import { SectionNavigator } from './SectionNavigator';
 
 export function FlythroughLanding() {
-  const canvasHostRef = useRef<HTMLDivElement>(null);
-  const engineRef = useRef<FlythroughEngine | null>(null);
-  const lenisRef = useRef<Lenis | null>(null);
-
-  const [is3DActive, setIs3DActive] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState(LANDING_SECTIONS[0].id);
 
   useEffect(() => {
-    const host = canvasHostRef.current;
-    if (!host) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSectionId(entry.target.id);
+          }
+        }
+      },
+      {
+        rootMargin: '-35% 0px -45% 0px',
+        threshold: 0,
+      }
+    );
 
-    const engine = new FlythroughEngine(host, {
-      onModeChange: (active) => {
-        setIs3DActive((prev) => (prev === active ? prev : active));
-      },
-      onActiveSectionChange: (id) => {
-        setActiveSectionId((prev) => (prev === id ? prev : id));
-      },
+    LANDING_SECTIONS.forEach((sec) => {
+      const el = document.getElementById(sec.id);
+      if (el) observer.observe(el);
     });
-    engineRef.current = engine;
 
-    const mountTimer = window.setTimeout(() => {
-      engine.mountSections(LANDING_SECTIONS);
-    }, 80);
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let lenis: Lenis | null = null;
-    let lenisRaf = 0;
-
-    if (!reduced) {
-      lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-      });
-      lenisRef.current = lenis;
-
-      const raf = (time: number) => {
-        lenis?.raf(time);
-        lenisRaf = requestAnimationFrame(raf);
-      };
-      lenisRaf = requestAnimationFrame(raf);
-    }
-
-    const onScroll = () => {
-      engine.notifyScroll(window.scrollY);
-    };
-
-    let resizeTimer = 0;
-    const onResize = () => {
-      engine.handleResize();
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        engine.mountSections(LANDING_SECTIONS);
-      }, 220);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
-
-    return () => {
-      window.clearTimeout(mountTimer);
-      window.clearTimeout(resizeTimer);
-      cancelAnimationFrame(lenisRaf);
-      lenis?.destroy();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
-      engine.dispose();
-      engineRef.current = null;
-      lenisRef.current = null;
-    };
+    return () => observer.disconnect();
   }, []);
 
   const scrollToSection = useCallback((id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
-
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -72, duration: 1.35 });
-    } else {
-      const top = target.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+    const top = target.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top, behavior: 'smooth' });
   }, []);
 
   return (
     <div className="flythrough-shell">
-      <div
-        ref={canvasHostRef}
-        className="flythrough-webgl-canvas"
-        style={{ opacity: is3DActive ? 1 : 0 }}
-        aria-hidden="true"
-      />
-
       <SectionNavigator
         sections={LANDING_SECTIONS}
         activeId={activeSectionId}
         onSelectSection={scrollToSection}
       />
 
-      <main
-        id="main-content"
-        className={`flythrough-dom-document ${is3DActive ? 'flythrough-dom-document--3d-active' : ''}`}
-      >
+      <main id="main-content" className="flythrough-dom-document">
         <div className="page-ribbon-column">
           {/* CHAPTER I: MONUMENTAL DASHBOARD HERO */}
           <section id="dashboard-hero" className="editorial-chapter editorial-chapter--deep">
@@ -118,14 +53,12 @@ export function FlythroughLanding() {
 
             <div className="hero-installation">
               <div>
-                <h1 className="monumental-heading monumental-heading--gold" data-extrude-heading>
-                  TRINITY
-                </h1>
+                <h1 className="monumental-heading monumental-heading--gold">TRINITY</h1>
                 <p className="editorial-lead">
                   Where clinical precision, surgical curiosity, and cultural vanguard converge.
                 </p>
                 <p className="editorial-body">
-                  The flagship annual medical, academic, and cultural summit of LTMMC &amp; Sion Hospital. Scroll through the architectural chronicle below or enter one of our core tracks.
+                  The flagship annual medical, academic, and cultural summit of LTMMC &amp; Sion Hospital. Scroll through the chronicle below or enter one of our core tracks.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '2.2rem' }}>
                   <button
@@ -146,7 +79,6 @@ export function FlythroughLanding() {
                   src="/frames/frame_001.webp"
                   alt="TRINITY sculptural cranium in bone, brushed steel, and golden neural pathways"
                   className="museum-plate-img museum-plate-img--tall"
-                  data-elevate-plate
                 />
               </div>
             </div>
@@ -164,12 +96,10 @@ export function FlythroughLanding() {
             </div>
           </section>
 
-          {/* CHAPTER II: ABOUT TRINITY (ASYMMETRIC MEDIA LEFT) */}
+          {/* CHAPTER II: ABOUT TRINITY */}
           <section id="about-trinity" className="editorial-chapter editorial-chapter--warm">
             <div className="chapter-index">About TRINITY</div>
-            <h2 className="monumental-heading" data-extrude-heading>
-              The Summit
-            </h2>
+            <h2 className="monumental-heading">The Summit</h2>
 
             <div className="asymmetric-split asymmetric-split--media-left">
               <div className="museum-plate-wrap">
@@ -177,7 +107,6 @@ export function FlythroughLanding() {
                   src="/frames/frame_032.webp"
                   alt="Golden neural illumination unfolding from the sculptural cranium"
                   className="museum-plate-img"
-                  data-elevate-plate
                 />
               </div>
 
@@ -192,12 +121,10 @@ export function FlythroughLanding() {
             </div>
           </section>
 
-          {/* CHAPTER III: ABOUT LTMMC (MONUMENTAL HEADER + ASYMMETRIC ESSAY) */}
+          {/* CHAPTER III: ABOUT LTMMC */}
           <section id="about-ltmmc" className="editorial-chapter">
             <div className="chapter-index">About LTMMC · Est. 1964</div>
-            <h2 className="monumental-heading monumental-heading--gold" data-extrude-heading>
-              Sion, 1964
-            </h2>
+            <h2 className="monumental-heading monumental-heading--gold">Sion, 1964</h2>
 
             <div className="asymmetric-split">
               <div>
@@ -214,18 +141,15 @@ export function FlythroughLanding() {
                   src="/plates/ltmmc-sion.svg"
                   alt="Architectural emblem of Lokmanya Tilak Municipal Medical College and General Hospital"
                   className="museum-plate-img"
-                  data-elevate-plate
                 />
               </div>
             </div>
           </section>
 
-          {/* CHAPTER IV: THREE PILLARS (UNBOXED ARCHITECTURAL TRIPTYCH) */}
+          {/* CHAPTER IV: THREE PILLARS */}
           <section id="three-pillars" className="editorial-chapter editorial-chapter--warm">
             <div className="chapter-index">Architecture</div>
-            <h2 className="monumental-heading" data-extrude-heading>
-              Three Pillars
-            </h2>
+            <h2 className="monumental-heading">Three Pillars</h2>
             <p className="editorial-lead">
               Every chapter of TRINITY balances operative rigor with intellectual and artistic inquiry.
             </p>
@@ -258,9 +182,7 @@ export function FlythroughLanding() {
           {/* CHAPTER V: HORIZON & INSTITUTIONAL SCALE */}
           <section id="institutional-horizon" className="editorial-chapter editorial-chapter--deep">
             <div className="chapter-index">Legacy &amp; Horizon</div>
-            <h2 className="monumental-heading monumental-heading--gold" data-extrude-heading>
-              The Pulse
-            </h2>
+            <h2 className="monumental-heading monumental-heading--gold">The Pulse</h2>
             <p className="editorial-lead">
               Welcoming India’s next generation of physicians, researchers, and creators to Sion, Mumbai.
             </p>

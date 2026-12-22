@@ -1,43 +1,86 @@
 import { useEffect, useState } from 'react';
 
-function isAndroidPortrait(): boolean {
+interface OrientationPromptProps {
+  /** Only active during the interactive skull sequence */
+  active: boolean;
+}
+
+function isHandheldDevice(): boolean {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
   const ua = navigator.userAgent || '';
   const isAndroid = /android/i.test(ua);
-  if (!isAndroid) return false;
-  return window.innerHeight > window.innerWidth;
+  const isIOS =
+    /iPad|iPhone|iPod/i.test(ua) ||
+    (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+  const isMobileUA = /Mobi|Mobile/i.test(ua);
+  const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+  return isAndroid || isIOS || isMobileUA || (isCoarsePointer && Math.min(window.innerWidth, window.innerHeight) < 1024);
 }
 
-export function OrientationPrompt() {
-  const [showPrompt, setShowPrompt] = useState<boolean>(() => isAndroidPortrait());
+function isPortraitViewport(): boolean {
+  if (typeof window === 'undefined') return false;
+  const vw = window.visualViewport?.width ?? window.innerWidth;
+  const vh = window.visualViewport?.height ?? window.innerHeight;
+  if (vw && vh && vw !== vh) {
+    return vh > vw;
+  }
+  return window.matchMedia?.('(orientation: portrait)').matches ?? false;
+}
+
+export function OrientationPrompt({ active }: OrientationPromptProps) {
+  const [shouldPrompt, setShouldPrompt] = useState<boolean>(
+    () => active && isHandheldDevice() && isPortraitViewport()
+  );
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    const check = () => {
-      const portrait = isAndroidPortrait();
-      setShowPrompt(portrait);
-      if (!portrait) {
+    if (!active) {
+      setShouldPrompt(false);
+      return;
+    }
+
+    let delayedTimer = 0;
+
+    const evaluate = () => {
+      const portraitMobile = isHandheldDevice() && isPortraitViewport();
+      setShouldPrompt(portraitMobile);
+      if (!portraitMobile) {
         setDismissed(false);
       }
     };
 
-    check();
-    window.addEventListener('resize', check, { passive: true });
-    window.addEventListener('orientationchange', check, { passive: true });
-    return () => {
-      window.removeEventListener('resize', check);
-      window.removeEventListener('orientationchange', check);
+    // iOS Safari often fires orientationchange before innerWidth/innerHeight update
+    const evaluateWithSafariDelay = () => {
+      evaluate();
+      window.clearTimeout(delayedTimer);
+      delayedTimer = window.setTimeout(evaluate, 120);
     };
-  }, []);
 
-  if (!showPrompt || dismissed) return null;
+    evaluate();
+    window.addEventListener('resize', evaluate, { passive: true });
+    window.addEventListener('orientationchange', evaluateWithSafariDelay, { passive: true });
+    window.visualViewport?.addEventListener('resize', evaluate, { passive: true });
+
+    const mql = window.matchMedia?.('(orientation: portrait)');
+    mql?.addEventListener?.('change', evaluateWithSafariDelay);
+
+    return () => {
+      window.clearTimeout(delayedTimer);
+      window.removeEventListener('resize', evaluate);
+      window.removeEventListener('orientationchange', evaluateWithSafariDelay);
+      window.visualViewport?.removeEventListener('resize', evaluate);
+      mql?.removeEventListener?.('change', evaluateWithSafariDelay);
+    };
+  }, [active]);
+
+  if (!active || !shouldPrompt || dismissed) return null;
 
   return (
     <div
       className="android-orientation-overlay"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="android-rotate-title"
+      aria-labelledby="mobile-rotate-title"
     >
       <div className="android-orientation-card">
         <div className="android-rotate-icon" aria-hidden="true">
@@ -68,11 +111,11 @@ export function OrientationPrompt() {
           </svg>
         </div>
 
-        <h2 id="android-rotate-title" className="android-orientation-title">
+        <h2 id="mobile-rotate-title" className="android-orientation-title">
           Rotate Device Horizontally
         </h2>
         <p className="android-orientation-copy">
-          For the full TRINITY 3D spatial experience on Android, please turn your device sideways into landscape mode.
+          Please turn your device sideways into landscape mode to experience the animated skull sequence.
         </p>
 
         <button

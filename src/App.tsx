@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { OrientationPrompt } from './components/OrientationPrompt';
 import { HomePage } from './pages/HomePage';
 import { EventsPage } from './pages/EventsPage';
 import { WorkshopsPage } from './pages/WorkshopsPage';
@@ -44,7 +43,6 @@ function AppShell() {
       </a>
 
       <Navbar visible={navVisible} onReplayIntro={handleReplayIntro} />
-      <OrientationPrompt />
 
       <Routes>
         <Route

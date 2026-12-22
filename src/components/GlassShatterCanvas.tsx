@@ -216,8 +216,7 @@ export function GlassShatterCanvas({
           rx: (Math.random() - 0.5) * 5.0,
           ry: (Math.random() - 0.5) * 5.5,
           rz: (Math.random() - 0.5) * 3.8,
-          // Hold intact fractured pane briefly (90ms) so the glass crack reads cleanly before gravity pulls shards down
-          delay: 0.09 + ringIndex * 0.018 + Math.random() * 0.025,
+          delay: ringIndex * 0.008,
         });
       };
 

@@ -14,7 +14,6 @@ export function TedxPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const scrollStateRef = useRef<TedxScrollState>({ progress: 0, settled: 0 });
-  const inactivityTimerRef = useRef<number | null>(null);
 
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
 
@@ -41,7 +40,7 @@ export function TedxPage() {
     const isMobile = window.innerWidth < 768;
 
     const lenis = new Lenis({
-      duration: reducedMotion ? 0.01 : 1.15,
+      duration: reducedMotion ? 0.01 : 0.45,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: !reducedMotion,
     });
@@ -54,38 +53,6 @@ export function TedxPage() {
     };
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
-
-    // 3,000ms inactivity settle behavior matching TRINITY landing page
-    let settleTween: gsap.core.Tween | null = null;
-    const triggerInactivityTimer = () => {
-      if (settleTween) {
-        settleTween.kill();
-        settleTween = null;
-      }
-      if (scrollStateRef.current.settled > 0) {
-        gsap.to(scrollStateRef.current, {
-          settled: 0,
-          duration: 0.55,
-          ease: 'power2.out',
-          overwrite: 'auto',
-        });
-      }
-      if (inactivityTimerRef.current !== null) {
-        window.clearTimeout(inactivityTimerRef.current);
-      }
-      inactivityTimerRef.current = window.setTimeout(() => {
-        settleTween = gsap.to(scrollStateRef.current, {
-          settled: 1,
-          duration: 0.95,
-          ease: 'power3.inOut',
-        });
-      }, 3000);
-    };
-
-    const onNativeScroll = () => {
-      triggerInactivityTimer();
-    };
-    window.addEventListener('scroll', onNativeScroll, { passive: true });
 
     const ctx = gsap.context(() => {
       // Master scroll progress tracker across the entire page
@@ -236,11 +203,6 @@ export function TedxPage() {
     }, root);
 
     return () => {
-      window.removeEventListener('scroll', onNativeScroll);
-      if (inactivityTimerRef.current !== null) {
-        window.clearTimeout(inactivityTimerRef.current);
-      }
-      settleTween?.kill();
       ctx.revert();
       gsap.ticker.remove(tickerFn);
       lenis.destroy();
