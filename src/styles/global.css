@@ -1450,3 +1450,135 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ======================================================
+   CREATOR COLOPHON (EVERY PAGE, STYLED PER WORLD)
+   ====================================================== */
+
+.creator-colophon {
+  position: relative;
+  z-index: 30;
+  padding: 2rem var(--container-pad) 2.5rem;
+}
+
+.creator-colophon__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.creator-colophon__rule {
+  flex: 1;
+  height: 1px;
+  min-width: 24px;
+}
+
+.creator-colophon__text {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+}
+
+.creator-colophon__kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.creator-colophon__signature {
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* World 0: TRINITY Obsidian & Surgical Gold (Home, About, 404) */
+.creator-colophon--trinity {
+  background: #090807;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+.creator-colophon--trinity .creator-colophon__rule {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+}
+.creator-colophon--trinity .creator-colophon__kicker {
+  color: #d4af37;
+}
+.creator-colophon--trinity .creator-colophon__signature {
+  font-family: var(--font-display);
+  color: #f3d57a;
+  letter-spacing: 0.08em;
+}
+
+/* World 1: THE ARENA (/events) — Midnight & Electric Cobalt */
+.creator-colophon--arena {
+  background: #10131c;
+  border-top: 1px solid rgba(238, 236, 229, 0.14);
+}
+.creator-colophon--arena .creator-colophon__rule {
+  background: rgba(35, 63, 232, 0.65);
+  height: 2px;
+}
+.creator-colophon--arena .creator-colophon__kicker {
+  color: #a3a9b8;
+}
+.creator-colophon--arena .creator-colophon__signature {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* World 2: THE LIVING ATLAS (/workshops) — Porcelain & Deep Teal */
+.creator-colophon--atlas {
+  background: #f1f0ea;
+  border-top: 1px solid #d9dfdc;
+}
+.creator-colophon--atlas .creator-colophon__rule {
+  background: rgba(23, 60, 54, 0.25);
+}
+.creator-colophon--atlas .creator-colophon__kicker {
+  color: #e65b3c;
+}
+.creator-colophon--atlas .creator-colophon__signature {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  color: #173c36;
+}
+
+/* World 3: TEDx — Absolute Black & TED Red */
+.creator-colophon--tedx {
+  background: #000000;
+  border-top: 1px solid rgba(235, 0, 40, 0.35);
+}
+.creator-colophon--tedx .creator-colophon__rule {
+  background: rgba(235, 0, 40, 0.55);
+}
+.creator-colophon--tedx .creator-colophon__kicker {
+  color: #eb0028;
+}
+.creator-colophon--tedx .creator-colophon__signature {
+  font-family: 'Helvetica Neue', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .creator-colophon--arena,
+  .creator-colophon--atlas {
+    padding-bottom: 6.25rem;
+  }
+
+  .creator-colophon__rule {
+    display: none;
+  }
+}

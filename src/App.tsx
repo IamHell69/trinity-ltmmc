@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
+import { CreatorColophon } from './components/CreatorColophon';
 import { HomePage } from './pages/HomePage';
 import { EventsPage } from './pages/EventsPage';
 import { WorkshopsPage } from './pages/WorkshopsPage';
@@ -63,6 +64,8 @@ function AppShell() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+
+      <CreatorColophon visible={navVisible} />
     </>
   );
 }
