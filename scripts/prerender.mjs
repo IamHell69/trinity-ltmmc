@@ -18,11 +18,16 @@ function buildHeadTags(route, isNotFound = false) {
   const desc = escapeAttr(route.description);
   const canonicalUrl = `${SITE_ORIGIN}${route.path === '/' ? '/' : route.path}`;
   const ogImage = `${SITE_ORIGIN}/og/${route.ogFile}`;
+  // Gate indexing strictly by environment + explicit public launch authorization
+  const allowPublicIndex =
+    process.env.VERCEL_ENV === 'production' && process.env.TRINITY_PUBLIC_LAUNCH === 'true';
 
   const lines = [
     `<title>${title}</title>`,
     `<meta name="description" content="${desc}" />`,
-    `<meta name="robots" content="noindex, nofollow" />`,
+    allowPublicIndex
+      ? `<meta name="robots" content="index, follow" />`
+      : `<meta name="robots" content="noindex, nofollow" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="TRINITY — LTMMC Sion" />`,

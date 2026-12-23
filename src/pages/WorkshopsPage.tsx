@@ -17,14 +17,16 @@ import '../styles/atlas.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PIN_POSITIONS = [
-  { x: 50, y: 26, label: 'I' },
-  { x: 35, y: 42, label: 'II' },
-  { x: 54, y: 49, label: 'III' },
-  { x: 66, y: 58, label: 'IV' },
-  { x: 42, y: 69, label: 'V' },
-  { x: 52, y: 81, label: 'VI' },
+const INDEX_LABELS = [
+  'Code Red: ATLS',
+  'Microsurgical Suturing',
+  'ECG Mastery',
+  'eFAST Ultrasound',
+  'Medical Escape Room',
+  'Research Clinic',
 ];
+
+const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 export function WorkshopsPage() {
   const navigate = useNavigate();
@@ -33,7 +35,6 @@ export function WorkshopsPage() {
   const [regCode, setRegCode] = useState(WORKSHOPS_DATA[0].code);
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const pinRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const scrollToExhibit = useCallback((idx: number) => {
     const target = WORKSHOPS_DATA[idx];
@@ -67,22 +68,6 @@ export function WorkshopsPage() {
 
     const ctx = gsap.context(() => {
       if (reduced) return;
-
-      const validPins = pinRefs.current.filter(Boolean);
-      if (validPins.length > 0) {
-        gsap.to(validPins, {
-          x: -72,
-          y: (i) => i * 16,
-          opacity: 0,
-          stagger: 0.04,
-          scrollTrigger: {
-            trigger: '.atlas-frontispiece',
-            start: 'center center',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
 
       gsap.utils.toArray<HTMLElement>('.atlas-reveal').forEach((el) => {
         gsap.from(el, {
@@ -167,33 +152,34 @@ export function WorkshopsPage() {
           </div>
         </div>
 
-        <div className="atlas-plate-stage">
-          <img
-            src="/atlas/frontispiece-plate.webp"
-            alt="Museum engraving of thoracic ribcage, heart, and cervical spine"
-            className="atlas-plate-img atlas-plate-img--pure"
-          />
-          {PIN_POSITIONS.map((pin, idx) => (
-            <button
-              key={pin.label}
-              ref={(el) => {
-                pinRefs.current[idx] = el;
-              }}
-              type="button"
-              className="atlas-pin"
-              style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-              onClick={() => scrollToExhibit(idx)}
-              aria-label={`Jump to ${WORKSHOPS_DATA[idx].title}`}
-            >
-              {pin.label}
-            </button>
-          ))}
+        <div className="atlas-frontispiece-visual">
+          <div className="atlas-plate-stage">
+            <img
+              src="/atlas/frontispiece-plate.webp"
+              alt="Museum engraving of thoracic ribcage, heart, and cervical spine"
+              className="atlas-plate-img atlas-plate-img--pure"
+            />
+          </div>
+
+          <nav className="atlas-frontispiece-index" aria-label="Workshop exhibits index">
+            {WORKSHOPS_DATA.map((w, idx) => (
+              <button
+                key={w.code}
+                type="button"
+                className="atlas-index-row"
+                onClick={() => scrollToExhibit(idx)}
+              >
+                <span className="atlas-index-row__roman">{ROMAN_NUMERALS[idx]}</span>
+                <span className="atlas-index-row__label">{INDEX_LABELS[idx]}</span>
+              </button>
+            ))}
+          </nav>
         </div>
       </header>
 
       {/* NARROW 72px ROMAN MARGINAL INDEX + SIX ASYMMETRIC EXHIBITS */}
       <div id="main-content" className="atlas-body-layout">
-        <aside className="atlas-marginal-rail" aria-label="Workshop exhibits index">
+        <aside className="atlas-marginal-rail" aria-label="Section scroll tracker">
           {WORKSHOPS_DATA.map((w, idx) => (
             <button
               key={w.code}
@@ -202,7 +188,7 @@ export function WorkshopsPage() {
               onClick={() => scrollToExhibit(idx)}
               title={w.title}
             >
-              <span className="atlas-rail-item__num">{PIN_POSITIONS[idx].label}</span>
+              <span className="atlas-rail-item__num">{ROMAN_NUMERALS[idx]}</span>
               <span className="atlas-rail-item__pip" aria-hidden="true" />
             </button>
           ))}
