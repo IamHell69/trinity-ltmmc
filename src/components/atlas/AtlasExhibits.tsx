@@ -5,23 +5,19 @@ import { Flip } from 'gsap/Flip';
 import { ArrowUpRight } from 'lucide-react';
 import type { WorkshopEntry } from '../../data/trinityData';
 import { ATLS_LANDMARKS } from '../../data/atlsLandmarks';
-import {
-  AtlsAirwaySvg,
-  AtlsBreathingSvg,
-  AtlsCirculationSvg,
-  AtlsDisabilitySvg,
-} from './atlsOverlays';
 
 gsap.registerPlugin(Flip);
 
 /* ======================================================
-   EXHIBIT I — CODE RED: ATLS (Option B: Persistent Base + 4 Registered SVGs + Full-Body Exposure Plate)
+   EXHIBIT I — CODE RED: ATLS (Museum Copperplate Plates A–D Registered + E Full-Body Exposure)
    ====================================================== */
 type AtlsStepKey = 'A' | 'B' | 'C' | 'D' | 'E';
 
 interface AtlsStepSpec {
   key: AtlsStepKey;
-  anchorX: number; // % in 1536x2048 canvas derived from ATLS_LANDMARKS
+  plateSrc: string;
+  plateAlt: string;
+  anchorX: number;
   anchorY: number;
   badgeX: number;
   badgeY: number;
@@ -35,9 +31,11 @@ const PCT_CX = (ATLS_LANDMARKS.overall.cx / 1536) * 100; // 50%
 const ATLS_STEPS: AtlsStepSpec[] = [
   {
     key: 'A',
+    plateSrc: '/atlas/atls-airway.webp',
+    plateAlt: 'Copperplate anatomical engraving isolating nasopharynx, larynx, ringed trachea, bronchi, and C-spine alignment',
     anchorX: PCT_CX,
     anchorY: (((ATLS_LANDMARKS.neck.minY + ATLS_LANDMARKS.neck.maxY) / 2) / 2048) * 100,
-    badgeX: 14,
+    badgeX: 12,
     badgeY: 26,
     zone: 'Airway & Cervical Protection',
     title: 'Airway & C-Spine',
@@ -45,9 +43,11 @@ const ATLS_STEPS: AtlsStepSpec[] = [
   },
   {
     key: 'B',
+    plateSrc: '/atlas/atls-breathing.webp',
+    plateAlt: 'Copperplate anatomical engraving isolating right and left pulmonary lobes, fissures, bronchial tree, and diaphragm behind the ribcage',
     anchorX: ((ATLS_LANDMARKS.overall.cx + 135) / 1536) * 100,
     anchorY: (835 / 2048) * 100,
-    badgeX: 86,
+    badgeX: 88,
     badgeY: 38,
     zone: 'Thoracic Ventilation & Oxygenation',
     title: 'Breathing & Ventilation',
@@ -55,9 +55,11 @@ const ATLS_STEPS: AtlsStepSpec[] = [
   },
   {
     key: 'C',
+    plateSrc: '/atlas/atls-circulation.webp',
+    plateAlt: 'Copperplate anatomical engraving isolating the heart, coronary vessels, aortic arch, brachial, renal, and iliac-femoral arterial trees',
     anchorX: ((ATLS_LANDMARKS.overall.cx + 18) / 1536) * 100,
     anchorY: (900 / 2048) * 100,
-    badgeX: 14,
+    badgeX: 12,
     badgeY: 50,
     zone: 'Perfusion & Haemorrhage Control',
     title: 'Circulation & Haemorrhage',
@@ -65,9 +67,11 @@ const ATLS_STEPS: AtlsStepSpec[] = [
   },
   {
     key: 'D',
+    plateSrc: '/atlas/atls-disability.webp',
+    plateAlt: 'Copperplate anatomical engraving exposing coronal cerebrum, ventricles, brainstem, spinal cord, brachial plexus, and nerve roots',
     anchorX: PCT_CX,
     anchorY: (((ATLS_LANDMARKS.cranial.minY + ATLS_LANDMARKS.cranial.maxY) / 2) / 2048) * 100,
-    badgeX: 86,
+    badgeX: 88,
     badgeY: 16,
     zone: 'Baseline Neurological Evaluation',
     title: 'Disability',
@@ -75,9 +79,11 @@ const ATLS_STEPS: AtlsStepSpec[] = [
   },
   {
     key: 'E',
+    plateSrc: '/atlas/atls-exposure.webp',
+    plateAlt: 'Full-body anterior orthographic copperplate anatomical specimen for systematic exposure and hypothermia prevention',
     anchorX: PCT_CX,
     anchorY: (1240 / 2048) * 100,
-    badgeX: 86,
+    badgeX: 88,
     badgeY: 74,
     zone: 'Systematic Whole-Body Inspection',
     title: 'Exposure & Environment',
@@ -108,45 +114,29 @@ export function AtlsExhibitComposition({
   }, []);
 
   const active = ATLS_STEPS.find((s) => s.key === activeKey) || ATLS_STEPS[0];
-  const isExposure = activeKey === 'E';
 
   return (
     <div className="atlas-comp-atls">
       <div className="atlas-atls-plate-col">
         <div ref={stageRef} className="atls-plate-stage atls-plate-stage--locked">
-          {/* Persistent A–D Skeletal Base (softly dimmed to ~52% so active organ SVG dominates) */}
-          <img
-            src="/atlas/atls-base.webp"
-            alt="ATLS orthographic anterior skeletal specimen from cranial vault to proximal femora"
-            width={1536}
-            height={2048}
-            className={`atls-raster-layer ${isExposure ? 'atls-raster-layer--hidden' : 'atls-raster-layer--dimmed'}`}
-          />
+          {/* Museum-grade Copperplate Layers A–D (pixel-registered 1536x2048) & E (full-body) */}
+          {ATLS_STEPS.map((st) => {
+            const isAct = st.key === activeKey;
+            return (
+              <img
+                key={st.key}
+                src={st.plateSrc}
+                alt={st.plateAlt}
+                width={1536}
+                height={2048}
+                className={`atls-raster-layer ${isAct ? 'atls-raster-layer--full' : 'atls-raster-layer--hidden'} ${
+                  isAct && (st.key === 'B' || st.key === 'C') && inViewport ? 'atls-raster-layer--vital' : ''
+                }`}
+              />
+            );
+          })}
 
-          {/* Full-Body E Plate (Zero CLS identical 3:4 bounds) */}
-          <img
-            src="/atlas/atls-exposure.webp"
-            alt="ATLS full-body orthographic exposure survey specimen from head to feet"
-            width={1536}
-            height={2048}
-            className={`atls-raster-layer ${isExposure ? 'atls-raster-layer--full' : 'atls-raster-layer--hidden'}`}
-          />
-
-          {/* Fixed-slot SVG Layers (zero stale mount artifacts on rapid A-E tapping) */}
-          <div className={`atls-svg-slot ${activeKey === 'A' ? 'atls-svg-slot--active' : ''}`}>
-            <AtlsAirwaySvg paused={!inViewport || activeKey !== 'A'} />
-          </div>
-          <div className={`atls-svg-slot ${activeKey === 'B' ? 'atls-svg-slot--active' : ''}`}>
-            <AtlsBreathingSvg paused={!inViewport || activeKey !== 'B'} />
-          </div>
-          <div className={`atls-svg-slot ${activeKey === 'C' ? 'atls-svg-slot--active' : ''}`}>
-            <AtlsCirculationSvg paused={!inViewport || activeKey !== 'C'} />
-          </div>
-          <div className={`atls-svg-slot ${activeKey === 'D' ? 'atls-svg-slot--active' : ''}`}>
-            <AtlsDisabilitySvg paused={!inViewport || activeKey !== 'D'} />
-          </div>
-
-          {/* Active Vermilion Leader Line + Interactive Marginal Survey Nodes A–E */}
+          {/* Subtle Vermilion Survey Leader Anchors */}
           <svg
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
@@ -162,9 +152,9 @@ export function AtlsExhibitComposition({
                   y1={st.anchorY}
                   x2={st.badgeX}
                   y2={st.badgeY}
-                  stroke={isAct ? '#E65B3C' : 'rgba(230, 91, 60, 0.28)'}
-                  strokeWidth={isAct ? '0.45' : '0.28'}
-                  strokeDasharray={isAct ? undefined : '1.1 1.1'}
+                  stroke={isAct ? '#E65B3C' : 'rgba(230, 91, 60, 0.22)'}
+                  strokeWidth={isAct ? '0.38' : '0.22'}
+                  strokeDasharray={isAct ? undefined : '1 1.2'}
                 />
               );
             })}
@@ -188,7 +178,7 @@ export function AtlsExhibitComposition({
           })}
         </div>
         <span className="atlas-plate-caption">
-          SCHEMATIC DEMONSTRATION · SELECT PRIMARY SURVEY LAYER A–E
+          SCHEMATIC DEMONSTRATION · SELECT PRIMARY SURVEY PLATE A–E
         </span>
       </div>
 
@@ -433,15 +423,18 @@ function buildCalibratedStripData(profile: RhythmProfile) {
   const scale = pxPerMs();
   const rrPx = profile.rrMs * scale;
   const baselineY = 128;
+  const firstPeakOffsetMs = 360;
+  // Generate 2x SVG width so horizontal translation by rrPx wraps seamlessly with zero seam!
+  const totalWidth = SVG_WIDTH + Math.ceil(rrPx);
+
   const rPeaks: number[] = [];
-  const firstPeakOffsetMs = 360; // place R1 on an exact major grid line alignment cleanly
   for (let peakMs = firstPeakOffsetMs; peakMs * scale < SVG_WIDTH - 40; peakMs += profile.rrMs) {
     rPeaks.push(peakMs * scale);
   }
 
   const parts: string[] = [];
   const stepPx = 2;
-  for (let x = 0; x <= SVG_WIDTH; x += stepPx) {
+  for (let x = 0; x <= totalWidth; x += stepPx) {
     const tMs = x / scale;
     let yOffset = 0;
 
@@ -461,7 +454,6 @@ function buildCalibratedStripData(profile: RhythmProfile) {
       const localMs =
         (((tMs - firstPeakOffsetMs) % profile.rrMs) + profile.rrMs) % profile.rrMs;
       const rel = localMs > profile.rrMs / 2 ? localMs - profile.rrMs : localMs;
-      // P wave at -160 ms, Q at -28 ms, exact R apex at 0 ms, S at +28 ms, T at +200 ms
       const p = 9.5 * Math.exp(-Math.pow((rel + 160) / 26, 2));
       const q = -9 * Math.exp(-Math.pow((rel + 28) / 10, 2));
       const r = 68 * Math.exp(-Math.pow(rel / 11, 2));
@@ -495,18 +487,72 @@ export function EcgExhibitComposition({
 }) {
   const [mode, setMode] = useState<RhythmMode>('sinus');
   const [showCaliper, setShowCaliper] = useState(true);
+  const [frozen, setFrozen] = useState(false);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const waveGroupRef = useRef<SVGGElement>(null);
+  const offsetRef = useRef(0);
+  const inViewRef = useRef(true);
 
   const active = RHYTHM_MODES.find((m) => m.id === mode) || RHYTHM_MODES[0];
   const strip = buildCalibratedStripData(active);
-  const r1 = strip.rPeaks[0] ?? 144;
-  const r2 = strip.rPeaks[1] ?? r1 + strip.rrPx;
+  // Pick the R-R pair whose shifted bracket [r1 - shift, r2 - shift] stays completely unclipped across the 0..rrPx loop
+  const canUseSecondPair =
+    strip.rPeaks.length >= 3 &&
+    strip.rPeaks[1] - strip.rrPx >= 115 &&
+    strip.rPeaks[2] <= SVG_WIDTH - 20;
+  const r1 = canUseSecondPair ? strip.rPeaks[1] : (strip.rPeaks[0] ?? 144);
+  const r2 = canUseSecondPair ? strip.rPeaks[2] : (strip.rPeaks[1] ?? r1 + strip.rrPx);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  // True physiological 25 mm/s live sweep (400 svg-units/sec = 1 large 80px box every 200ms),
+  // wrapping cleanly by strip.rrPx with zero layout thrash & zero React re-renders per frame!
+  useEffect(() => {
+    const g = waveGroupRef.current;
+    if (!g) return undefined;
+    if (frozen || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      offsetRef.current = 0;
+      g.setAttribute('transform', 'translate(0, 0)');
+      return undefined;
+    }
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const pxPerSec = pxPerMs() * 1000; // exact 400 px/s = 25 mm/s real-time beat speed
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+      lastTime = now;
+
+      if (inViewRef.current) {
+        offsetRef.current = (offsetRef.current + dt * pxPerSec) % strip.rrPx;
+        g.setAttribute('transform', `translate(${-offsetRef.current.toFixed(2)}, 0)`);
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [frozen, strip.rrPx, mode]);
 
   return (
-    <div className="atlas-comp-ecg">
+    <div ref={stageRef} className="atlas-comp-ecg">
       <div className="ecg-panoramic-hero">
         <div className="ecg-panoramic-type">
           <span className="atlas-schematic-tag">
-            SCHEMATIC RHYTHM STRIP · {active.bpm} BPM
+            SCHEMATIC RHYTHM STRIP · {active.bpm} BPM · {frozen ? 'FROZEN FOR CALIPER' : 'LIVE 25 MM/S SWEEP'}
           </span>
           <div className="ecg-bpm-display">
             <span>{active.label}</span>
@@ -516,7 +562,7 @@ export function EcgExhibitComposition({
           </div>
         </div>
 
-        {/* Synchronized Millimeter Grid + Waveform + Derived R–R Caliper in One SVG Space */}
+        {/* Synchronized Millimeter Grid + Seamless Real-Time Gliding Waveform + Coordinate-Derived Caliper */}
         <svg
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
           className="ecg-calibrated-svg"
@@ -541,53 +587,59 @@ export function EcgExhibitComposition({
                 strokeWidth="1.15"
               />
             </pattern>
+            <clipPath id="ecg-viewport-clip">
+              <rect width={SVG_WIDTH} height={SVG_HEIGHT} />
+            </clipPath>
           </defs>
 
           <rect width={SVG_WIDTH} height={SVG_HEIGHT} fill="url(#ecg-large)" />
 
-          {/* Coordinate-derived R–R Caliper Bracket */}
-          {showCaliper && strip.rPeaks.length >= 2 && (
-            <g className="ecg-caliper-group">
-              <line x1={r1} y1="22" x2={r1} y2="176" stroke="#E65B3C" strokeWidth="1.4" strokeDasharray="3 3" />
-              <line x1={r2} y1="22" x2={r2} y2="176" stroke="#E65B3C" strokeWidth="1.4" strokeDasharray="3 3" />
-              <line x1={r1} y1="28" x2={r2} y2="28" stroke="#E65B3C" strokeWidth="1.8" />
-              <rect
-                x={(r1 + r2) / 2 - 115}
-                y="14"
-                width="230"
-                height="22"
-                rx="2"
-                fill="#F1F0EA"
-                stroke="#E65B3C"
-                strokeWidth="1"
-              />
-              <text
-                x={(r1 + r2) / 2}
-                y="29"
-                textAnchor="middle"
-                fill="#173C36"
-                fontSize="10.5"
-                fontFamily="JetBrains Mono, monospace"
-                fontWeight="700"
-              >
-                R–R = {active.rrMs} ms ({strip.largeSquares} large / {strip.smallSquares} small sq)
-              </text>
-            </g>
-          )}
+          {/* Moving / Freezable Waveform + Matched R-R Caliper */}
+          <g clipPath="url(#ecg-viewport-clip)">
+            <g ref={waveGroupRef}>
+              {showCaliper && strip.rPeaks.length >= 2 && (
+                <g className="ecg-caliper-group">
+                  <line x1={r1} y1="22" x2={r1} y2="176" stroke="#E65B3C" strokeWidth="1.4" strokeDasharray="3 3" />
+                  <line x1={r2} y1="22" x2={r2} y2="176" stroke="#E65B3C" strokeWidth="1.4" strokeDasharray="3 3" />
+                  <line x1={r1} y1="28" x2={r2} y2="28" stroke="#E65B3C" strokeWidth="1.8" />
+                  <rect
+                    x={(r1 + r2) / 2 - 115}
+                    y="14"
+                    width="230"
+                    height="22"
+                    rx="2"
+                    fill="#F1F0EA"
+                    stroke="#E65B3C"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={(r1 + r2) / 2}
+                    y="29"
+                    textAnchor="middle"
+                    fill="#173C36"
+                    fontSize="10.5"
+                    fontFamily="JetBrains Mono, monospace"
+                    fontWeight="700"
+                  >
+                    R–R = {active.rrMs} ms ({strip.largeSquares} large / {strip.smallSquares} small sq)
+                  </text>
+                </g>
+              )}
 
-          {/* Synchronized Waveform Path */}
-          <path
-            d={strip.pathD}
-            fill="none"
-            stroke="#173C36"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+              <path
+                d={strip.pathD}
+                fill="none"
+                stroke="#173C36"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </g>
+          </g>
         </svg>
 
         <p className="ecg-disclaimer">
-          Illustrative schematic trace (25 mm/s grid scale: 1 large box = 200 ms, 1 small box = 40 ms). Educational preview only.
+          Illustrative schematic trace sweeping in real time at 25 mm/s grid scale (1 large box = 200 ms, 1 small box = 40 ms). Educational preview only.
         </p>
       </div>
 
@@ -604,6 +656,13 @@ export function EcgExhibitComposition({
                 {m.label}
               </button>
             ))}
+            <button
+              type="button"
+              className={`atlas-preset-pill ${frozen ? 'atlas-preset-pill--active' : ''}`}
+              onClick={() => setFrozen((v) => !v)}
+            >
+              {frozen ? 'Resume Live Sweep' : 'Freeze Strip'}
+            </button>
             <button
               type="button"
               className={`atlas-preset-pill ${showCaliper ? 'atlas-preset-pill--active' : ''}`}

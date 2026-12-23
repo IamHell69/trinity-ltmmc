@@ -473,6 +473,21 @@ header.trinity-nav.trinity-nav--atlas {
   opacity: 1;
 }
 
+.atls-raster-layer--vital {
+  animation: atlsVitalBreathe 3.4s ease-in-out infinite;
+}
+
+@keyframes atlsVitalBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atls-raster-layer--vital {
+    animation: none !important;
+  }
+}
+
 .atls-raster-layer--hidden {
   opacity: 0;
 }
