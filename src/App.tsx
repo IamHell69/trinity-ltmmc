@@ -1,21 +1,25 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { CreatorColophon } from './components/CreatorColophon';
 import { WorldThreshold } from './components/WorldThreshold';
 import { getAllRoutesMetadata } from './data/routesMeta.mjs';
 import {
   loadAboutPage,
+  loadEventDetailPage,
   loadEventsPage,
   loadHomePage,
   loadNotFoundPage,
   loadTedxPage,
+  loadWorkshopDetailPage,
   loadWorkshopsPage,
 } from './utils/routeLoaders';
 
 const HomePage = lazy(loadHomePage);
 const EventsPage = lazy(loadEventsPage);
+const EventDetailPage = lazy(loadEventDetailPage);
 const WorkshopsPage = lazy(loadWorkshopsPage);
+const WorkshopDetailPage = lazy(loadWorkshopDetailPage);
 const TedxPage = lazy(loadTedxPage);
 const AboutPage = lazy(loadAboutPage);
 const NotFoundPage = lazy(loadNotFoundPage);
@@ -50,6 +54,7 @@ const ALL_ROUTE_META = getAllRoutesMetadata();
 
 function AppShell() {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const [introCompleted, setIntroCompleted] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -63,7 +68,7 @@ function AppShell() {
   const [introNonce, setIntroNonce] = useState(0);
 
   useEffect(() => {
-    if (location.pathname !== '/') {
+    if (location.pathname !== '/' && navigationType !== 'POP') {
       window.scrollTo(0, 0);
     }
     const cleanPath =
@@ -113,9 +118,9 @@ function AppShell() {
             }
           />
           <Route path="/events" element={<EventsPage />} />
-          <Route path="/events/:slug" element={<EventsPage />} />
+          <Route path="/events/:slug" element={<EventDetailPage />} />
           <Route path="/workshops" element={<WorkshopsPage />} />
-          <Route path="/workshops/:slug" element={<WorkshopsPage />} />
+          <Route path="/workshops/:slug" element={<WorkshopDetailPage />} />
           <Route path="/tedx" element={<TedxPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />

@@ -78,7 +78,7 @@ export interface EventEntry {
   description: string;
   venue: string;
   schedule: string;
-  dayTag: 'Day 01 · 4 Feb' | 'Day 02 · 5 Feb' | 'Day 03 · 6 Feb' | 'TBA';
+  dayTag: 'Day 01 · 4 Feb' | 'Day 02 · 5 Feb' | 'Day 03 · 6 Feb' | 'Forthcoming';
   eligibility: string;
   teamSize: string;
   deadline?: string;
@@ -158,12 +158,12 @@ export const EVENTS_DATA: EventEntry[] = [
     venue: 'Auditorium',
     schedule: 'Day 01 · 4 Feb 2027 · 11:00–13:00',
     dayTag: 'Day 01 · 4 Feb',
-    eligibility: 'Undergraduate students, interns, and post-interns only',
+    eligibility: 'Undergraduate students, interns & post-interns',
     teamSize: 'Individual entries only',
     deadline: '20/01/2027',
     rules: [
       'Individual entries only; open to UG students, interns, and post-interns.',
-      'Topic for the abstract: To be decided.',
+      'Panel theme and topic will be announced by the organising committee.',
       'Maximum 1,000 words (references excluded), submitted in Arial font, size 12, as a PDF.',
       'PDF file naming format: <participant name><event name>.',
       'References must be in Vancouver style only.',
@@ -361,11 +361,11 @@ export const EVENTS_DATA: EventEntry[] = [
     division: 'Interactive Challenge',
     description:
       'Time-pressured clinical mystery challenge combining bedside diagnostic clues, physiology puzzles, and rapid team triage.',
-    venue: 'LTMMC Campus (Venue TBA)',
-    schedule: 'TRINITY 2027 · Schedule TBA',
-    dayTag: 'TBA',
+    venue: 'LTMMC Campus (Venue awaiting confirmation)',
+    schedule: 'TRINITY 2027 · Schedule awaiting confirmation',
+    dayTag: 'Forthcoming',
     eligibility: 'Medical students',
-    teamSize: 'Team details forthcoming',
+    teamSize: 'Team details awaiting confirmation',
     rules: [
       'Featured in the official TRINITY Events rulebook; room slots and detailed briefing to be announced.',
     ],
@@ -503,8 +503,8 @@ export const WORKSHOPS_DATA: WorkshopEntry[] = [
     title: 'The Medical Escape Room',
     description:
       'Sealed diagnostic case folio where teams crack physiological clues, lab panels, and emergency interventions against the clock.',
-    venue: 'LTMMC Campus (Venue TBA)',
-    schedule: 'TRINITY 2027 · Dates TBA',
+    venue: 'LTMMC Campus (Venue awaiting confirmation)',
+    schedule: 'TRINITY 2027 · Schedule awaiting confirmation',
     highlights: [
       'Time-boxed bedside diagnostic reasoning',
       'Cross-disciplinary clinical puzzle stations',

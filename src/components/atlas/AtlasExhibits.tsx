@@ -1,19 +1,66 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
+import { ArrowUpRight } from 'lucide-react';
 import type { WorkshopEntry } from '../../data/trinityData';
 
 gsap.registerPlugin(Flip);
 
 /* ======================================================
-   EXHIBIT I — CODE RED: ATLS (Asymmetric Specimen Plate + Marginal Callouts)
+   EXHIBIT I — CODE RED: ATLS (55% Unboxed Specimen + Direct Vermilion Leader Pins)
    ====================================================== */
 const ATLS_STEPS = [
-  { key: 'A', zone: 'Cervical & Supraglottic', title: 'Airway & C-Spine', detail: 'Rapid jaw-thrust, oropharyngeal suction, and strict inline cervical immobilization.' },
-  { key: 'B', zone: 'Bilateral Hemithorax', title: 'Breathing & Ventilation', detail: 'Immediate tension pneumothorax needle decompression and high-flow O₂ therapy.' },
-  { key: 'C', zone: 'Shock & Pelvis', title: 'Circulation & Haemorrhage', detail: 'Two wide-bore IV lines, pelvic binder application, and cross-matched resuscitation.' },
-  { key: 'D', zone: 'Neurological Rapid Check', title: 'Disability (GCS)', detail: 'Pupillary symmetry light reflex and rapid Glasgow Coma Scale baseline.' },
-  { key: 'E', zone: 'Whole-Body Log Roll', title: 'Exposure & Environment', detail: 'Complete posterior inspection paired with active thermal hypothermia prevention.' },
+  {
+    key: 'A',
+    pinX: 50,
+    pinY: 22,
+    labelX: 16,
+    labelY: 18,
+    zone: 'Cervical & Supraglottic',
+    title: 'Airway & C-Spine',
+    detail: 'Rapid jaw-thrust, oropharyngeal suction, and strict inline cervical immobilization.',
+  },
+  {
+    key: 'B',
+    pinX: 62,
+    pinY: 44,
+    labelX: 84,
+    labelY: 36,
+    zone: 'Bilateral Hemithorax',
+    title: 'Breathing & Ventilation',
+    detail: 'Immediate tension pneumothorax needle decompression and high-flow O₂ therapy.',
+  },
+  {
+    key: 'C',
+    pinX: 48,
+    pinY: 50,
+    labelX: 14,
+    labelY: 52,
+    zone: 'Central Circulation',
+    title: 'Circulation & Haemorrhage',
+    detail: 'Two wide-bore IV lines, pelvic binder application, and cross-matched resuscitation.',
+  },
+  {
+    key: 'D',
+    pinX: 50,
+    pinY: 10,
+    labelX: 84,
+    labelY: 12,
+    zone: 'Cranial / Pupils',
+    title: 'Disability (GCS)',
+    detail: 'Pupillary symmetry light reflex and rapid Glasgow Coma Scale baseline.',
+  },
+  {
+    key: 'E',
+    pinX: 50,
+    pinY: 79,
+    labelX: 84,
+    labelY: 78,
+    zone: 'Whole-Body Log Roll',
+    title: 'Exposure & Environment',
+    detail: 'Complete posterior inspection paired with active thermal hypothermia prevention.',
+  },
 ];
 
 export function AtlsExhibitComposition({
@@ -23,61 +70,90 @@ export function AtlsExhibitComposition({
   workshop: WorkshopEntry;
   onRegister: () => void;
 }) {
-  const [activeKey, setActiveKey] = useState('A');
+  const [activeKey, setActiveKey] = useState('C');
   const active = ATLS_STEPS.find((s) => s.key === activeKey) || ATLS_STEPS[0];
 
   return (
     <div className="atlas-comp-atls">
-      <div className="atlas-atls-copy">
-        <span className="atlas-schematic-tag">Schematic Demonstration · Marginal Survey</span>
-        <p className="atlas-exhibit__copy">{workshop.description}</p>
+      <div className="atlas-atls-plate-col">
+        <div className="atls-plate-stage">
+          <img
+            src="/atlas/frontispiece-plate.webp"
+            alt="ATLS thoracic and cervical anatomical survey engraving"
+            className="atlas-plate-img atlas-plate-img--pure"
+          />
 
-        <div className="atlas-marginal-callouts" role="tablist" aria-label="ATLS Primary Survey steps">
+          {/* Direct Vermilion Leader Lines anchored cleanly to anatomical landmarks */}
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="atls-leaders-svg"
+            aria-hidden="true"
+          >
+            {ATLS_STEPS.map((st) => {
+              const isAct = st.key === activeKey;
+              return (
+                <line
+                  key={st.key}
+                  x1={st.pinX}
+                  y1={st.pinY}
+                  x2={st.labelX}
+                  y2={st.labelY}
+                  stroke={isAct ? '#E65B3C' : 'rgba(230, 91, 60, 0.42)'}
+                  strokeWidth={isAct ? '0.55' : '0.35'}
+                  strokeDasharray={isAct ? undefined : '1.2 1.2'}
+                />
+              );
+            })}
+          </svg>
+
           {ATLS_STEPS.map((st) => {
-            const isActive = st.key === activeKey;
+            const isAct = st.key === activeKey;
             return (
               <button
                 key={st.key}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`atlas-callout-row ${isActive ? 'atlas-callout-row--active' : ''}`}
+                className={`atls-leader-pin ${isAct ? 'atls-leader-pin--active' : ''}`}
+                style={{ left: `${st.labelX}%`, top: `${st.labelY}%` }}
                 onClick={() => setActiveKey(st.key)}
+                aria-label={`${st.key}: ${st.title}`}
               >
-                <span className="atlas-callout-key">{st.key}</span>
-                <span className="atlas-callout-body">
-                  <strong>{st.title}</strong>
-                  <span>{st.zone}</span>
-                </span>
+                {st.key}
               </button>
             );
           })}
         </div>
-
-        <div className="atls-callouts">
-          <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#E65B3C', textTransform: 'uppercase' }}>
-            ACTIVE NODE · {active.key} ({active.zone})
-          </div>
-          <span style={{ fontSize: '0.94rem', color: '#173C36', lineHeight: 1.55 }}>{active.detail}</span>
-        </div>
-
-        <div style={{ marginTop: '1.5rem' }}>
-          <button type="button" className="atlas-btn-primary" onClick={onRegister}>
-            Register for {workshop.code}
-          </button>
-        </div>
+        <span className="atlas-plate-caption">
+          SCHEMATIC DEMONSTRATION · SELECT SURVEY MARKER A–E
+        </span>
       </div>
 
-      <div className="atlas-atls-plate-col">
-        <div className="atls-plate-box">
-          <img
-            src="/atlas/frontispiece-plate.webp"
-            alt="ATLS anatomical thoracic and cervical survey engraving"
-            className="atlas-plate-img"
-          />
-          <span className="atlas-plate-caption">
-            FIG. I · A–B–C–D–E ANATOMICAL LANDMARKS ({active.key})
-          </span>
+      <div className="atlas-atls-copy">
+        <span className="atlas-schematic-tag">Schematic Demonstration · Primary Trauma Survey</span>
+        <p className="atlas-exhibit__copy">{workshop.description}</p>
+
+        <div className="atls-active-callout">
+          <div className="atls-active-callout__kicker">
+            NODE {active.key} · {active.zone}
+          </div>
+          <strong className="atls-active-callout__title">{active.title}</strong>
+          <p className="atls-active-callout__text">{active.detail}</p>
+        </div>
+
+        <ul className="atlas-exhibit__points">
+          {workshop.highlights.map((hl) => (
+            <li key={hl}>{hl}</li>
+          ))}
+        </ul>
+
+        <div className="atlas-exhibit__cta-row">
+          <button type="button" className="atlas-btn-primary" onClick={onRegister}>
+            Register for Workshop
+          </button>
+          <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+            <span>View Full Brief</span>
+            <ArrowUpRight size={15} />
+          </Link>
         </div>
       </div>
     </div>
@@ -85,7 +161,7 @@ export function AtlsExhibitComposition({
 }
 
 /* ======================================================
-   EXHIBIT II — MICROSURGICAL SUTURING (Wide Horizontal Macro Seam)
+   EXHIBIT II — MICROSURGICAL SUTURING (Wide Macro Horizontal Seam)
    ====================================================== */
 export function SuturingExhibitComposition({
   workshop,
@@ -106,24 +182,24 @@ export function SuturingExhibitComposition({
     setTension(norm);
   };
 
-  const gap = (1 - tension) * 58;
-  const leftEdge = 320 - gap;
-  const rightEdge = 320 + gap;
-  const sag = (1 - tension) * 32;
+  const gap = (1 - tension) * 68;
+  const leftEdge = 360 - gap;
+  const rightEdge = 360 + gap;
+  const sag = (1 - tension) * 34;
 
   return (
     <div className="atlas-comp-suture">
       <div className="suture-stage-wide">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <span className="atlas-schematic-tag">Schematic Simulation · Macro Tissue Approximation</span>
-          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', color: '#173C36' }}>
-            TENSION INDEX: {Math.round(tension * 100)}%
+        <div className="suture-stage-top">
+          <span className="atlas-schematic-tag">Schematic Demonstration · Macro Dermal Closure</span>
+          <span className="suture-tension-readout">
+            TENSION {Math.round(tension * 100)}%
           </span>
         </div>
 
         <svg
           ref={svgRef}
-          viewBox="0 0 640 190"
+          viewBox="0 0 720 190"
           className="suture-svg"
           role="slider"
           aria-label="Suture tension control"
@@ -142,30 +218,32 @@ export function SuturingExhibitComposition({
             draggingRef.current = false;
           }}
         >
+          {/* Left & Right Tissue Lips Deforming with Tension */}
           <path
-            d={`M 0 18 L ${leftEdge} 18 Q ${leftEdge - 8} 95 ${leftEdge} 172 L 0 172 Z`}
-            fill="#E4DBD3"
+            d={`M 0 18 L ${leftEdge} 18 Q ${leftEdge - 10 + tension * 8} 95 ${leftEdge} 172 L 0 172 Z`}
+            fill="#E7DCD2"
             stroke="#173C36"
             strokeWidth="1.5"
           />
           <path
-            d={`M 640 18 L ${rightEdge} 18 Q ${rightEdge + 8} 95 ${rightEdge} 172 L 640 172 Z`}
-            fill="#E4DBD3"
+            d={`M 720 18 L ${rightEdge} 18 Q ${rightEdge + 10 - tension * 8} 95 ${rightEdge} 172 L 720 172 Z`}
+            fill="#E7DCD2"
             stroke="#173C36"
             strokeWidth="1.5"
           />
 
-          {[42, 76, 114, 148].map((y) => (
+          {[38, 76, 114, 152].map((y) => (
             <g key={y}>
               <path
-                d={`M ${leftEdge - 42} ${y} Q 320 ${y + sag} ${rightEdge + 42} ${y}`}
+                d={`M ${leftEdge - 48} ${y} Q 360 ${y + sag} ${rightEdge + 48} ${y}`}
                 fill="none"
                 stroke="#173C36"
                 strokeWidth="2.2"
                 strokeLinecap="round"
               />
-              <circle cx={leftEdge - 42} cy={y} r="3.4" fill="#E65B3C" />
-              <circle cx={rightEdge + 42} cy={y} r="2.2" fill="#173C36" />
+              {/* Vermilion surgical knot & anchor points */}
+              <circle cx={leftEdge - 48} cy={y} r={3.2 + tension * 1.1} fill="#E65B3C" />
+              <circle cx={rightEdge + 48} cy={y} r="2.2" fill="#173C36" />
             </g>
           ))}
         </svg>
@@ -187,10 +265,10 @@ export function SuturingExhibitComposition({
               Approximate Wound
             </button>
           </div>
-          <span style={{ fontSize: '0.84rem', color: '#173C36' }}>
+          <span className="suture-feedback-note">
             {tension > 0.8
-              ? 'Edges approximated cleanly without strangulation.'
-              : 'Drag horizontally across the wound seam or press Approximate Wound.'}
+              ? 'Margins approximated evenly along dermal plane.'
+              : 'Drag across the tissue seam or tap Approximate Wound.'}
           </span>
         </div>
       </div>
@@ -203,9 +281,15 @@ export function SuturingExhibitComposition({
               <li key={hl}>{hl}</li>
             ))}
           </ul>
-          <button type="button" className="atlas-btn-primary" onClick={onRegister}>
-            Register for {workshop.code}
-          </button>
+          <div className="atlas-exhibit__cta-row">
+            <button type="button" className="atlas-btn-primary" onClick={onRegister}>
+              Register for Workshop
+            </button>
+            <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+              <span>View Full Brief</span>
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
@@ -213,15 +297,15 @@ export function SuturingExhibitComposition({
 }
 
 /* ======================================================
-   EXHIBIT III — 12-LEAD ECG (Panoramic Strip Behind Oversized Typography)
+   EXHIBIT III — SCHEMATIC RHYTHM STRIP (Edge-to-Edge Millimeter Strip + Calipers)
    ====================================================== */
 type RhythmMode = 'sinus' | 'stemi' | 'vtach' | 'chb';
 
-const RHYTHM_MODES: Array<{ id: RhythmMode; label: string; bpm: string; note: string }> = [
-  { id: 'sinus', label: 'Normal Sinus', bpm: '72 BPM', note: 'Regular narrow QRS · upright P preceding every QRS complex.' },
-  { id: 'stemi', label: 'Anterior STEMI', bpm: '96 BPM', note: 'Pronounced convex ST-segment elevation across precordial V1–V4.' },
-  { id: 'vtach', label: 'VTach', bpm: '172 BPM', note: 'Wide-complex monomorphic ventricular tachycardia.' },
-  { id: 'chb', label: 'Complete Heart Block', bpm: '38 BPM', note: 'AV dissociation: independent atrial P waves & slow escape rhythm.' },
+const RHYTHM_MODES: Array<{ id: RhythmMode; label: string; rateNote: string; morphology: string }> = [
+  { id: 'sinus', label: 'Normal Sinus', rateNote: '72 bpm · 25 mm/s', morphology: 'Regular narrow QRS · Upright P preceding each QRS complex.' },
+  { id: 'stemi', label: 'Anterior Ischemia Pattern', rateNote: '96 bpm · 25 mm/s', morphology: 'Schematic convex ST-segment elevation morphology.' },
+  { id: 'vtach', label: 'Wide-Complex Tachycardia', rateNote: '172 bpm · 25 mm/s', morphology: 'Monomorphic broad-complex rapid ventricular rhythm.' },
+  { id: 'chb', label: 'AV Dissociation', rateNote: '38 bpm · 25 mm/s', morphology: 'Independent atrial P waves dissociated from ventricular escape.' },
 ];
 
 function sampleRhythmY(xNorm: number, mode: RhythmMode): number {
@@ -258,6 +342,7 @@ export function EcgExhibitComposition({
   onRegister: () => void;
 }) {
   const [mode, setMode] = useState<RhythmMode>('sinus');
+  const [caliperX, setCaliperX] = useState(38);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const modeRef = useRef<RhythmMode>(mode);
   modeRef.current = mode;
@@ -282,24 +367,24 @@ export function EcgExhibitComposition({
       }
 
       ctx.clearRect(0, 0, cw, ch);
-      const midY = ch * 0.72;
-      const amp = ch * 0.3;
+      const midY = ch * 0.76;
+      const amp = ch * 0.28;
 
       ctx.beginPath();
-      const step = Math.max(2, Math.floor(cw / 420));
+      const step = Math.max(2, Math.floor(cw / 460));
       for (let x = 0; x <= cw; x += step) {
         const t = x / cw + phase;
         const y = midY - sampleRhythmY(t, modeRef.current) * amp;
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = 'rgba(23, 60, 54, 0.85)';
+      ctx.strokeStyle = '#173C36';
       ctx.lineWidth = 2.4 * dpr;
       ctx.lineJoin = 'round';
       ctx.stroke();
 
       if (!reduced) {
-        phase += 0.0028;
+        phase += 0.0024;
         rafId = requestAnimationFrame(draw);
       }
     };
@@ -314,11 +399,21 @@ export function EcgExhibitComposition({
     <div className="atlas-comp-ecg">
       <div className="ecg-panoramic-hero">
         <canvas ref={canvasRef} className="ecg-panoramic-canvas" />
+
+        {/* Subtle interactive vermilion R-R reference caliper */}
+        <div
+          className="ecg-caliper-line"
+          style={{ left: `${caliperX}%` }}
+          aria-hidden="true"
+        >
+          <span className="ecg-caliper-cap" />
+        </div>
+
         <div className="ecg-panoramic-type">
-          <span className="atlas-schematic-tag">Schematic Demonstration · Live Strip Behind Display</span>
+          <span className="atlas-schematic-tag">Schematic Rhythm Strip · Educational Morphology</span>
           <div className="ecg-bpm-display">
-            <span>{active.bpm}</span>
-            <span className="ecg-bpm-mode">{active.label}</span>
+            <span>{active.label}</span>
+            <span className="ecg-bpm-mode">{active.rateNote}</span>
           </div>
         </div>
       </div>
@@ -336,25 +431,39 @@ export function EcgExhibitComposition({
                 {m.label}
               </button>
             ))}
+            <button
+              type="button"
+              className="atlas-preset-pill"
+              onClick={() => setCaliperX((x) => (x > 65 ? 24 : x + 14))}
+              title="Move vermilion caliper marker across strip"
+            >
+              Shift Vermilion Caliper
+            </button>
           </div>
           <p style={{ margin: '0.85rem 0 0 0', fontSize: '0.94rem', color: '#202522' }}>
-            {active.note} — {workshop.description}
+            {active.morphology} — {workshop.description}
           </p>
         </div>
 
-        <button type="button" className="atlas-btn-primary" onClick={onRegister}>
-          Register for {workshop.code}
-        </button>
+        <div className="atlas-exhibit__cta-row">
+          <button type="button" className="atlas-btn-primary" onClick={onRegister}>
+            Register for Workshop
+          </button>
+          <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+            <span>View Full Brief</span>
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
       </div>
     </div>
   );
 }
 
 /* ======================================================
-   EXHIBIT IV — eFAST ULTRASOUND (Side-by-Side Comparative Diptych)
+   EXHIBIT IV — eFAST & BEDSIDE ULTRASOUND (~1.5x Scaled Dual-Layer Aperture)
    ====================================================== */
 const EFAST_WINDOWS = [
-  { id: 'pericardial', label: 'Pericardial', x: 52, y: 37, finding: 'Subxiphoid view inspecting fibrous pericardium for anechoic tamponade collection.' },
+  { id: 'pericardial', label: 'Pericardial', x: 52, y: 37, finding: 'Subxiphoid window inspecting fibrous pericardium for anechoic tamponade collection.' },
   { id: 'morison', label: 'Morison’s Pouch', x: 38, y: 47, finding: 'RUQ hepatorenal recess: most sensitive supine intraperitoneal dependent pocket.' },
   { id: 'splenorenal', label: 'Splenorenal', x: 64, y: 49, finding: 'LUQ perisplenic and subdiaphragmatic interface assessing free fluid tracking.' },
   { id: 'pelvic', label: 'Pelvic', x: 50, y: 72, finding: 'Suprapubic longitudinal & transverse views posterior to bladder dome.' },
@@ -387,11 +496,11 @@ export function EfastExhibitComposition({
 
   return (
     <div className="atlas-comp-diptych">
-      {/* Left Diptych Leaf: Surface Anatomy + Live Aperture Lens */}
+      {/* ~1.5x Scaled Dual-Layer Acoustic Aperture Preserving Original Core Interaction */}
       <div className="diptych-leaf">
         <div
           ref={stageRef}
-          className="efast-lens-stage"
+          className="efast-lens-stage efast-lens-stage--expanded"
           onPointerMove={(e) => {
             if (e.buttons > 0 || e.pointerType === 'mouse') {
               moveLens(e.clientX, e.clientY);
@@ -409,11 +518,11 @@ export function EfastExhibitComposition({
             alt="eFAST internal ultrasound schematic cross-section"
             className="efast-layer"
             style={{
-              clipPath: `circle(68px at ${lens.x}% ${lens.y}%)`,
+              clipPath: `circle(84px at ${lens.x}% ${lens.y}%)`,
             }}
           />
           <div
-            className="efast-ring"
+            className="efast-ring efast-ring--expanded"
             style={{ left: `${lens.x}%`, top: `${lens.y}%` }}
             aria-hidden="true"
           />
@@ -421,7 +530,6 @@ export function EfastExhibitComposition({
         </div>
       </div>
 
-      {/* Right Diptych Leaf: Comparative Sonographic Window Inspector */}
       <div className="diptych-leaf diptych-leaf--panel">
         <span className="atlas-schematic-tag">Comparative Imaging · Acoustic Windows</span>
         <p className="atlas-exhibit__copy">{workshop.description}</p>
@@ -453,10 +561,14 @@ export function EfastExhibitComposition({
           </span>
         </div>
 
-        <div style={{ marginTop: '1.5rem' }}>
+        <div className="atlas-exhibit__cta-row" style={{ marginTop: '1.5rem' }}>
           <button type="button" className="atlas-btn-primary" onClick={onRegister}>
-            Register for {workshop.code}
+            Register for Workshop
           </button>
+          <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+            <span>View Full Brief</span>
+            <ArrowUpRight size={15} />
+          </Link>
         </div>
       </div>
     </div>
@@ -464,7 +576,7 @@ export function EfastExhibitComposition({
 }
 
 /* ======================================================
-   EXHIBIT V — ESCAPE ROOM (Centered Intimate Archival Folio + Vermilion Seal)
+   EXHIBIT V — THE MEDICAL ESCAPE ROOM (Physical Embossed Vermilion Wax Seal + Twine)
    ====================================================== */
 export function EscapeExhibitComposition({
   workshop,
@@ -477,48 +589,113 @@ export function EscapeExhibitComposition({
 
   return (
     <div className="atlas-comp-folio">
-      <div className="folio-envelope">
-        <span className="atlas-schematic-tag">Schematic Simulation · Sealed Archival Case Folio</span>
-        <p className="atlas-exhibit__copy" style={{ marginTop: '0.75rem', textAlign: 'center', marginInline: 'auto', maxWidth: '52ch' }}>
-          {workshop.description}
-        </p>
+      <div className={`wax-envelope ${unsealed ? 'wax-envelope--unsealed' : ''}`}>
+        {/* Crisp archival vermilion cord across the envelope */}
+        <svg viewBox="0 0 600 90" className="wax-twine-svg" aria-hidden="true">
+          <line
+            x1="0"
+            y1="45"
+            x2={unsealed ? '245' : '300'}
+            y2={unsealed ? '22' : '45'}
+            stroke="#C8371E"
+            strokeWidth="2.2"
+          />
+          <line
+            x1={unsealed ? '355' : '300'}
+            y1={unsealed ? '68' : '45'}
+            x2="600"
+            y2="45"
+            stroke="#C8371E"
+            strokeWidth="2.2"
+          />
+          <path d="M0 16 L300 72 L600 16" fill="none" stroke="rgba(23,60,54,0.2)" strokeWidth="1.2" />
+        </svg>
 
-        <div className="folio-card" style={{ marginTop: '1.25rem', textAlign: 'center' }}>
+        <div className="wax-envelope__body">
+          <span className="atlas-schematic-tag">Schematic Simulation · Sealed Archival Case Folio</span>
+          <p className="atlas-exhibit__copy" style={{ marginInline: 'auto', maxWidth: '48ch' }}>
+            {workshop.description}
+          </p>
+
           {!unsealed ? (
-            <>
-              <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.95rem', color: '#202522' }}>
-                Patient vitals and toxicology panel remain sealed under protocol. Break the wax seal to preview the opening bedside finding.
+            <div className="wax-seal-stage">
+              <button
+                type="button"
+                className="wax-seal-trigger"
+                onClick={() => setUnsealed(true)}
+                aria-label="Break physical vermilion wax seal to inspect the case clue"
+              >
+                <svg viewBox="0 0 120 120" className="wax-seal-svg" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="cinnabar-wax" cx="38%" cy="34%" r="64%">
+                      <stop offset="0%" stopColor="#F06848" />
+                      <stop offset="52%" stopColor="#D13C21" />
+                      <stop offset="88%" stopColor="#9A220E" />
+                      <stop offset="100%" stopColor="#6D1508" />
+                    </radialGradient>
+                  </defs>
+                  {/* Irregular organic melted wax edge */}
+                  <path
+                    d="M60 7 C74 6 88 14 99 23 C111 33 114 48 112 63 C110 78 104 94 92 103 C79 113 62 115 47 111 C32 107 16 99 10 85 C4 70 7 52 13 38 C20 23 38 9 60 7 Z"
+                    fill="url(#cinnabar-wax)"
+                  />
+                  {/* Recessed wax impression ring */}
+                  <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(90,15,6,0.55)" strokeWidth="2.4" />
+                  <circle cx="60" cy="60" r="31" fill="none" stroke="rgba(255,190,170,0.28)" strokeWidth="1" />
+                  <text
+                    x="60"
+                    y="67"
+                    textAnchor="middle"
+                    fill="rgba(255,234,226,0.88)"
+                    fontSize="24"
+                    fontFamily="Cormorant Garamond, Georgia, serif"
+                    fontWeight="700"
+                    letterSpacing="2"
+                  >
+                    T·M
+                  </text>
+                </svg>
+                <span className="wax-seal-caption">Press Wax Seal to Unseal Folio</span>
+              </button>
+            </div>
+          ) : (
+            <div className="wax-revealed-sheet">
+              <div className="wax-cracked-remnant" aria-hidden="true">
+                <span>SEAL FRACTURED · FOLIO UNLOCKED</span>
+              </div>
+              <p className="wax-clue-headline">
+                Clue 01: BP 84/52 mmHg · HR 128 bpm · Widened mediastinum on upright film.
+              </p>
+              <p style={{ margin: '0 0 1.15rem 0', fontSize: '0.88rem', color: '#36413D' }}>
+                Teams decode sequential diagnostic locks inside the Escape Room to stabilize the patient before time expires.
               </p>
               <button
                 type="button"
-                className="folio-seal-btn"
-                onClick={() => setUnsealed(true)}
+                className="atlas-preset-pill"
+                onClick={() => setUnsealed(false)}
               >
-                Break Vermilion Seal
+                Re-seal Case Folio
               </button>
-            </>
-          ) : (
-            <>
-              <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.95rem', color: '#173C36', fontWeight: 600 }}>
-                Clue 01: BP 84/52 mmHg · HR 128 bpm · Widened mediastinum on upright film.
-              </p>
-              <p style={{ margin: '0 0 1.2rem 0', fontSize: '0.88rem', color: '#36413D' }}>
-                Teams decode sequential diagnostic locks inside the Escape Room to stabilize the patient before time expires.
-              </p>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="atlas-preset-pill"
-                  onClick={() => setUnsealed(false)}
-                >
-                  Re-seal Case Folio
-                </button>
-                <button type="button" className="atlas-btn-primary" onClick={onRegister}>
-                  Register for {workshop.code}
-                </button>
-              </div>
-            </>
+            </div>
           )}
+
+          {/* Non-blocking always-available Workshop highlights & registration */}
+          <div className="wax-accessible-footer">
+            <ul className="atlas-exhibit__points" style={{ textAlign: 'left', margin: 0 }}>
+              {workshop.highlights.map((hl) => (
+                <li key={hl}>{hl}</li>
+              ))}
+            </ul>
+            <div className="atlas-exhibit__cta-row" style={{ justifyContent: 'center' }}>
+              <button type="button" className="atlas-btn-primary" onClick={onRegister}>
+                Register for Workshop
+              </button>
+              <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+                <span>View Full Brief</span>
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -526,13 +703,29 @@ export function EscapeExhibitComposition({
 }
 
 /* ======================================================
-   EXHIBIT VI — ABSTRACT PREP CLINIC (Split Typographic IMRAD Transformation)
+   EXHIBIT VI — RESEARCH CLINIC (Raw Margin Markups -> Structured Manuscript)
    ====================================================== */
-const IMRAD_BLOCKS = [
-  { tag: '01 · INTRODUCTION', text: 'Clinical rationale & clear hypothesis framing (respecting 500 / 1,000 word limits).' },
-  { tag: '02 · AIMS & OBJECTIVES', text: 'Explicit primary & secondary clinical endpoints before data collection.' },
-  { tag: '03 · METHODOLOGY', text: 'IEC approval + study design with zero college identifiers under anonymity.' },
-  { tag: '04 · RESULTS & CONCLUSION', text: 'Biostatistics summary + numbered Vancouver [1] citations.' },
+const MANUSCRIPT_STEPS = [
+  {
+    tag: '01 · INTRODUCTION',
+    rawNote: 'Unfocused background · missing rationale',
+    text: 'Focused clinical rationale & hypothesis framing (within competition limits: 500 / 1,000 words).',
+  },
+  {
+    tag: '02 · AIMS & OBJECTIVES',
+    rawNote: 'Mixed outcomes · unclear endpoints',
+    text: 'Explicit primary & secondary clinical endpoints defined before data analysis.',
+  },
+  {
+    tag: '03 · METHODOLOGY',
+    rawNote: 'College name leaked on slide 4 (!)',
+    text: 'IEC approval + study design stripped of every institutional identifier.',
+  },
+  {
+    tag: '04 · RESULTS & REFERENCES',
+    rawNote: 'APA citations · raw spreadsheets',
+    text: 'Concise biostatistics summary + uniform Vancouver [1] referencing.',
+  },
 ];
 
 export function ClinicExhibitComposition({
@@ -550,7 +743,7 @@ export function ClinicExhibitComposition({
     if (!flipRef.current) return;
     const st = flipRef.current;
     flipRef.current = null;
-    Flip.from(st, { duration: 0.38, ease: 'power3.out', stagger: 0.04 });
+    Flip.from(st, { duration: 0.36, ease: 'power3.out', stagger: 0.04 });
   }, [calibrated]);
 
   const toggle = () => {
@@ -563,23 +756,27 @@ export function ClinicExhibitComposition({
   return (
     <div className="atlas-comp-clinic">
       <div className="clinic-manifesto-top">
-        <span className="atlas-schematic-tag">Illustrative Formatting Model · 20 Jan 2027 Deadline</span>
+        <span className="atlas-schematic-tag">Editorial Manuscript Critique · 20 Jan 2027 Deadline</span>
         <blockquote className="clinic-pullquote">
-          “Precision in research begins before the podium: anonymised institutions, verified IEC ethics, and disciplined Vancouver referencing.”
+          “Precision begins before the podium: anonymised institutions, verified IEC ethics, and disciplined Vancouver referencing.”
         </blockquote>
         <div className="clinic-top-actions">
           <p className="atlas-exhibit__copy" style={{ margin: 0 }}>{workshop.description}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
+          <div className="atlas-exhibit__cta-row">
             <button
               type="button"
               className="atlas-preset-pill atlas-preset-pill--active"
               onClick={toggle}
             >
-              {calibrated ? 'Scatter Draft Notes' : 'Calibrate IMRAD Structure'}
+              {calibrated ? 'View Vermilion Markups' : 'Apply Editorial Structure'}
             </button>
             <button type="button" className="atlas-btn-primary" onClick={onRegister}>
-              Register for {workshop.code}
+              Register for Workshop
             </button>
+            <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+              <span>View Full Brief</span>
+              <ArrowUpRight size={15} />
+            </Link>
           </div>
         </div>
       </div>
@@ -588,9 +785,14 @@ export function ClinicExhibitComposition({
         ref={gridRef}
         className={`manuscript-grid ${calibrated ? 'manuscript-grid--aligned' : ''}`}
       >
-        {IMRAD_BLOCKS.map((b) => (
-          <div key={b.tag} className="manuscript-block">
+        {MANUSCRIPT_STEPS.map((b) => (
+          <div key={b.tag} className={`manuscript-block ${calibrated ? 'manuscript-block--clean' : ''}`}>
             <span className="manuscript-block__tag">{b.tag}</span>
+            {!calibrated && (
+              <div className="manuscript-raw-note">
+                ✗ {b.rawNote}
+              </div>
+            )}
             <span>{b.text}</span>
           </div>
         ))}

@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
-import { Flip } from 'gsap/Flip';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, FileText, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Layers, X } from 'lucide-react';
 import {
   EVENTS_DATA,
   SCHEDULE_DAYS,
@@ -15,7 +14,7 @@ import { ArenaTectonics } from '../components/arena/ArenaTectonics';
 import { RegistrationDrawer } from '../components/RegistrationDrawer';
 import '../styles/arena.css';
 
-gsap.registerPlugin(Flip, ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORIES: Array<'All' | EventCategory> = [
   'All',
@@ -26,21 +25,16 @@ const CATEGORIES: Array<'All' | EventCategory> = [
 ];
 
 export function EventsPage() {
-  const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
 
-  const initialEvent =
-    (slug && EVENTS_DATA.find((e) => e.slug === slug)) || EVENTS_DATA[0];
-
   const [selectedCat, setSelectedCat] = useState<'All' | EventCategory>('All');
-  const [activeSlug, setActiveSlug] = useState<string>(initialEvent.slug);
-  const [dossierExpanded, setDossierExpanded] = useState<boolean>(Boolean(slug));
+  const [activeSlug, setActiveSlug] = useState<string>(EVENTS_DATA[0].slug);
+  const [allDrawerOpen, setAllDrawerOpen] = useState(false);
   const [regOpen, setRegOpen] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const dossierRef = useRef<HTMLDivElement>(null);
-  const flipStateRef = useRef<Flip.FlipState | null>(null);
   const shaftRef = useRef<HTMLDivElement>(null);
+  const rulerBtnsRef = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const filteredEvents =
     selectedCat === 'All'
@@ -50,18 +44,14 @@ export function EventsPage() {
   const activeEvent: EventEntry =
     EVENTS_DATA.find((e) => e.slug === activeSlug) || EVENTS_DATA[0];
 
-  // Sync URL param changes (browser back/forward or shared link)
+  // Auto-scroll active tick in mobile horizontal ruler cleanly into view
   useEffect(() => {
-    if (slug) {
-      const match = EVENTS_DATA.find((e) => e.slug === slug);
-      if (match) {
-        setActiveSlug(match.slug);
-        setDossierExpanded(true);
-      }
+    const btn = rulerBtnsRef.current[activeEvent.slug];
+    if (btn && window.innerWidth <= 960) {
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
-  }, [slug]);
+  }, [activeEvent.slug]);
 
-  // Dynamic scroll reveal + Electric Cobalt directional shaft scrub
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -70,7 +60,7 @@ export function EventsPage() {
     const ctx = gsap.context(() => {
       if (shaftRef.current) {
         gsap.to(shaftRef.current, {
-          xPercent: -24,
+          xPercent: -22,
           scrollTrigger: {
             trigger: '.arena-hero',
             start: 'top top',
@@ -82,7 +72,7 @@ export function EventsPage() {
 
       gsap.utils.toArray<HTMLElement>('.arena-reveal').forEach((el) => {
         gsap.from(el, {
-          y: 28,
+          y: 24,
           opacity: 0,
           duration: 0.55,
           ease: 'power3.out',
@@ -98,46 +88,28 @@ export function EventsPage() {
     return () => ctx.revert();
   }, []);
 
-  // GSAP Flip transition (< 400ms) when toggling between Tectonic Stage and Alabaster Dossier
-  useLayoutEffect(() => {
-    if (!flipStateRef.current || !dossierRef.current) return;
-    const state = flipStateRef.current;
-    flipStateRef.current = null;
-    Flip.from(state, {
-      duration: 0.36,
-      ease: 'power3.out',
-      absolute: false,
-      nested: true,
-    });
-  }, [dossierExpanded, activeSlug]);
-
-  const selectEvent = useCallback(
-    (ev: EventEntry, expandDossier = false) => {
-      if (dossierRef.current) {
-        flipStateRef.current = Flip.getState(dossierRef.current);
-      }
-      setActiveSlug(ev.slug);
-      if (expandDossier) setDossierExpanded(true);
-      navigate(`/events/${ev.slug}`, { replace: false });
-    },
-    [navigate]
-  );
-
-  const toggleDossier = useCallback(() => {
-    if (dossierRef.current) {
-      flipStateRef.current = Flip.getState(dossierRef.current);
-    }
-    setDossierExpanded((v) => !v);
-  }, []);
+  // Lock body scroll & Escape handler when All 12 Index Drawer opens
+  useEffect(() => {
+    if (!allDrawerOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAllDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [allDrawerOpen]);
 
   const scrollToProgramme = useCallback(() => {
-    const el = document.getElementById('arena-programme');
-    el?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('arena-programme')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
   return (
     <div ref={rootRef} className="arena-root">
-      {/* STATE A — THE MONUMENT (IMMEDIATE ARRIVAL, ZERO LOADING GATE) */}
+      {/* MONUMENTAL HERO */}
       <header className="arena-hero">
         <div ref={shaftRef} className="arena-light-shaft" aria-hidden="true" />
         <div className="arena-hero__inner">
@@ -162,7 +134,7 @@ export function EventsPage() {
                 onClick={() => setRegOpen(true)}
               >
                 Register Delegate
-                <ArrowUpRight size={18} />
+                <ArrowUpRight size={17} />
               </button>
               <button
                 type="button"
@@ -176,238 +148,151 @@ export function EventsPage() {
         </div>
       </header>
 
-      {/* STATE B & C — ARCHITECTURAL SPINE + DISCIPLINE TECTONICS + ALABASTER DOSSIER */}
-      <main id="main-content" className="arena-workspace">
-        <div className="arena-filter-bar">
-          <div className="arena-tabs" role="tablist" aria-label="Filter disciplines">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={selectedCat === cat}
-                className={`arena-tab ${selectedCat === cat ? 'arena-tab--active' : ''}`}
-                onClick={() => {
-                  setSelectedCat(cat);
-                  const first =
-                    cat === 'All'
-                      ? EVENTS_DATA[0]
-                      : EVENTS_DATA.find((e) => e.category === cat);
-                  if (first) selectEvent(first, false);
-                }}
-              >
-                {cat}
-              </button>
-            ))}
+      {/* FULL-BLEED 100vw 5-LAYER ARCHITECTURAL STAGE + TRANSLUCENT MONOLITH RULER */}
+      <main id="main-content" className="arena-spatial-band">
+        <div className="arena-controls-wrap">
+          <div className="arena-filter-bar">
+            <div className="arena-tabs" role="tablist" aria-label="Filter disciplines">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCat === cat}
+                  className={`arena-tab ${selectedCat === cat ? 'arena-tab--active' : ''}`}
+                  onClick={() => {
+                    setSelectedCat(cat);
+                    const first =
+                      cat === 'All'
+                        ? EVENTS_DATA[0]
+                        : EVENTS_DATA.find((e) => e.category === cat);
+                    if (first) setActiveSlug(first.slug);
+                  }}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="arena-all-index-btn"
+              onClick={() => setAllDrawerOpen(true)}
+            >
+              <Layers size={14} />
+              <span>All 12 Disciplines</span>
+            </button>
           </div>
 
-          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', color: '#A3A9B8' }}>
-            ACTIVE: {activeEvent.index} / 12 · {activeEvent.dayTag}
-          </span>
-        </div>
-
-        <div className="arena-spine-layout">
-          {/* Continuous Architectural Spine (12 Monolith Fins) */}
-          <nav className="arena-spine" aria-label="Event disciplines">
+          {/* Translucent Monolith Ruler (01–12 Architectural Numbered Ticks) */}
+          <nav className="arena-ruler" aria-label="Select event monolith">
             {filteredEvents.map((ev) => {
-              const active = ev.slug === activeEvent.slug;
+              const isActive = ev.slug === activeEvent.slug;
               return (
                 <button
                   key={ev.code}
+                  ref={(el) => {
+                    rulerBtnsRef.current[ev.slug] = el;
+                  }}
                   type="button"
-                  className={`arena-fin ${active ? 'arena-fin--active' : ''}`}
-                  onClick={() => selectEvent(ev, false)}
+                  className={`arena-ruler__tick ${isActive ? 'arena-ruler__tick--active' : ''}`}
+                  onClick={() => setActiveSlug(ev.slug)}
+                  aria-current={isActive ? 'true' : undefined}
                 >
-                  <span className="arena-fin__idx">{ev.index}</span>
-                  <span>
-                    <span className="arena-fin__title">{ev.title}</span>
-                    <span className="arena-fin__meta">
-                      {ev.category} · {ev.division}
-                    </span>
-                  </span>
-                  <span className="arena-fin__day">{ev.dayTag}</span>
+                  <span className="arena-ruler__num">{ev.index}</span>
+                  <span className="arena-ruler__name">{ev.title.split('—')[0].trim()}</span>
                 </button>
               );
             })}
           </nav>
+        </div>
 
-          {/* Interactive Tectonic Stage + Expandable GSAP Flip Dossier */}
-          <div ref={dossierRef} className="arena-stage-card">
-            <div className="arena-tectonic-stage">
-              <div className="arena-tectonic-header">
+        {/* 5-Layer Borderless Stage Canvas */}
+        <section className="arena-stage-fullbleed" aria-live="polite">
+          {/* Layer 04: Directional Cobalt Volumetric Beam */}
+          <div className="arena-stage-beam" aria-hidden="true" />
+          {/* Layer 01 & 02: Ground Horizon Coordinate & Cast Contact Shadow */}
+          <div className="arena-stage-horizon" aria-hidden="true" />
+
+          <div className="arena-stage-grid">
+            {/* Layer 05: Unboxed Editorial Foreground */}
+            <div className="arena-stage-editorial">
+              <div className="arena-stage-meta">
+                <span>DISCIPLINE {activeEvent.index} / 12</span>
+                <span>·</span>
+                <span>{activeEvent.category}</span>
+                <span>·</span>
+                <span>{activeEvent.dayTag}</span>
+              </div>
+
+              <h2 className="arena-stage-title">{activeEvent.title}</h2>
+              <p className="arena-stage-desc">{activeEvent.description}</p>
+
+              <dl className="arena-stage-specs">
                 <div>
-                  <span className="arena-tectonic-code">
-                    {activeEvent.code} · {activeEvent.category} · {activeEvent.venue}
-                  </span>
+                  <dt>Venue</dt>
+                  <dd>{activeEvent.venue}</dd>
                 </div>
-                <span className="arena-tectonic-code">{activeEvent.schedule}</span>
-              </div>
+                <div>
+                  <dt>Schedule</dt>
+                  <dd>{activeEvent.schedule}</dd>
+                </div>
+                <div>
+                  <dt>Format</dt>
+                  <dd>{activeEvent.teamSize}</dd>
+                </div>
+              </dl>
 
-              <div className="arena-tectonic-canvas">
-                <ArenaTectonics event={activeEvent} />
-              </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-                <span className="arena-tectonic-code">{activeEvent.teamSize}</span>
+              <div className="arena-stage-actions">
+                <Link
+                  to={`/events/${activeEvent.slug}`}
+                  className="arena-btn-primary"
+                >
+                  <span>View Event</span>
+                  <ArrowRight size={16} />
+                </Link>
                 <button
                   type="button"
-                  className="arena-btn-primary"
-                  onClick={toggleDossier}
-                  aria-expanded={dossierExpanded}
+                  className="arena-btn-subtle"
+                  onClick={() => setRegOpen(true)}
                 >
-                  <FileText size={16} />
-                  <span>{dossierExpanded ? 'Collapse Dossier' : 'Open Official Dossier'}</span>
-                  {dossierExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  Register
                 </button>
               </div>
             </div>
 
-            {dossierExpanded ? (
-              <div className="arena-dossier">
-                <div className="arena-dossier__top">
-                  <div>
-                    <span className="arena-dossier__spec-lbl">
-                      OFFICIAL DOSSIER · {activeEvent.code} · {activeEvent.division}
-                    </span>
-                    <h2 className="arena-dossier__title">{activeEvent.title}</h2>
-                    <p className="arena-dossier__desc">{activeEvent.description}</p>
-                  </div>
-                </div>
-
-                <div className="arena-dossier__specs">
-                  <div>
-                    <span className="arena-dossier__spec-lbl">Schedule</span>
-                    <span className="arena-dossier__spec-val">{activeEvent.schedule}</span>
-                  </div>
-                  <div>
-                    <span className="arena-dossier__spec-lbl">Venue</span>
-                    <span className="arena-dossier__spec-val">{activeEvent.venue}</span>
-                  </div>
-                  <div>
-                    <span className="arena-dossier__spec-lbl">Eligibility</span>
-                    <span className="arena-dossier__spec-val">{activeEvent.eligibility}</span>
-                  </div>
-                  <div>
-                    <span className="arena-dossier__spec-lbl">Entry Format</span>
-                    <span className="arena-dossier__spec-val">{activeEvent.teamSize}</span>
-                  </div>
-                  {activeEvent.deadline && (
-                    <div>
-                      <span className="arena-dossier__spec-lbl">Key Deadline</span>
-                      <span className="arena-dossier__spec-val" style={{ color: '#233FE8' }}>
-                        {activeEvent.deadline}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="arena-dossier__rules">
-                  <h3>Rules &amp; Regulations</h3>
-                  <ul>
-                    {activeEvent.rules.map((r, i) => (
-                      <li key={i}>{r}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {activeEvent.dayOfRequirements && activeEvent.dayOfRequirements.length > 0 && (
-                  <div className="arena-dossier__rules">
-                    <h3>Day-of-Competition Requirements</h3>
-                    <ul>
-                      {activeEvent.dayOfRequirements.map((req, i) => (
-                        <li key={i}>{req}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div className="arena-dossier__actions">
-                  <button
-                    type="button"
-                    className="arena-btn-dossier"
-                    onClick={() => setRegOpen(true)}
-                  >
-                    Register for {activeEvent.title}
-                  </button>
-                  <button
-                    type="button"
-                    className="arena-btn-dossier-ghost"
-                    onClick={toggleDossier}
-                  >
-                    Return to Stage View
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="arena-dossier arena-dossier--collapsed">
-                <div>
-                  <span className="arena-dossier__spec-lbl">
-                    {activeEvent.code} · {activeEvent.division}
-                  </span>
-                  <strong style={{ fontSize: '1.15rem', display: 'block', marginTop: '0.2rem' }}>
-                    {activeEvent.title} — {activeEvent.rules.length} Official Rules Ready
-                  </strong>
-                </div>
-                <button
-                  type="button"
-                  className="arena-btn-dossier"
-                  onClick={toggleDossier}
-                >
-                  Inspect Rules &amp; Register
-                </button>
-              </div>
-            )}
+            {/* Layer 03: Heavy Sculptural Monument */}
+            <div className="arena-stage-sculpture">
+              <ArenaTectonics event={activeEvent} />
+            </div>
           </div>
-        </div>
+        </section>
       </main>
 
-      {/* DEADLINES + 3-DAY CHRONOLOGICAL PROGRAMME */}
+      {/* HAIRLINE ARCHITECTURAL 3-DAY CHRONOLOGICAL PROGRAMME */}
       <section id="arena-programme" className="arena-programme arena-reveal">
         <div className="arena-eyebrow">
           <span className="arena-eyebrow__pill">SUBMISSIONS &amp; TIMETABLE</span>
           <span>4–6 FEBRUARY 2027 · LTMMC SION</span>
         </div>
 
-        <h2
-          style={{
-            fontFamily: 'Barlow Condensed, sans-serif',
-            fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)',
-            fontWeight: 800,
-            textTransform: 'uppercase',
-            margin: '0 0 1.75rem 0',
-            color: '#FFFFFF',
-          }}
-        >
-          3-Day Chronological Programme
-        </h2>
+        <h2 className="arena-programme__heading">3-Day Chronological Programme</h2>
 
-        <div className="deadlines-strip" style={{ borderColor: 'rgba(238,236,229,0.14)' }}>
+        <div className="deadlines-strip arena-deadlines-hairline">
           {SUBMISSION_STANDARDS.map((std) => (
             <div key={std.label}>
               <div className="arena-tectonic-code" style={{ color: '#A3A9B8' }}>
                 {std.label}
               </div>
-              <div
-                style={{
-                  fontFamily: 'Barlow Condensed, sans-serif',
-                  fontSize: '1.85rem',
-                  fontWeight: 700,
-                  color: '#FFFFFF',
-                  margin: '0.25rem 0',
-                }}
-              >
-                {std.value}
-              </div>
-              <p style={{ margin: 0, fontSize: '0.88rem', color: '#A3A9B8', lineHeight: 1.5 }}>
-                {std.detail}
-              </p>
+              <div className="arena-deadline-val">{std.value}</div>
+              <p className="arena-deadline-detail">{std.detail}</p>
             </div>
           ))}
         </div>
 
         <div className="arena-programme__grid">
           {SCHEDULE_DAYS.map((slot) => (
-            <div key={slot.day} className="arena-day-block">
+            <div key={slot.day} className="arena-day-column">
               <div className="arena-day-block__head">
                 <span className="arena-day-block__title">{slot.day}</span>
                 <span className="arena-day-block__date">{slot.date}</span>
@@ -442,18 +327,80 @@ export function EventsPage() {
         </div>
       </section>
 
+      {/* ALL 12 DISCIPLINES SLIDE-OVER INDEX DRAWER */}
+      {allDrawerOpen && (
+        <div
+          className="arena-index-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="All 12 Disciplines Index"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setAllDrawerOpen(false);
+          }}
+        >
+          <aside className="arena-index-drawer">
+            <div className="arena-index-drawer__head">
+              <div>
+                <span className="arena-tectonic-code">TRINITY · THE ARENA</span>
+                <h3>All 12 Disciplines</h3>
+              </div>
+              <button
+                type="button"
+                className="reg-drawer__close"
+                onClick={() => setAllDrawerOpen(false)}
+                aria-label="Close disciplines index"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="arena-index-list">
+              {EVENTS_DATA.map((ev) => (
+                <div key={ev.code} className="arena-index-item">
+                  <button
+                    type="button"
+                    className={`arena-index-select ${ev.slug === activeEvent.slug ? 'arena-index-select--active' : ''}`}
+                    onClick={() => {
+                      setActiveSlug(ev.slug);
+                      setAllDrawerOpen(false);
+                    }}
+                  >
+                    <span className="arena-index-num">{ev.index}</span>
+                    <span>
+                      <strong>{ev.title}</strong>
+                      <span>
+                        {ev.category} · {ev.dayTag}
+                      </span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="arena-index-open"
+                    onClick={() => {
+                      setAllDrawerOpen(false);
+                      navigate(`/events/${ev.slug}`);
+                    }}
+                  >
+                    Dossier →
+                  </button>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
+      )}
+
       {/* MOBILE SINGLE COMPACT BOTTOM COMMAND BAR */}
       <div className="arena-mobile-bar">
         <span className="arena-mobile-bar__status">
-          EVENT {activeEvent.index}/12 · {activeEvent.dayTag}
+          {activeEvent.index}/12 · {activeEvent.title.split('—')[0].trim()}
         </span>
         <div className="arena-mobile-bar__btns">
           <button
             type="button"
             className="arena-mobile-bar__btn"
-            onClick={scrollToProgramme}
+            onClick={() => setAllDrawerOpen(true)}
           >
-            Index
+            All 12
           </button>
           <button
             type="button"

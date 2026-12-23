@@ -14,7 +14,6 @@
   padding-bottom: 1rem;
 }
 
-/* Subtle organic archive paper grain (static CSS SVG noise <= 0.025, zero animation) */
 .atlas-root::before {
   content: '';
   position: fixed;
@@ -26,7 +25,8 @@
 }
 
 .atlas-frontispiece,
-.atlas-body-layout {
+.atlas-body-layout,
+.atlas-detail-shell {
   position: relative;
   z-index: 1;
 }
@@ -91,12 +91,12 @@ header.trinity-nav.trinity-nav--atlas {
 /* Scientific Frontispiece Hero */
 .atlas-frontispiece {
   position: relative;
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: calc(var(--nav-height) + clamp(2rem, 5vh, 4rem)) var(--container-pad) clamp(3rem, 6vh, 5rem);
+  padding: calc(var(--nav-height) + clamp(2rem, 5vh, 4rem)) var(--container-pad) clamp(2.5rem, 5vh, 4rem);
   border-bottom: 1px solid #d9dfdc;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
@@ -107,7 +107,7 @@ header.trinity-nav.trinity-nav--atlas {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #173c36;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -122,20 +122,20 @@ header.trinity-nav.trinity-nav--atlas {
 
 .atlas-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(3.2rem, 6.8vw, 6.2rem);
+  font-size: clamp(3.1rem, 6.4vw, 5.8rem);
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: -0.02em;
   color: #173c36;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 1.35rem 0;
 }
 
 .atlas-lead {
-  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
   line-height: 1.7;
   color: #202522;
   max-width: 46ch;
-  margin: 0 0 2rem 0;
+  margin: 0 0 1.75rem 0;
 }
 
 .atlas-actions {
@@ -148,7 +148,8 @@ header.trinity-nav.trinity-nav--atlas {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.88rem 1.65rem;
+  min-height: 44px;
+  padding: 0.82rem 1.55rem;
   background: #173c36;
   color: #f1f0ea;
   font-size: 0.84rem;
@@ -168,7 +169,8 @@ header.trinity-nav.trinity-nav--atlas {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.88rem 1.45rem;
+  min-height: 44px;
+  padding: 0.82rem 1.4rem;
   border: 1px solid rgba(23, 60, 54, 0.35);
   color: #173c36;
   font-size: 0.84rem;
@@ -184,11 +186,39 @@ header.trinity-nav.trinity-nav--atlas {
   background: rgba(23, 60, 54, 0.06);
 }
 
-/* Frontispiece Specimen Plate with 6 Numbered Vermilion Pins */
+.atlas-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #173c36;
+  border-bottom: 1px solid rgba(230, 91, 60, 0.55);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.atlas-text-link:hover {
+  color: #e65b3c;
+  border-color: #e65b3c;
+}
+
+.atlas-exhibit__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Frontispiece Specimen Plate — Pure #FFFFFF white-point + multiply eliminates halo */
 .atlas-plate-stage {
   position: relative;
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   margin: 0 auto;
 }
 
@@ -196,9 +226,10 @@ header.trinity-nav.trinity-nav--atlas {
   width: 100%;
   height: auto;
   display: block;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 58%, transparent 98%);
-  mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 58%, transparent 98%);
+}
+
+.atlas-plate-img--pure {
+  mix-blend-mode: normal;
 }
 
 .atlas-pin {
@@ -223,34 +254,33 @@ header.trinity-nav.trinity-nav--atlas {
   background: #173c36;
 }
 
-/* Marginal Index Rail (Desktop) */
+/* Narrow 72px Roman Index Gutter */
 .atlas-body-layout {
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 var(--container-pad);
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: clamp(2rem, 4vw, 4rem);
+  grid-template-columns: 72px 1fr;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
   align-items: start;
 }
 
 .atlas-marginal-rail {
   position: sticky;
-  top: calc(var(--nav-height) + 2rem);
-  padding: 2rem 0;
+  top: calc(var(--nav-height) + 2.5rem);
+  padding: 1.5rem 0;
   border-right: 1px solid #d9dfdc;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1.15rem;
 }
 
 .atlas-rail-item {
   display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-  padding-right: 1rem;
-  text-align: left;
-  color: #5b6a66;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 0.9rem;
+  color: #6b7b77;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -260,20 +290,24 @@ header.trinity-nav.trinity-nav--atlas {
 
 .atlas-rail-item--active {
   color: #173c36;
-  font-weight: 600;
-  transform: translateX(4px);
+  font-weight: 700;
 }
 
 .atlas-rail-item__num {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  color: #e65b3c;
-  min-width: 24px;
+  font-size: 0.78rem;
 }
 
-.atlas-rail-item__title {
-  font-size: 0.84rem;
-  line-height: 1.3;
+.atlas-rail-item__pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.atlas-rail-item--active .atlas-rail-item__pip {
+  background: #e65b3c;
 }
 
 /* Exhibits Stack */
@@ -283,7 +317,7 @@ header.trinity-nav.trinity-nav--atlas {
 }
 
 .atlas-exhibit {
-  padding: clamp(2.75rem, 5.5vh, 4.5rem) 0;
+  padding: clamp(2.85rem, 6vh, 4.75rem) 0;
   border-bottom: 1px solid #d9dfdc;
   scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
@@ -294,34 +328,27 @@ header.trinity-nav.trinity-nav--atlas {
   justify-content: space-between;
   align-items: flex-end;
   gap: 1.25rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.1rem;
 }
 
 .atlas-exhibit__title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1;
   color: #173c36;
   margin: 0.35rem 0 0 0;
 }
 
 .atlas-exhibit__meta {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: #4f635e;
   text-align: right;
 }
 
-.atlas-exhibit__grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(1.5rem, 4vw, 3.25rem);
-  align-items: center;
-}
-
 .atlas-exhibit__copy {
-  font-size: 1rem;
+  font-size: 1.02rem;
   line-height: 1.72;
   color: #202522;
   margin: 0 0 1.25rem 0;
@@ -333,17 +360,8 @@ header.trinity-nav.trinity-nav--atlas {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: #36413d;
-}
-
-/* Interactive Exhibit Surfaces */
-.atlas-instrument {
-  position: relative;
-  border: 1px solid #c9d2ce;
-  background: #eae9e1;
-  padding: 1.25rem;
-  border-radius: 2px;
 }
 
 .atlas-preset-row {
@@ -354,11 +372,12 @@ header.trinity-nav.trinity-nav--atlas {
 }
 
 .atlas-preset-pill {
-  padding: 0.4rem 0.75rem;
+  min-height: 38px;
+  padding: 0.42rem 0.85rem;
   border: 1px solid rgba(23, 60, 54, 0.25);
   border-radius: 999px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: #173c36;
   background: #f1f0ea;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -373,107 +392,110 @@ header.trinity-nav.trinity-nav--atlas {
 
 .atlas-preset-pill:active,
 .atlas-btn-primary:active,
-.atlas-btn-secondary:active,
-.folio-seal-btn:active {
+.atlas-btn-secondary:active {
   transform: scale(0.975);
 }
 
 .atlas-schematic-tag {
   display: inline-block;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #e65b3c;
   margin-bottom: 0.75rem;
 }
 
-/* Exhibit I: Asymmetric ATLS Specimen + Hanging Marginal Callouts */
+/* Exhibit I: 55% Unboxed Specimen + Direct Vermilion Leader Pins */
 .atlas-comp-atls {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: 1.18fr 0.82fr;
   gap: clamp(1.5rem, 4vw, 3.25rem);
   align-items: center;
 }
 
-.atlas-marginal-callouts {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid #d9dfdc;
-  margin: 0.75rem 0;
-}
-
-.atlas-callout-row {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.65rem 0.75rem;
-  border-bottom: 1px solid #d9dfdc;
-  text-align: left;
-  transition: background-color 0.2s ease, padding-left 0.22s ease;
-}
-
-.atlas-callout-row:hover,
-.atlas-callout-row--active {
-  background: rgba(23, 60, 54, 0.06);
-  padding-left: 1rem;
-}
-
-.atlas-callout-key {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1px solid #173c36;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #173c36;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.atlas-callout-row--active .atlas-callout-key {
-  background: #e65b3c;
-  border-color: #e65b3c;
-  color: #ffffff;
-}
-
-.atlas-callout-body {
-  display: flex;
-  flex-direction: column;
-  font-size: 0.86rem;
-}
-
-.atlas-callout-body strong {
-  color: #173c36;
-}
-
-.atlas-callout-body span {
-  font-size: 0.76rem;
-  color: #4f635e;
-}
-
 .atlas-atls-plate-col {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 
-.atls-plate-box {
+.atls-plate-stage {
   position: relative;
-  max-width: 420px;
   width: 100%;
-  margin: 0 auto;
-  text-align: center;
+  max-width: 540px;
+}
+
+.atls-leaders-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.atls-leader-pin {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f1f0ea;
+  border: 1.5px solid #e65b3c;
+  color: #173c36;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.atls-leader-pin:hover,
+.atls-leader-pin--active {
+  background: #e65b3c;
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.14);
 }
 
 .atlas-plate-caption {
   display: block;
-  margin-top: 0.5rem;
+  margin-top: 0.65rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   letter-spacing: 0.14em;
   color: #4f635e;
+  text-align: center;
+}
+
+.atls-active-callout {
+  padding: 1rem 1.15rem;
+  background: #eae9e1;
+  border-left: 3px solid #e65b3c;
+  margin-bottom: 1.25rem;
+}
+
+.atls-active-callout__kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: #e65b3c;
+  margin-bottom: 0.25rem;
+}
+
+.atls-active-callout__title {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.38rem;
+  color: #173c36;
+  margin-bottom: 0.2rem;
+}
+
+.atls-active-callout__text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #202522;
 }
 
 .atls-callouts {
@@ -486,7 +508,7 @@ header.trinity-nav.trinity-nav--atlas {
   border-left: 2px solid #e65b3c;
 }
 
-/* Exhibit II: Wide Horizontal Macro Tissue Seam */
+/* Exhibit II: Full-Width Horizontal Macro Tissue Seam */
 .atlas-comp-suture {
   display: flex;
   flex-direction: column;
@@ -495,13 +517,29 @@ header.trinity-nav.trinity-nav--atlas {
 
 .suture-stage-wide {
   background: #eae9e1;
-  border: 1px solid #c9d2ce;
+  border-top: 1px solid #c9d2ce;
+  border-bottom: 1px solid #c9d2ce;
   padding: 1.35rem;
+}
+
+.suture-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.suture-tension-readout {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #173c36;
 }
 
 .suture-svg {
   width: 100%;
-  height: 190px;
+  height: 195px;
   display: block;
   touch-action: none;
   cursor: ew-resize;
@@ -518,6 +556,11 @@ header.trinity-nav.trinity-nav--atlas {
   border-top: 1px solid #d9dfdc;
 }
 
+.suture-feedback-note {
+  font-size: 0.86rem;
+  color: #173C36;
+}
+
 .suture-notes-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -532,7 +575,7 @@ header.trinity-nav.trinity-nav--atlas {
   align-items: flex-start;
 }
 
-/* Exhibit III: Panoramic ECG Strip Running Behind Oversized Typography */
+/* Exhibit III: Panoramic Schematic Rhythm Strip + Calipers */
 .atlas-comp-ecg {
   display: flex;
   flex-direction: column;
@@ -541,10 +584,10 @@ header.trinity-nav.trinity-nav--atlas {
 
 .ecg-panoramic-hero {
   position: relative;
-  min-height: 265px;
+  min-height: 270px;
   display: flex;
   align-items: flex-start;
-  padding: 1.35rem clamp(1rem, 3vw, 2.25rem) 7.5rem;
+  padding: 1.35rem clamp(1rem, 3vw, 2.25rem) 8rem;
   border-top: 1px solid #c9d2ce;
   border-bottom: 1px solid #c9d2ce;
   background-color: #f1f0ea;
@@ -564,9 +607,30 @@ header.trinity-nav.trinity-nav--atlas {
   z-index: 1;
 }
 
+.ecg-caliper-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: rgba(230, 91, 60, 0.72);
+  z-index: 2;
+  pointer-events: none;
+  transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ecg-caliper-cap {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  background: #e65b3c;
+  border-radius: 50%;
+}
+
 .ecg-panoramic-type {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
 }
 
@@ -574,16 +638,16 @@ header.trinity-nav.trinity-nav--atlas {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 1.25rem;
+  gap: 1.1rem;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
   font-weight: 500;
-  line-height: 0.94;
-  color: rgba(23, 60, 54, 0.9);
+  line-height: 1;
+  color: #173c36;
 }
 
 .ecg-bpm-mode {
-  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
   font-style: italic;
   color: #e65b3c;
 }
@@ -596,24 +660,24 @@ header.trinity-nav.trinity-nav--atlas {
   gap: 1.25rem;
 }
 
-/* Exhibit IV: Comparative Imaging Diptych */
+/* Exhibit IV: ~1.5x Scaled eFAST Dual-Layer Aperture + Window Diptych */
 .atlas-comp-diptych {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+  grid-template-columns: 1.12fr 0.88fr;
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: center;
 }
 
 .diptych-leaf--panel {
   padding: 1.5rem;
-  border: 1px solid #c9d2ce;
+  border-top: 2px solid #173c36;
   background: #eae9e1;
 }
 
-.efast-lens-stage {
+.efast-lens-stage--expanded {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 520px;
   aspect-ratio: 3 / 4;
   margin: 0 auto;
   overflow: hidden;
@@ -633,13 +697,13 @@ header.trinity-nav.trinity-nav--atlas {
   pointer-events: none;
 }
 
-.efast-ring {
+.efast-ring--expanded {
   position: absolute;
-  width: 136px;
-  height: 136px;
+  width: 168px;
+  height: 168px;
   border-radius: 50%;
   border: 2px solid #e65b3c;
-  box-shadow: 0 0 0 1px rgba(241, 240, 234, 0.65);
+  box-shadow: 0 0 0 1px rgba(241, 240, 234, 0.72);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -648,53 +712,123 @@ header.trinity-nav.trinity-nav--atlas {
   position: absolute;
   left: 0.75rem;
   bottom: 0.75rem;
-  padding: 0.25rem 0.55rem;
-  background: rgba(23, 60, 54, 0.9);
+  padding: 0.28rem 0.6rem;
+  background: rgba(23, 60, 54, 0.92);
   color: #f1f0ea;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* Exhibit V: Centered Intimate Archival Folio + Vermilion Seal */
+/* Exhibit V: Centered 580px Physical Vermilion Wax Seal & Folded Envelope */
 .atlas-comp-folio {
   display: flex;
   justify-content: center;
 }
 
-.folio-envelope {
-  width: min(720px, 100%);
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  border: 1px solid #173c36;
-  outline: 1px solid #c9d2ce;
-  outline-offset: 6px;
+.wax-envelope {
+  position: relative;
+  width: min(580px, 100%);
   background: #eae9e1;
+  border: 1px solid #c9d2ce;
+  box-shadow: 0 18px 34px rgba(23, 60, 54, 0.08);
+  overflow: hidden;
+}
+
+.wax-twine-svg {
+  display: block;
+  width: 100%;
+  height: 64px;
+}
+
+.wax-envelope__body {
+  padding: 0.5rem clamp(1.25rem, 4vw, 2.5rem) 2.25rem;
   text-align: center;
 }
 
-.folio-card {
-  position: relative;
-  padding: 1.5rem;
-  background: #f1f0ea;
-  border: 1px solid #c9d2ce;
+.wax-seal-stage {
+  margin: 1.25rem 0 1.75rem;
+  display: flex;
+  justify-content: center;
 }
 
-.folio-seal-btn {
+.wax-seal-trigger {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.72rem 1.45rem;
-  background: #e65b3c;
-  color: #ffffff;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border-radius: 999px;
+  gap: 0.65rem;
+  padding: 0.5rem;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Exhibit VI: Split Typographic IMRAD Manifest */
+.wax-seal-trigger:hover {
+  transform: scale(1.04);
+}
+
+.wax-seal-trigger:active {
+  transform: scale(0.95);
+}
+
+.wax-seal-svg {
+  width: 104px;
+  height: 104px;
+  filter: drop-shadow(0 8px 14px rgba(109, 21, 8, 0.35));
+}
+
+.wax-seal-caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c8371e;
+  font-weight: 600;
+}
+
+.wax-revealed-sheet {
+  margin: 1rem 0 1.5rem;
+  padding: 1.35rem;
+  background: #f1f0ea;
+  border-top: 2px solid #c8371e;
+  animation: waxUnfold 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes waxUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.wax-cracked-remnant {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: #c8371e;
+  margin-bottom: 0.55rem;
+}
+
+.wax-clue-headline {
+  margin: 0 0 0.65rem 0;
+  font-size: 0.96rem;
+  color: #173c36;
+  font-weight: 600;
+}
+
+.wax-accessible-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid #d9dfdc;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* Exhibit VI: Manuscript Transformation */
 .atlas-comp-clinic {
   display: flex;
   flex-direction: column;
@@ -704,9 +838,9 @@ header.trinity-nav.trinity-nav--atlas {
 .clinic-pullquote {
   margin: 0.25rem 0 1.25rem 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem);
   font-style: italic;
-  line-height: 1.22;
+  line-height: 1.24;
   color: #173c36;
   border-left: 3px solid #e65b3c;
   padding-left: 1.25rem;
@@ -731,11 +865,15 @@ header.trinity-nav.trinity-nav--atlas {
 }
 
 .manuscript-block {
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1rem;
   background: #eae9e1;
-  border-left: 2px solid #173c36;
+  border-left: 2px solid #e65b3c;
   font-size: 0.84rem;
   line-height: 1.5;
+}
+
+.manuscript-block--clean {
+  border-left-color: #173c36;
 }
 
 .manuscript-block__tag {
@@ -744,6 +882,116 @@ header.trinity-nav.trinity-nav--atlas {
   color: #e65b3c;
   display: block;
   margin-bottom: 0.35rem;
+}
+
+.manuscript-raw-note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #c8371e;
+  margin-bottom: 0.35rem;
+}
+
+/* Confirmed Lab Directory Ledger */
+.atlas-bench-ledger {
+  border-top: 1px solid #c9d2ce;
+}
+
+.atlas-bench-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 200px auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #d9dfdc;
+}
+
+.atlas-bench-plate {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #e65b3c;
+}
+
+.atlas-bench-title {
+  display: block;
+  color: #173c36;
+  font-size: 0.98rem;
+}
+
+.atlas-bench-venue {
+  font-size: 0.82rem;
+  color: #4f635e;
+}
+
+.atlas-bench-sched {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: #202522;
+}
+
+.atlas-footnote {
+  margin-top: 1.5rem;
+  font-size: 0.86rem;
+  color: #4f635e;
+}
+
+.atlas-inline-btn {
+  color: #173c36;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Dedicated Detail Route (/workshops/:slug) */
+.atlas-detail-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + 2rem) var(--container-pad) 4.5rem;
+}
+
+.atlas-detail-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #d9dfdc;
+  margin-bottom: 2.5rem;
+}
+
+.atlas-detail-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.atlas-detail-plate-wrap {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.atlas-detail-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid #c9d2ce;
+  border-bottom: 1px solid #c9d2ce;
+}
+
+.atlas-detail-ledger p {
+  margin: 0;
+  color: #202522;
+  font-size: 0.96rem;
+}
+
+.atlas-detail-stepper {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 /* Mobile Bottom Pill for Living Atlas */
@@ -757,12 +1005,19 @@ header.trinity-nav.trinity-nav--atlas {
   .atlas-comp-atls,
   .atlas-comp-diptych,
   .suture-notes-row,
-  .manuscript-grid--aligned {
+  .manuscript-grid--aligned,
+  .atlas-detail-hero,
+  .atlas-detail-ledger {
     grid-template-columns: 1fr;
   }
 
   .atlas-marginal-rail {
     display: none;
+  }
+
+  .atlas-bench-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
   }
 }
 
@@ -803,6 +1058,7 @@ header.trinity-nav.trinity-nav--atlas {
   }
 
   .atlas-mobile-bar__btn {
+    min-height: 44px;
     padding: 0.48rem 0.85rem;
     border: 1px solid rgba(23, 60, 54, 0.3);
     border-radius: 2px;
@@ -811,6 +1067,8 @@ header.trinity-nav.trinity-nav--atlas {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #173c36;
+    display: inline-flex;
+    align-items: center;
   }
 
   .atlas-mobile-bar__btn--primary {

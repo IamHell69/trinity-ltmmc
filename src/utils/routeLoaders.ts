@@ -4,8 +4,12 @@ export const loadHomePage = () =>
   import('../pages/HomePage').then((m) => ({ default: m.HomePage }));
 export const loadEventsPage = () =>
   import('../pages/EventsPage').then((m) => ({ default: m.EventsPage }));
+export const loadEventDetailPage = () =>
+  import('../pages/EventDetailPage').then((m) => ({ default: m.EventDetailPage }));
 export const loadWorkshopsPage = () =>
   import('../pages/WorkshopsPage').then((m) => ({ default: m.WorkshopsPage }));
+export const loadWorkshopDetailPage = () =>
+  import('../pages/WorkshopDetailPage').then((m) => ({ default: m.WorkshopDetailPage }));
 export const loadTedxPage = () =>
   import('../pages/TedxPage').then((m) => ({ default: m.TedxPage }));
 export const loadAboutPage = () =>

@@ -1,14 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
-import {
-  SCHEDULE_DAYS,
-  SUBMISSION_STANDARDS,
-  WORKSHOPS_DATA,
-  type WorkshopEntry,
-} from '../data/trinityData';
+import { WORKSHOPS_DATA, type WorkshopEntry } from '../data/trinityData';
 import {
   AtlsExhibitComposition,
   ClinicExhibitComposition,
@@ -32,9 +27,7 @@ const PIN_POSITIONS = [
 ];
 
 export function WorkshopsPage() {
-  const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
-
   const [activeIndex, setActiveIndex] = useState(0);
   const [regOpen, setRegOpen] = useState(false);
   const [regCode, setRegCode] = useState(WORKSHOPS_DATA[0].code);
@@ -42,29 +35,12 @@ export function WorkshopsPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const pinRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const scrollToExhibit = useCallback(
-    (idx: number) => {
-      const target = WORKSHOPS_DATA[idx];
-      if (!target) return;
-      const el = document.getElementById(`exhibit-${target.slug}`);
-      el?.scrollIntoView({ behavior: 'smooth' });
-      navigate(`/workshops/${target.slug}`, { replace: true });
-    },
-    [navigate]
-  );
-
-  useEffect(() => {
-    if (slug) {
-      const idx = WORKSHOPS_DATA.findIndex((w) => w.slug === slug);
-      if (idx >= 0) {
-        setActiveIndex(idx);
-        const el = document.getElementById(`exhibit-${slug}`);
-        if (el) {
-          window.setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 80);
-        }
-      }
-    }
-  }, [slug]);
+  const scrollToExhibit = useCallback((idx: number) => {
+    const target = WORKSHOPS_DATA[idx];
+    if (!target) return;
+    const el = document.getElementById(`exhibit-${target.slug}`);
+    el?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -92,12 +68,11 @@ export function WorkshopsPage() {
     const ctx = gsap.context(() => {
       if (reduced) return;
 
-      // Signature "Annotation Detachment" on Frontispiece scroll
       const validPins = pinRefs.current.filter(Boolean);
       if (validPins.length > 0) {
         gsap.to(validPins, {
-          x: -90,
-          y: (i) => i * 18,
+          x: -72,
+          y: (i) => i * 16,
           opacity: 0,
           stagger: 0.04,
           scrollTrigger: {
@@ -111,9 +86,9 @@ export function WorkshopsPage() {
 
       gsap.utils.toArray<HTMLElement>('.atlas-reveal').forEach((el) => {
         gsap.from(el, {
-          y: 24,
+          y: 20,
           opacity: 0,
-          duration: 0.55,
+          duration: 0.5,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: el,
@@ -196,7 +171,7 @@ export function WorkshopsPage() {
           <img
             src="/atlas/frontispiece-plate.webp"
             alt="Museum engraving of thoracic ribcage, heart, and cervical spine"
-            className="atlas-plate-img"
+            className="atlas-plate-img atlas-plate-img--pure"
           />
           {PIN_POSITIONS.map((pin, idx) => (
             <button
@@ -216,7 +191,7 @@ export function WorkshopsPage() {
         </div>
       </header>
 
-      {/* MARGINAL INDEX RAIL + SIX INTERACTIVE EXHIBITS */}
+      {/* NARROW 72px ROMAN MARGINAL INDEX + SIX ASYMMETRIC EXHIBITS */}
       <div id="main-content" className="atlas-body-layout">
         <aside className="atlas-marginal-rail" aria-label="Workshop exhibits index">
           {WORKSHOPS_DATA.map((w, idx) => (
@@ -225,9 +200,10 @@ export function WorkshopsPage() {
               type="button"
               className={`atlas-rail-item ${activeIndex === idx ? 'atlas-rail-item--active' : ''}`}
               onClick={() => scrollToExhibit(idx)}
+              title={w.title}
             >
               <span className="atlas-rail-item__num">{PIN_POSITIONS[idx].label}</span>
-              <span className="atlas-rail-item__title">{w.title}</span>
+              <span className="atlas-rail-item__pip" aria-hidden="true" />
             </button>
           ))}
         </aside>
@@ -261,62 +237,47 @@ export function WorkshopsPage() {
             </section>
           ))}
 
-          {/* SUBMISSION STANDARDS & 3-DAY SCHEDULE SUMMARY */}
+          {/* SEPARATED WORKSHOP BENCH SCHEDULE (No Competitive Event Clutter) */}
           <section id="atlas-schedule" className="atlas-exhibit atlas-reveal" style={{ borderBottom: 'none' }}>
             <div className="atlas-kicker">
               <span className="atlas-kicker__dot" />
-              <span>ACADEMIC STANDARDS &amp; MASTER TIMETABLE</span>
+              <span>WORKSHOP BENCH &amp; LAB SCHEDULE</span>
             </div>
-            <h2 className="atlas-exhibit__title" style={{ marginBottom: '2rem' }}>
-              Submission &amp; Lab Schedule
+            <h2 className="atlas-exhibit__title" style={{ marginBottom: '1.75rem' }}>
+              Confirmed Lab Directory
             </h2>
 
-            <div className="deadlines-strip" style={{ borderColor: '#D9DFDC' }}>
-              {SUBMISSION_STANDARDS.map((std) => (
-                <div key={std.label}>
-                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.7rem', color: '#E65B3C', textTransform: 'uppercase' }}>
-                    {std.label}
+            <div className="atlas-bench-ledger">
+              {WORKSHOPS_DATA.map((w) => (
+                <div key={w.code} className="atlas-bench-row">
+                  <span className="atlas-bench-plate">{w.plateNumber}</span>
+                  <div>
+                    <strong className="atlas-bench-title">{w.title}</strong>
+                    <span className="atlas-bench-venue">{w.venue}</span>
                   </div>
-                  <div style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '1.65rem', fontWeight: 600, color: '#173C36', margin: '0.25rem 0' }}>
-                    {std.value}
-                  </div>
-                  <p style={{ margin: 0, fontSize: '0.88rem', color: '#36413D' }}>{std.detail}</p>
+                  <span className="atlas-bench-sched">{w.schedule}</span>
+                  <button
+                    type="button"
+                    className="atlas-text-link"
+                    onClick={() => navigate(`/workshops/${w.slug}`)}
+                  >
+                    <span>Brief</span>
+                    <ArrowUpRight size={14} />
+                  </button>
                 </div>
               ))}
             </div>
 
-            <div className="schedule-grid">
-              {SCHEDULE_DAYS.map((slot) => (
-                <div
-                  key={slot.day}
-                  style={{
-                    padding: '1.35rem',
-                    background: '#EAE9E1',
-                    borderTop: '2px solid #173C36',
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.9rem', borderBottom: '1px solid #C9D2CE', paddingBottom: '0.5rem' }}>
-                    <strong style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '1.35rem', color: '#173C36' }}>
-                      {slot.day}
-                    </strong>
-                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.74rem', color: '#4F635E' }}>
-                      {slot.date}
-                    </span>
-                  </div>
-                  <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.86rem', color: '#202522', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                    {slot.audi.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                    {slot.plt.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                    {slot.extra?.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <p className="atlas-footnote">
+              Looking for Symposium, Genxys Debate, Glenmark Panel, or Incepto Quiz deadlines (20 Jan &amp; 22 Jan 2027)?{' '}
+              <button
+                type="button"
+                className="atlas-inline-btn"
+                onClick={() => navigate('/events')}
+              >
+                Open The Arena Programme →
+              </button>
+            </p>
           </section>
         </main>
       </div>
