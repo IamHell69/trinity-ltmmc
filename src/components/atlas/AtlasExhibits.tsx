@@ -302,10 +302,10 @@ export function SuturingExhibitComposition({
 type RhythmMode = 'sinus' | 'stemi' | 'vtach' | 'chb';
 
 const RHYTHM_MODES: Array<{ id: RhythmMode; label: string; rateNote: string; morphology: string }> = [
-  { id: 'sinus', label: 'Normal Sinus', rateNote: '72 bpm · 25 mm/s', morphology: 'Regular narrow QRS · Upright P preceding each QRS complex.' },
-  { id: 'stemi', label: 'Anterior Ischemia Pattern', rateNote: '96 bpm · 25 mm/s', morphology: 'Schematic convex ST-segment elevation morphology.' },
-  { id: 'vtach', label: 'Wide-Complex Tachycardia', rateNote: '172 bpm · 25 mm/s', morphology: 'Monomorphic broad-complex rapid ventricular rhythm.' },
-  { id: 'chb', label: 'AV Dissociation', rateNote: '38 bpm · 25 mm/s', morphology: 'Independent atrial P waves dissociated from ventricular escape.' },
+  { id: 'sinus', label: 'Normal Sinus (Schematic)', rateNote: '~72 bpm · Baseline Rate', morphology: 'Regular narrow QRS · Upright P preceding each QRS complex.' },
+  { id: 'stemi', label: 'ST-Elevation Pattern (Schematic)', rateNote: '~96 bpm · Faster R–R', morphology: 'Schematic convex ST-segment elevation morphology (non-localised single trace).' },
+  { id: 'vtach', label: 'Wide-Complex Tachycardia', rateNote: '~168 bpm · Rapid Monomorphic', morphology: 'Broad-complex rapid monomorphic rhythm for ACLS pattern recognition.' },
+  { id: 'chb', label: 'AV Dissociation (Schematic)', rateNote: '~38 bpm · Escape Ventricular', morphology: 'Independent atrial P waves dissociated from a slow ventricular escape rhythm.' },
 ];
 
 function sampleRhythmY(xNorm: number, mode: RhythmMode): number {
@@ -322,7 +322,8 @@ function sampleRhythmY(xNorm: number, mode: RhythmMode): number {
       0.24 * Math.exp(-Math.pow((qrsCycle - 0.41) / 0.024, 2));
     return p + qrs;
   }
-  const c = (xNorm * 3.0) % 1;
+  const cycles = mode === 'stemi' ? 4.0 : 3.0; // Exact 96:72 = 4:3 R-R frequency scaling
+  const c = (xNorm * cycles) % 1;
   const p = 0.1 * Math.exp(-Math.pow((c - 0.18) / 0.032, 2));
   const q = -0.1 * Math.exp(-Math.pow((c - 0.31) / 0.012, 2));
   const r = 0.78 * Math.exp(-Math.pow((c - 0.34) / 0.013, 2));

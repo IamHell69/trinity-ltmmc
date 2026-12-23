@@ -269,7 +269,7 @@ export function WorkshopsPage() {
             </div>
 
             <p className="atlas-footnote">
-              Looking for Symposium, Genxys Debate, Glenmark Panel, or Incepto Quiz deadlines (20 Jan &amp; 22 Jan 2027)?{' '}
+              Looking for academic abstract submission deadlines (20 Jan 2027) or the Incepto online screening (22 Jan 2027)?{' '}
               <button
                 type="button"
                 className="atlas-inline-btn"
