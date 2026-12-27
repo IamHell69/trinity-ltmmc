@@ -40,13 +40,94 @@ button {
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--gold-luminous);
+  outline: 2px solid var(--gold-luminous);
   outline-offset: 3px;
+}
+
+.arena-root :focus-visible,
+.reg-drawer--arena :focus-visible {
+  outline-color: #ffffff;
+}
+
+.atlas-root :focus-visible,
+.reg-drawer--atlas :focus-visible {
+  outline-color: #173c36;
+}
+
+.tedx-root :focus-visible {
+  outline-color: #eb0028;
+}
+
+/* "The Threshold" Architectural Cross-World Shutter (~360ms, interruptible) */
+.world-threshold {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.world-threshold__leaf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--threshold-bg, #090807);
+  will-change: transform, opacity;
+}
+
+.world-threshold__leaf--top {
+  top: 0;
+  border-bottom: 1px solid var(--threshold-accent, #d4af37);
+  transform-origin: top center;
+  animation: thresholdLeafTop 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.world-threshold__leaf--bottom {
+  bottom: 0;
+  border-top: 1px solid var(--threshold-accent, #d4af37);
+  transform-origin: bottom center;
+  animation: thresholdLeafBottom 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.world-threshold__seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--threshold-accent, #d4af37);
+  box-shadow: 0 0 18px var(--threshold-accent, #d4af37);
+  transform: translateY(-50%) scaleX(0);
+  animation: thresholdSeam 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes thresholdLeafTop {
+  0% { transform: scaleY(0); opacity: 0.96; }
+  40% { transform: scaleY(1); opacity: 1; }
+  100% { transform: translateY(-102%); opacity: 0; }
+}
+
+@keyframes thresholdLeafBottom {
+  0% { transform: scaleY(0); opacity: 0.96; }
+  40% { transform: scaleY(1); opacity: 1; }
+  100% { transform: translateY(102%); opacity: 0; }
+}
+
+@keyframes thresholdSeam {
+  0% { transform: translateY(-50%) scaleX(0); opacity: 0; }
+  38% { transform: translateY(-50%) scaleX(1); opacity: 1; }
+  100% { transform: translateY(-50%) scaleX(1.1); opacity: 0; }
+}
+
+.route-suspense-shell {
+  min-height: 100vh;
+  background: #090807;
 }
 
 .skip-link {
   position: fixed;
-  top: -100px;
+  top: -120px;
   left: 1rem;
   z-index: 9999;
   padding: 0.65rem 1.1rem;
@@ -56,11 +137,17 @@ button {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: top 0.2s ease;
+  opacity: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+  transition: top 0.2s ease, opacity 0.15s ease;
 }
 
-.skip-link:focus {
+.skip-link:focus-visible {
   top: 1rem;
+  opacity: 1;
+  clip-path: none;
+  pointer-events: auto;
 }
 
 /* ======================================================
@@ -328,12 +415,13 @@ button {
 .intro-skip-btn {
   position: fixed;
   right: var(--container-pad);
-  top: 1.5rem;
-  z-index: 850;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid rgba(212, 175, 55, 0.24);
+  top: 1.25rem;
+  z-index: 960;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.28);
   border-radius: 999px;
-  background: rgba(8, 7, 5, 0.72);
+  background: rgba(8, 7, 5, 0.78);
   backdrop-filter: blur(8px);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
@@ -772,7 +860,27 @@ button {
   margin-top: 0.65rem;
 }
 
-/* Buttons */
+/* Buttons — Fluid Shader Sweep on Hover & Press */
+.btn-gold,
+.btn-ghost,
+.reg-drawer__submit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-gold::before,
+.btn-ghost::before,
+.reg-drawer__submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+}
+
 .btn-gold {
   display: inline-flex;
   align-items: center;
@@ -786,12 +894,28 @@ button {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-luminous);
-  transition: background-color 0.25s ease, transform 0.25s ease;
+  transition: transform 0.2s ease, border-color 0.25s ease;
+}
+
+.btn-gold::before {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.34), rgba(243, 213, 122, 0.24));
+}
+
+.btn-gold:hover::before,
+.btn-gold:focus-visible::before {
+  transform: scaleX(1);
 }
 
 .btn-gold:hover {
-  background: rgba(212, 175, 55, 0.22);
   transform: translateY(-1px);
+}
+
+.btn-gold:active::before {
+  background: rgba(212, 175, 55, 0.45);
+}
+
+.btn-gold:active {
+  transform: scale(0.975);
 }
 
 .btn-ghost {
@@ -806,12 +930,38 @@ button {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-primary);
-  transition: border-color 0.25s ease, color 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-ghost::before {
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.btn-ghost:hover::before,
+.btn-ghost:focus-visible::before {
+  transform: scaleX(1);
 }
 
 .btn-ghost:hover {
   border-color: var(--gold-pure);
   color: var(--gold-luminous);
+}
+
+.btn-ghost:active {
+  transform: scale(0.975);
+}
+
+.reg-drawer__submit::before {
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.reg-drawer__submit:hover::before,
+.reg-drawer__submit:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.reg-drawer__submit:active {
+  transform: scale(0.98);
 }
 
 /* ======================================================
@@ -1572,10 +1722,116 @@ button {
   color: #ffffff;
 }
 
+/* Persistent Phone Bottom Hotbar (Direct Access Without Hamburger Drawer) */
+.trinity-mobile-hotbar {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  .creator-colophon--arena,
-  .creator-colophon--atlas {
-    padding-bottom: 6.25rem;
+  .trinity-mobile-hotbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 560;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0.35rem 0.5rem calc(0.42rem + env(safe-area-inset-bottom));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
+    background: rgba(9, 8, 7, 0.94);
+  }
+
+  .trinity-mobile-hotbar--arena {
+    background: rgba(16, 19, 28, 0.95);
+    border-top-color: rgba(238, 236, 229, 0.16);
+  }
+
+  .trinity-mobile-hotbar--atlas {
+    background: rgba(241, 240, 234, 0.96);
+    border-top-color: #d9dfdc;
+  }
+
+  .trinity-mobile-hotbar--tedx {
+    background: rgba(0, 0, 0, 0.95);
+    border-top-color: rgba(235, 0, 40, 0.38);
+  }
+
+  .trinity-hotbar__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    min-height: 46px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(244, 239, 230, 0.62);
+    transition: color 0.18s ease, transform 0.15s ease;
+  }
+
+  .trinity-hotbar__item:active {
+    transform: scale(0.94);
+  }
+
+  .trinity-hotbar__item--active {
+    color: var(--gold-luminous);
+  }
+
+  .trinity-mobile-hotbar--arena .trinity-hotbar__item {
+    color: #a3a9b8;
+  }
+  .trinity-mobile-hotbar--arena .trinity-hotbar__item--active {
+    color: #ffffff;
+  }
+  .trinity-mobile-hotbar--arena .trinity-hotbar__item--active::before {
+    background: #233fe8;
+  }
+
+  .trinity-mobile-hotbar--atlas .trinity-hotbar__item {
+    color: #5b6a66;
+  }
+  .trinity-mobile-hotbar--atlas .trinity-hotbar__item--active {
+    color: #173c36;
+    font-weight: 700;
+  }
+  .trinity-mobile-hotbar--atlas .trinity-hotbar__item--active::before {
+    background: #e65b3c;
+  }
+
+  .trinity-mobile-hotbar--tedx .trinity-hotbar__item {
+    color: rgba(255, 255, 255, 0.58);
+  }
+  .trinity-mobile-hotbar--tedx .trinity-hotbar__item--active {
+    color: #ffffff;
+  }
+  .trinity-mobile-hotbar--tedx .trinity-hotbar__item--active::before {
+    background: #eb0028;
+  }
+
+  .trinity-hotbar__item--active::before {
+    content: '';
+    position: absolute;
+    top: -0.35rem;
+    width: 24px;
+    height: 2px;
+    background: var(--gold-luminous);
+  }
+
+  .trinity-hotbar__x {
+    font-family: 'Helvetica Neue', 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    line-height: 17px;
+    color: #eb0028;
+  }
+
+  .creator-colophon {
+    padding-bottom: 5.5rem;
   }
 
   .creator-colophon__rule {

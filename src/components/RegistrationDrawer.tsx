@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, CheckCircle2, ShieldAlert } from 'lucide-react';
 
 export interface RegistrationOption {
@@ -37,6 +37,11 @@ export function RegistrationDrawer({
   const [phone, setPhone] = useState('');
   const [submittedPreview, setSubmittedPreview] = useState(false);
 
+  const drawerRef = useRef<HTMLElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prevFocusedRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+
   useEffect(() => {
     if (open && initialCode) {
       setSelectedCodes((prev) => (prev.includes(initialCode) ? prev : [initialCode, ...prev]));
@@ -47,12 +52,49 @@ export function RegistrationDrawer({
   }, [open, initialCode]);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    if (open) {
+      wasOpenRef.current = true;
+      prevFocusedRef.current = document.activeElement as HTMLElement | null;
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      window.dispatchEvent(new CustomEvent('trinity:overlay-lock', { detail: { locked: true } }));
+      window.setTimeout(() => closeBtnRef.current?.focus(), 0);
+
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          onClose();
+          return;
+        }
+        if (e.key === 'Tab' && drawerRef.current) {
+          const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          );
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      window.addEventListener('keydown', onKey);
+      return () => {
+        window.removeEventListener('keydown', onKey);
+        document.body.style.overflow = prevOverflow;
+        window.dispatchEvent(new CustomEvent('trinity:overlay-lock', { detail: { locked: false } }));
+      };
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      prevFocusedRef.current?.focus?.();
+    }
+    return undefined;
   }, [open, onClose]);
 
   if (!open) return null;
@@ -79,7 +121,7 @@ export function RegistrationDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside className={`reg-drawer reg-drawer--${world}`}>
+      <aside ref={drawerRef} className={`reg-drawer reg-drawer--${world}`}>
         <div className="reg-drawer__header">
           <div>
             <div className="reg-drawer__badge">PREVIEW MODE · BACKEND PENDING</div>
@@ -88,6 +130,7 @@ export function RegistrationDrawer({
             </h2>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             className="reg-drawer__close"
             onClick={onClose}

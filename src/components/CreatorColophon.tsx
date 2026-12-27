@@ -25,9 +25,8 @@ export function CreatorColophon({ visible }: CreatorColophonProps) {
       <div className="creator-colophon__inner">
         <span className="creator-colophon__rule" aria-hidden="true" />
         <p className="creator-colophon__text">
-          <span className="creator-colophon__kicker">CRAFTED FOR LTMMC</span>
           <strong className="creator-colophon__signature">
-            Website created by Ojass Shah, 2025 Batch
+            Designed by Ojass Shah
           </strong>
         </p>
         <span className="creator-colophon__rule" aria-hidden="true" />

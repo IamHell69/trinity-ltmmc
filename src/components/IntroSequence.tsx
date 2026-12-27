@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { GlassShatterCanvas } from './GlassShatterCanvas';
 import { OrientationPrompt } from './OrientationPrompt';
+
+const GlassShatterCanvas = lazy(() =>
+  import('./GlassShatterCanvas').then((m) => ({ default: m.GlassShatterCanvas }))
+);
 
 export type IntroStage = 'ecg' | 'curtain_split' | 'skull_scroll' | 'shattering' | 'done';
 
@@ -48,6 +51,12 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
   const targetProgressRef = useRef(0);
 
   useEffect(() => {
+    if (stage === 'skull_scroll') {
+      void import('./GlassShatterCanvas');
+    }
+  }, [stage]);
+
+  useEffect(() => {
     if (stage === 'ecg' || stage === 'curtain_split') {
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
@@ -60,6 +69,12 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
   }, [stage]);
 
   // Preload HD skull frames & final lockup progressively
+  useEffect(() => {
+    if (stage === 'skull_scroll') {
+      void import('./GlassShatterCanvas');
+    }
+  }, [stage]);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -181,6 +196,12 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
 
   // Stage 1: Black screen + Golden ECG line -> Curtain split
   useEffect(() => {
+    if (stage === 'skull_scroll') {
+      void import('./GlassShatterCanvas');
+    }
+  }, [stage]);
+
+  useEffect(() => {
     if (stage !== 'ecg') return;
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -288,6 +309,12 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
 
   // Stage 2: Native scroll tracking + HD skull frame scrubbing
   useEffect(() => {
+    if (stage === 'skull_scroll') {
+      void import('./GlassShatterCanvas');
+    }
+  }, [stage]);
+
+  useEffect(() => {
     let rafId = 0;
 
     const updateTargetFromScroll = () => {
@@ -339,6 +366,12 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
   );
 
   useEffect(() => {
+    if (stage === 'skull_scroll') {
+      void import('./GlassShatterCanvas');
+    }
+  }, [stage]);
+
+  useEffect(() => {
     if (!readyToShatter || stage !== 'skull_scroll') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -364,12 +397,13 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
         <button
           type="button"
           className="intro-skip-btn"
+          aria-label="Skip intro sequence and enter dashboard"
           onClick={() => {
             setStage('done');
             onEnterDashboard();
           }}
         >
-          Skip Intro
+          Skip Sequence
         </button>
       )}
 
@@ -426,16 +460,18 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
       )}
 
       {stage === 'shattering' && (
-        <GlassShatterCanvas
-          impact={impactPt}
-          preloadedImage={finalImgRef.current}
-          imageUrl="/frames/trinity_final.jpg"
-          onFirstFrameRendered={handleFirstShatterFrame}
-          onComplete={() => {
-            setStage('done');
-            onEnterDashboard();
-          }}
-        />
+        <Suspense fallback={null}>
+          <GlassShatterCanvas
+            impact={impactPt}
+            preloadedImage={finalImgRef.current}
+            imageUrl="/frames/trinity_final.jpg"
+            onFirstFrameRendered={handleFirstShatterFrame}
+            onComplete={() => {
+              setStage('done');
+              onEnterDashboard();
+            }}
+          />
+        </Suspense>
       )}
     </div>
   );
