@@ -389,29 +389,6 @@ export function EventsPage() {
         </div>
       )}
 
-      {/* MOBILE SINGLE COMPACT BOTTOM COMMAND BAR */}
-      <div className="arena-mobile-bar">
-        <span className="arena-mobile-bar__status">
-          {activeEvent.index}/12 · {activeEvent.title.split('—')[0].trim()}
-        </span>
-        <div className="arena-mobile-bar__btns">
-          <button
-            type="button"
-            className="arena-mobile-bar__btn"
-            onClick={() => setAllDrawerOpen(true)}
-          >
-            All 12
-          </button>
-          <button
-            type="button"
-            className="arena-mobile-bar__btn arena-mobile-bar__btn--primary"
-            onClick={() => setRegOpen(true)}
-          >
-            Register
-          </button>
-        </div>
-      </div>
-
       <RegistrationDrawer
         open={regOpen}
         onClose={() => setRegOpen(false)}

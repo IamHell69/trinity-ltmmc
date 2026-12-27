@@ -268,32 +268,6 @@ export function WorkshopsPage() {
         </main>
       </div>
 
-      {/* MOBILE COMPACT BOTTOM PILL */}
-      <div className="atlas-mobile-bar">
-        <span className="atlas-mobile-bar__label">
-          6 LABS · {WORKSHOPS_DATA[activeIndex]?.plateNumber}
-        </span>
-        <div className="atlas-mobile-bar__btns">
-          <button
-            type="button"
-            className="atlas-mobile-bar__btn"
-            onClick={() => document.getElementById('atlas-schedule')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Schedule
-          </button>
-          <button
-            type="button"
-            className="atlas-mobile-bar__btn atlas-mobile-bar__btn--primary"
-            onClick={() => {
-              setRegCode(WORKSHOPS_DATA[activeIndex].code);
-              setRegOpen(true);
-            }}
-          >
-            Register
-          </button>
-        </div>
-      </div>
-
       <RegistrationDrawer
         open={regOpen}
         onClose={() => setRegOpen(false)}

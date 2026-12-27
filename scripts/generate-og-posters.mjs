@@ -101,7 +101,7 @@ function buildPosterHtml(meta) {
 
     <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;border-top:1px solid ${p.border};padding-top:20px;font-family:monospace;font-size:16px;color:${p.subFg};opacity:0.85;">
       <span>TRINITY-LTMMC.VERCEL.APP</span>
-      <span>WEBSITE CREATED BY OJASS SHAH · 2025 BATCH</span>
+      <span>DESIGNED BY OJASS SHAH</span>
     </div>
   </div>
 </body>

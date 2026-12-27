@@ -148,6 +148,28 @@ header.trinity-nav.trinity-nav--arena {
   gap: 0.85rem;
 }
 
+.arena-btn-primary,
+.arena-btn-secondary,
+.arena-all-index-btn,
+.arena-tab {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.arena-btn-primary::before,
+.arena-btn-secondary::before,
+.arena-all-index-btn::before,
+.arena-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+}
+
 .arena-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -161,12 +183,24 @@ header.trinity-nav.trinity-nav--arena {
   font-weight: 600;
   letter-spacing: 0.04em;
   border-radius: 2px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease;
+}
+
+.arena-btn-primary::before {
+  background: linear-gradient(90deg, #132596, #1830bd);
+}
+
+.arena-btn-primary:hover::before,
+.arena-btn-primary:focus-visible::before {
+  transform: scaleX(1);
 }
 
 .arena-btn-primary:hover {
-  background: #1b34cc;
   transform: translateY(-1px);
+}
+
+.arena-btn-primary:active::before {
+  background: #0e1c78;
 }
 
 .arena-btn-secondary {
@@ -181,12 +215,30 @@ header.trinity-nav.trinity-nav--arena {
   font-size: 0.88rem;
   font-weight: 500;
   border-radius: 2px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.arena-btn-secondary::before,
+.arena-all-index-btn::before,
+.arena-tab::before {
+  background: rgba(35, 63, 232, 0.26);
+}
+
+.arena-btn-secondary:hover::before,
+.arena-btn-secondary:focus-visible::before,
+.arena-all-index-btn:hover::before,
+.arena-all-index-btn:focus-visible::before,
+.arena-tab:hover::before,
+.arena-tab:focus-visible::before {
+  transform: scaleX(1);
 }
 
 .arena-btn-secondary:hover {
   border-color: #ffffff;
-  background: rgba(238, 236, 229, 0.06);
+}
+
+.arena-btn-secondary:active::before {
+  background: rgba(35, 63, 232, 0.44);
 }
 
 .arena-btn-subtle {

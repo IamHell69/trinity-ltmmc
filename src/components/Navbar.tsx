@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, RotateCcw, X } from 'lucide-react';
+import { Activity, Calendar, Home as HomeIcon, Menu, RotateCcw, X } from 'lucide-react';
 import { preloadWorld } from '../utils/routeLoaders';
 
 interface NavbarProps {
@@ -171,6 +171,51 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
             </button>
           )}
         </div>
+      )}
+
+      {/* Persistent Phone Bottom Hotbar (Direct 1-Tap Access Without Opening Hamburger) */}
+      {visible && (
+        <nav
+          className={`trinity-mobile-hotbar ${
+            isTedx
+              ? 'trinity-mobile-hotbar--tedx'
+              : isArena
+                ? 'trinity-mobile-hotbar--arena'
+                : isAtlas
+                  ? 'trinity-mobile-hotbar--atlas'
+                  : 'trinity-mobile-hotbar--trinity'
+          }`}
+          aria-label="Quick mobile navigation"
+        >
+          <Link
+            to="/"
+            className={`trinity-hotbar__item ${location.pathname === '/' ? 'trinity-hotbar__item--active' : ''}`}
+          >
+            <HomeIcon size={17} aria-hidden="true" />
+            <span>Home</span>
+          </Link>
+          <Link
+            to="/events"
+            className={`trinity-hotbar__item ${isArena ? 'trinity-hotbar__item--active' : ''}`}
+          >
+            <Calendar size={17} aria-hidden="true" />
+            <span>Events</span>
+          </Link>
+          <Link
+            to="/workshops"
+            className={`trinity-hotbar__item ${isAtlas ? 'trinity-hotbar__item--active' : ''}`}
+          >
+            <Activity size={17} aria-hidden="true" />
+            <span>Workshops</span>
+          </Link>
+          <Link
+            to="/tedx"
+            className={`trinity-hotbar__item ${isTedx ? 'trinity-hotbar__item--active' : ''}`}
+          >
+            <span className="trinity-hotbar__x" aria-hidden="true">X</span>
+            <span>TEDx</span>
+          </Link>
+        </nav>
       )}
     </>
   );

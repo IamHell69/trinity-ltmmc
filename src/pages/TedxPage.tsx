@@ -244,8 +244,12 @@ export function TedxPage() {
         {/* SECTION 01 — THE ARRIVAL */}
         <section id="tedx-arrival" className="tedx-section tedx-arrival">
           <div className="tedx-sticky">
-            <div ref={scrollCueRef} className="tedx-scroll-cue">
-              Scroll to Reveal
+            <div ref={scrollCueRef} className="tedx-scroll-cue" aria-label="Scroll down to reveal TEDxLTMMC">
+              <span className="tedx-scroll-cue__label">Scroll to Reveal</span>
+              <span className="tedx-scroll-cue__track" aria-hidden="true">
+                <span className="tedx-scroll-cue__drop" />
+              </span>
+              <span className="tedx-scroll-cue__arrow" aria-hidden="true">↓</span>
             </div>
 
             <div ref={arrivalIdRef} className="tedx-arrival__identity">

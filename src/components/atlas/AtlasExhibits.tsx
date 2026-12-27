@@ -94,9 +94,11 @@ const ATLS_STEPS: AtlsStepSpec[] = [
 export function AtlsExhibitComposition({
   workshop,
   onRegister,
+  hideDetailLink = false,
 }: {
   workshop: WorkshopEntry;
   onRegister: () => void;
+  hideDetailLink?: boolean;
 }) {
   const [activeKey, setActiveKey] = useState<AtlsStepKey>('A');
   const [inViewport, setInViewport] = useState(true);
@@ -220,10 +222,12 @@ export function AtlsExhibitComposition({
           <button type="button" className="atlas-btn-primary" onClick={onRegister}>
             Register for Workshop
           </button>
-          <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
-            <span>View Full Brief</span>
-            <ArrowUpRight size={15} />
-          </Link>
+          {!hideDetailLink && (
+            <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+              <span>View Full Brief</span>
+              <ArrowUpRight size={15} />
+            </Link>
+          )}
         </div>
       </div>
     </div>
@@ -236,9 +240,11 @@ export function AtlsExhibitComposition({
 export function SuturingExhibitComposition({
   workshop,
   onRegister,
+  hideDetailLink = false,
 }: {
   workshop: WorkshopEntry;
   onRegister: () => void;
+  hideDetailLink?: boolean;
 }) {
   const [tension, setTension] = useState(0.26);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -355,10 +361,12 @@ export function SuturingExhibitComposition({
             <button type="button" className="atlas-btn-primary" onClick={onRegister}>
               Register for Workshop
             </button>
-            <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
-              <span>View Full Brief</span>
-              <ArrowUpRight size={15} />
-            </Link>
+            {!hideDetailLink && (
+              <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+                <span>View Full Brief</span>
+                <ArrowUpRight size={15} />
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -481,9 +489,11 @@ function buildCalibratedStripData(profile: RhythmProfile) {
 export function EcgExhibitComposition({
   workshop,
   onRegister,
+  hideDetailLink = false,
 }: {
   workshop: WorkshopEntry;
   onRegister: () => void;
+  hideDetailLink?: boolean;
 }) {
   const [mode, setMode] = useState<RhythmMode>('sinus');
   const [showCaliper, setShowCaliper] = useState(true);
@@ -680,10 +690,12 @@ export function EcgExhibitComposition({
           <button type="button" className="atlas-btn-primary" onClick={onRegister}>
             Register for Workshop
           </button>
-          <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
-            <span>View Full Brief</span>
-            <ArrowUpRight size={15} />
-          </Link>
+          {!hideDetailLink && (
+            <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+              <span>View Full Brief</span>
+              <ArrowUpRight size={15} />
+            </Link>
+          )}
         </div>
       </div>
     </div>
@@ -704,9 +716,11 @@ const EFAST_WINDOWS = [
 export function EfastExhibitComposition({
   workshop,
   onRegister,
+  hideDetailLink = false,
 }: {
   workshop: WorkshopEntry;
   onRegister: () => void;
+  hideDetailLink?: boolean;
 }) {
   const [lens, setLens] = useState({ x: 52, y: 37 });
   const [activeId, setActiveId] = useState('pericardial');
@@ -796,10 +810,12 @@ export function EfastExhibitComposition({
           <button type="button" className="atlas-btn-primary" onClick={onRegister}>
             Register for Workshop
           </button>
-          <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
-            <span>View Full Brief</span>
-            <ArrowUpRight size={15} />
-          </Link>
+          {!hideDetailLink && (
+            <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+              <span>View Full Brief</span>
+              <ArrowUpRight size={15} />
+            </Link>
+          )}
         </div>
       </div>
     </div>
@@ -812,9 +828,11 @@ export function EfastExhibitComposition({
 export function EscapeExhibitComposition({
   workshop,
   onRegister,
+  hideDetailLink = false,
 }: {
   workshop: WorkshopEntry;
   onRegister: () => void;
+  hideDetailLink?: boolean;
 }) {
   const [unsealed, setUnsealed] = useState(false);
 
@@ -921,10 +939,12 @@ export function EscapeExhibitComposition({
               <button type="button" className="atlas-btn-primary" onClick={onRegister}>
                 Register for Workshop
               </button>
-              <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
-                <span>View Full Brief</span>
-                <ArrowUpRight size={15} />
-              </Link>
+              {!hideDetailLink && (
+                <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+                  <span>View Full Brief</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -962,9 +982,11 @@ const MANUSCRIPT_STEPS = [
 export function ClinicExhibitComposition({
   workshop,
   onRegister,
+  hideDetailLink = false,
 }: {
   workshop: WorkshopEntry;
   onRegister: () => void;
+  hideDetailLink?: boolean;
 }) {
   const [calibrated, setCalibrated] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -1004,10 +1026,12 @@ export function ClinicExhibitComposition({
             <button type="button" className="atlas-btn-primary" onClick={onRegister}>
               Register for Workshop
             </button>
-            <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
-              <span>View Full Brief</span>
-              <ArrowUpRight size={15} />
-            </Link>
+            {!hideDetailLink && (
+              <Link to={`/workshops/${workshop.slug}`} className="atlas-text-link">
+                <span>View Full Brief</span>
+                <ArrowUpRight size={15} />
+              </Link>
+            )}
           </div>
         </div>
       </div>

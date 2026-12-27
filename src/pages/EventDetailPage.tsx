@@ -125,24 +125,6 @@ export function EventDetailPage() {
         </nav>
       </main>
 
-      <div className="arena-mobile-bar">
-        <span className="arena-mobile-bar__status">
-          {event.index}/12 · {event.dayTag}
-        </span>
-        <div className="arena-mobile-bar__btns">
-          <Link to="/events" className="arena-mobile-bar__btn">
-            Arena
-          </Link>
-          <button
-            type="button"
-            className="arena-mobile-bar__btn arena-mobile-bar__btn--primary"
-            onClick={() => setRegOpen(true)}
-          >
-            Register
-          </button>
-        </div>
-      </div>
-
       <RegistrationDrawer
         open={regOpen}
         onClose={() => setRegOpen(false)}

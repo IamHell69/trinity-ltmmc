@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { WORKSHOPS_DATA } from '../data/trinityData';
+import { WORKSHOPS_DATA, type WorkshopEntry } from '../data/trinityData';
+import {
+  AtlsExhibitComposition,
+  ClinicExhibitComposition,
+  EcgExhibitComposition,
+  EfastExhibitComposition,
+  EscapeExhibitComposition,
+  SuturingExhibitComposition,
+} from '../components/atlas/AtlasExhibits';
 import { RegistrationDrawer } from '../components/RegistrationDrawer';
 import { NotFoundPage } from './NotFoundPage';
 import '../styles/atlas.css';
@@ -13,9 +21,29 @@ export function WorkshopDetailPage() {
 
   if (idx === -1) return <NotFoundPage />;
 
-  const workshop = WORKSHOPS_DATA[idx];
+  const workshop: WorkshopEntry = WORKSHOPS_DATA[idx];
   const prevWorkshop = WORKSHOPS_DATA[(idx - 1 + WORKSHOPS_DATA.length) % WORKSHOPS_DATA.length];
   const nextWorkshop = WORKSHOPS_DATA[(idx + 1) % WORKSHOPS_DATA.length];
+
+  const renderLiveExhibit = () => {
+    const onReg = () => setRegOpen(true);
+    switch (workshop.slug) {
+      case 'code-red-atls':
+        return <AtlsExhibitComposition workshop={workshop} onRegister={onReg} hideDetailLink />;
+      case 'microsurgical-suturing':
+        return <SuturingExhibitComposition workshop={workshop} onRegister={onReg} hideDetailLink />;
+      case 'ecg-arrhythmia-mastery':
+        return <EcgExhibitComposition workshop={workshop} onRegister={onReg} hideDetailLink />;
+      case 'efast-ultrasound':
+        return <EfastExhibitComposition workshop={workshop} onRegister={onReg} hideDetailLink />;
+      case 'medical-escape-room':
+        return <EscapeExhibitComposition workshop={workshop} onRegister={onReg} hideDetailLink />;
+      case 'abstract-prep-clinic':
+        return <ClinicExhibitComposition workshop={workshop} onRegister={onReg} hideDetailLink />;
+      default:
+        return null;
+    }
+  };
 
   return (
     <div className="atlas-root">
@@ -30,14 +58,13 @@ export function WorkshopDetailPage() {
           </span>
         </div>
 
-        <header className="atlas-detail-hero">
-          <div>
-            <div className="atlas-kicker">
-              <span className="atlas-kicker__dot" />
-              <span>{workshop.plateNumber} · {workshop.category}</span>
-            </div>
+        <header className="atlas-detail-intro">
+          <div className="atlas-kicker">
+            <span className="atlas-kicker__dot" />
+            <span>{workshop.plateNumber} · {workshop.category}</span>
+          </div>
+          <div className="atlas-detail-head-row">
             <h1 className="atlas-title">{workshop.title}</h1>
-            <p className="atlas-lead">{workshop.description}</p>
             <div className="atlas-actions">
               <button
                 type="button"
@@ -48,23 +75,16 @@ export function WorkshopDetailPage() {
                 <ArrowUpRight size={16} />
               </button>
               <Link to="/workshops" className="atlas-btn-secondary">
-                Inspect All 6 Exhibits
+                All 6 Exhibits
               </Link>
             </div>
           </div>
-
-          <div className="atlas-detail-plate-wrap">
-            <img
-              src={
-                workshop.slug === 'efast-ultrasound'
-                  ? '/atlas/efast-surface.webp'
-                  : '/atlas/frontispiece-plate.webp'
-              }
-              alt={`${workshop.title} specimen engraving`}
-              className="atlas-plate-img atlas-plate-img--pure"
-            />
-          </div>
         </header>
+
+        {/* Full Live Interactive Exhibit Copied Cleanly onto Standalone Final Workshop Page */}
+        <section className="atlas-detail-interactive" aria-label="Interactive Clinical Simulation">
+          {renderLiveExhibit()}
+        </section>
 
         <section className="atlas-detail-ledger">
           <div>
@@ -100,22 +120,6 @@ export function WorkshopDetailPage() {
           </Link>
         </nav>
       </main>
-
-      <div className="atlas-mobile-bar">
-        <span className="atlas-mobile-bar__label">{workshop.plateNumber}</span>
-        <div className="atlas-mobile-bar__btns">
-          <Link to="/workshops" className="atlas-mobile-bar__btn">
-            Atlas
-          </Link>
-          <button
-            type="button"
-            className="atlas-mobile-bar__btn atlas-mobile-bar__btn--primary"
-            onClick={() => setRegOpen(true)}
-          >
-            Register
-          </button>
-        </div>
-      </div>
 
       <RegistrationDrawer
         open={regOpen}
