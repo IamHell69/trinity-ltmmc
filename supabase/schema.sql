@@ -11,14 +11,15 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 --    here anytime in Supabase Studio — changes apply immediately without redeploying.
 CREATE TABLE IF NOT EXISTS public.catalog_items (
   code TEXT PRIMARY KEY,
-  slug TEXT NOT NULL UNIQUE,
+  slug TEXT NOT NULL,
   kind TEXT NOT NULL CHECK (kind IN ('event', 'workshop')),
   title TEXT NOT NULL,
   table_name TEXT NOT NULL UNIQUE,
   price_paise INTEGER NOT NULL DEFAULT 15000 CHECK (price_paise >= 0),
   seat_cap INTEGER NOT NULL DEFAULT 100 CHECK (seat_cap >= 0),
   is_active BOOLEAN NOT NULL DEFAULT true,
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (kind, slug)
 );
 
 INSERT INTO public.catalog_items (code, slug, kind, title, table_name, price_paise, seat_cap)
