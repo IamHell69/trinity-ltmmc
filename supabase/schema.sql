@@ -334,3 +334,13 @@ BEGIN
   );
 END;
 $$;
+
+-- Restrict RPC execution strictly to server-side service_role (block browser anon/authenticated callers)
+REVOKE ALL ON FUNCTION public.get_trinity_availability() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_trinity_availability() TO service_role;
+
+REVOKE ALL ON FUNCTION public.quote_tracks_for_checkout(TEXT[]) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.quote_tracks_for_checkout(TEXT[]) TO service_role;
+
+REVOKE ALL ON FUNCTION public.confirm_paid_registration(TEXT, TEXT, TEXT) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.confirm_paid_registration(TEXT, TEXT, TEXT) TO service_role;
