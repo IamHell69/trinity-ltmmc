@@ -1,4 +1,4 @@
-export const SITE_ORIGIN = 'https://trinity-ltmmc.vercel.app';
+export const SITE_ORIGIN = 'https://trinityltmmc.in';
 
 export const EVENT_META_LIST = [
   {
