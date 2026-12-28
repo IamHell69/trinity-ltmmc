@@ -1143,11 +1143,6 @@ header.trinity-nav.trinity-nav--atlas {
   gap: 1rem;
 }
 
-/* Mobile Bottom Pill for Living Atlas */
-.atlas-mobile-bar {
-  display: none;
-}
-
 @media (max-width: 960px) {
   .atlas-frontispiece,
   .atlas-frontispiece-visual,
@@ -1185,52 +1180,5 @@ header.trinity-nav.trinity-nav--atlas {
 
   .atlas-exhibit__meta {
     text-align: left;
-  }
-
-  .atlas-mobile-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 540;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
-    background: rgba(241, 240, 234, 0.96);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid #d9dfdc;
-  }
-
-  .atlas-mobile-bar__label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    color: #173c36;
-  }
-
-  .atlas-mobile-bar__btns {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .atlas-mobile-bar__btn {
-    min-height: 44px;
-    padding: 0.48rem 0.85rem;
-    border: 1px solid rgba(23, 60, 54, 0.3);
-    border-radius: 2px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #173c36;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .atlas-mobile-bar__btn--primary {
-    background: #173c36;
-    border-color: #173c36;
-    color: #f1f0ea;
   }
 }

@@ -638,24 +638,10 @@ button {
   background: var(--bg-obsidian);
 }
 
-.flythrough-webgl-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 20;
-  pointer-events: none;
-}
-
 .flythrough-dom-document {
   position: relative;
   z-index: 10;
   width: 100%;
-}
-
-.flythrough-dom-document--3d-active {
-  pointer-events: none;
-  user-select: none;
 }
 
 /* Wide architectural column that extends comfortably across viewport */

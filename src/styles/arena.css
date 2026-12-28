@@ -895,11 +895,6 @@ header.trinity-nav.trinity-nav--arena {
   gap: 1rem;
 }
 
-/* Mobile Single Compact Bottom Command Bar */
-.arena-mobile-bar {
-  display: none;
-}
-
 @media (max-width: 960px) {
   .arena-stage-grid,
   .arena-detail-hero,
@@ -988,56 +983,5 @@ header.trinity-nav.trinity-nav--arena {
 
   .tectonic-svg {
     max-height: 165px;
-  }
-
-  .arena-mobile-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 540;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
-    background: rgba(16, 19, 28, 0.96);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(238, 236, 229, 0.16);
-  }
-
-  .arena-mobile-bar__status {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    color: #eeece5;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .arena-mobile-bar__btns {
-    display: flex;
-    gap: 0.5rem;
-    flex-shrink: 0;
-  }
-
-  .arena-mobile-bar__btn {
-    min-height: 44px;
-    padding: 0.5rem 0.85rem;
-    border: 1px solid rgba(238, 236, 229, 0.25);
-    border-radius: 2px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #eeece5;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .arena-mobile-bar__btn--primary {
-    background: #233fe8;
-    border-color: #233fe8;
-    color: #ffffff;
   }
 }
