@@ -438,7 +438,8 @@ button {
 .skull-scroll-track {
   position: relative;
   width: 100%;
-  height: 320vh;
+  height: 280vh;
+  height: 280svh;
   background: #070605;
 }
 
@@ -447,6 +448,7 @@ button {
   top: 0;
   width: 100%;
   height: 100vh;
+  height: 100svh;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -560,71 +562,6 @@ button {
   inset: 0;
   z-index: 750;
   pointer-events: none;
-}
-
-/* Android Portrait -> Landscape Rotation Prompt */
-.android-orientation-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 950;
-  background: rgba(5, 4, 3, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-}
-
-.android-orientation-card {
-  max-width: 360px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.android-rotate-icon {
-  animation: rotatePhoneHint 2.6s var(--ease-cinematic) infinite;
-}
-
-.android-orientation-title {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--gold-luminous);
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.android-orientation-copy {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--ink-secondary);
-  margin: 0;
-}
-
-.android-orientation-dismiss {
-  margin-top: 0.5rem;
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  border-bottom: 1px solid rgba(244, 239, 230, 0.18);
-  padding-bottom: 2px;
-}
-
-@keyframes rotatePhoneHint {
-  0%, 20% {
-    transform: rotate(0deg);
-  }
-  50%, 75% {
-    transform: rotate(-90deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
 }
 
 /* ======================================================
@@ -1512,13 +1449,93 @@ button {
 }
 
 .reg-chip {
-  display: inline-flex;
-  gap: 0.4rem;
-  padding: 0.38rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.45rem 0.65rem;
   font-size: 0.74rem;
   border: 1px solid rgba(163, 169, 184, 0.35);
   border-radius: 2px;
   text-align: left;
+  min-width: 155px;
+  flex: 1 1 160px;
+}
+
+.reg-chip__head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  opacity: 0.85;
+}
+
+.reg-chip__title {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.reg-chip__seats {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  opacity: 0.72;
+}
+
+.reg-chip--full {
+  opacity: 0.48;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.reg-chip--full .reg-chip__seats,
+.seat-badge--full {
+  color: #eb0028 !important;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.reg-status-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(235, 0, 40, 0.55);
+  background: rgba(235, 0, 40, 0.12);
+  color: #ff6b81;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  border-radius: 2px;
+}
+
+.reg-drawer--atlas .reg-status-alert {
+  background: rgba(235, 0, 40, 0.08);
+  color: #b5001e;
+}
+
+.reg-receipt-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.65rem;
+  margin: 0.25rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(163, 169, 184, 0.25);
+  border-bottom: 1px solid rgba(163, 169, 184, 0.25);
+}
+
+.reg-receipt-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.reg-receipt-meta dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  word-break: break-all;
 }
 
 .reg-drawer--arena .reg-chip--active {
@@ -1550,12 +1567,21 @@ button {
 
 .reg-drawer__submit {
   width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
   padding: 0.92rem 1.25rem;
   font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border-radius: 2px;
+}
+
+.reg-drawer__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .reg-drawer--arena .reg-drawer__submit {
@@ -1708,60 +1734,89 @@ button {
   color: #ffffff;
 }
 
-/* Persistent Phone Bottom Hotbar (Direct Access Without Hamburger Drawer) */
+/* Persistent Phone Top Hotbar (Docked below top nav, never collides with iOS Safari bottom bar) */
 .trinity-mobile-hotbar {
   display: none;
 }
 
 @media (max-width: 768px) {
+  :root {
+    --nav-height: 58px;
+  }
+
+  .trinity-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(9, 8, 7, 0.96);
+  }
+
+  header.trinity-nav.trinity-nav--arena {
+    background: rgba(16, 19, 28, 0.97);
+  }
+
+  header.trinity-nav.trinity-nav--atlas {
+    background: rgba(241, 240, 234, 0.98);
+  }
+
+  header.trinity-nav.trinity-nav--tedx {
+    background: rgba(0, 0, 0, 0.96);
+  }
+
+  .trinity-mobile-drawer {
+    inset: calc(var(--nav-height) + 42px) 0 0 0;
+  }
+
   .trinity-mobile-hotbar {
     position: fixed;
+    top: var(--nav-height);
     left: 0;
     right: 0;
-    bottom: 0;
     z-index: 560;
+    height: 42px;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding: 0.35rem 0.5rem calc(0.42rem + env(safe-area-inset-bottom));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid rgba(212, 175, 55, 0.22);
-    background: rgba(9, 8, 7, 0.94);
+    padding: 0 0.35rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.16);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    background: #0b0a08;
   }
 
   .trinity-mobile-hotbar--arena {
-    background: rgba(16, 19, 28, 0.95);
-    border-top-color: rgba(238, 236, 229, 0.16);
+    background: #10131c;
+    border-top-color: rgba(238, 236, 229, 0.1);
+    border-bottom-color: rgba(238, 236, 229, 0.16);
   }
 
   .trinity-mobile-hotbar--atlas {
-    background: rgba(241, 240, 234, 0.96);
+    background: #f1f0ea;
     border-top-color: #d9dfdc;
+    border-bottom-color: #d9dfdc;
   }
 
   .trinity-mobile-hotbar--tedx {
-    background: rgba(0, 0, 0, 0.95);
-    border-top-color: rgba(235, 0, 40, 0.38);
+    background: #000000;
+    border-top-color: rgba(255, 255, 255, 0.08);
+    border-bottom-color: rgba(235, 0, 40, 0.38);
   }
 
   .trinity-hotbar__item {
     position: relative;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 0.22rem;
-    min-height: 46px;
-    font-size: 0.65rem;
+    gap: 0.34rem;
+    min-height: 40px;
+    font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(244, 239, 230, 0.62);
+    color: rgba(244, 239, 230, 0.66);
     transition: color 0.18s ease, transform 0.15s ease;
   }
 
   .trinity-hotbar__item:active {
-    transform: scale(0.94);
+    transform: scale(0.95);
   }
 
   .trinity-hotbar__item--active {
@@ -1790,7 +1845,7 @@ button {
   }
 
   .trinity-mobile-hotbar--tedx .trinity-hotbar__item {
-    color: rgba(255, 255, 255, 0.58);
+    color: rgba(255, 255, 255, 0.6);
   }
   .trinity-mobile-hotbar--tedx .trinity-hotbar__item--active {
     color: #ffffff;
@@ -1802,8 +1857,8 @@ button {
   .trinity-hotbar__item--active::before {
     content: '';
     position: absolute;
-    top: -0.35rem;
-    width: 24px;
+    bottom: 0;
+    width: 28px;
     height: 2px;
     background: var(--gold-luminous);
   }
@@ -1811,13 +1866,23 @@ button {
   .trinity-hotbar__x {
     font-family: 'Helvetica Neue', 'Inter', sans-serif;
     font-weight: 900;
-    font-size: 0.95rem;
-    line-height: 17px;
+    font-size: 0.85rem;
+    line-height: 15px;
     color: #eb0028;
   }
 
+  .page-ribbon-column,
+  .subpage-main {
+    padding-top: calc(var(--nav-height) + 42px + 1.25rem);
+  }
+
+  .arena-detail-hero,
+  .atlas-detail-shell {
+    padding-top: calc(var(--nav-height) + 42px + 1.25rem);
+  }
+
   .creator-colophon {
-    padding-bottom: 5.5rem;
+    padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
   }
 
   .creator-colophon__rule {

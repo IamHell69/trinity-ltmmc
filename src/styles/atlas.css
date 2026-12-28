@@ -1174,6 +1174,10 @@ header.trinity-nav.trinity-nav--atlas {
 }
 
 @media (max-width: 768px) {
+  .atlas-frontispiece {
+    padding-top: calc(var(--nav-height) + 48px + 1.25rem);
+  }
+
   .manuscript-grid {
     grid-template-columns: 1fr;
   }

@@ -13,9 +13,11 @@ import {
   SuturingExhibitComposition,
 } from '../components/atlas/AtlasExhibits';
 import { RegistrationDrawer } from '../components/RegistrationDrawer';
+import { formatInrFromPaise, useAvailability } from '../hooks/useAvailability';
 import '../styles/atlas.css';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const INDEX_LABELS = [
   'Code Red: ATLS',
@@ -30,6 +32,7 @@ const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 export function WorkshopsPage() {
   const navigate = useNavigate();
+  const { byCode } = useAvailability();
   const [activeIndex, setActiveIndex] = useState(0);
   const [regOpen, setRegOpen] = useState(false);
   const [regCode, setRegCode] = useState(WORKSHOPS_DATA[0].code);
@@ -216,6 +219,12 @@ export function WorkshopsPage() {
                 <div className="atlas-exhibit__meta">
                   <div>{w.venue}</div>
                   <div>{w.schedule}</div>
+                  <div className={byCode[w.code]?.is_full ? 'seat-badge--full' : undefined}>
+                    {formatInrFromPaise(byCode[w.code]?.price_paise ?? 15000)} ·{' '}
+                    {byCode[w.code]?.is_full
+                      ? 'Event is Filled'
+                      : `${byCode[w.code]?.remaining_seats ?? 100}/${byCode[w.code]?.seat_cap ?? 100} seats`}
+                  </div>
                 </div>
               </div>
 

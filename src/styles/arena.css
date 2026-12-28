@@ -911,7 +911,7 @@ header.trinity-nav.trinity-nav--arena {
 
 @media (max-width: 768px) {
   .arena-hero {
-    padding: calc(var(--nav-height) + 0.65rem) var(--container-pad) 1rem;
+    padding: calc(var(--nav-height) + 48px + 0.65rem) var(--container-pad) 1rem;
   }
 
   .arena-eyebrow {

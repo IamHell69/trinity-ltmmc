@@ -12,9 +12,11 @@ import {
 } from '../data/trinityData';
 import { ArenaTectonics } from '../components/arena/ArenaTectonics';
 import { RegistrationDrawer } from '../components/RegistrationDrawer';
+import { formatInrFromPaise, useAvailability } from '../hooks/useAvailability';
 import '../styles/arena.css';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const CATEGORIES: Array<'All' | EventCategory> = [
   'All',
@@ -26,6 +28,7 @@ const CATEGORIES: Array<'All' | EventCategory> = [
 
 export function EventsPage() {
   const navigate = useNavigate();
+  const { byCode } = useAvailability();
 
   const [selectedCat, setSelectedCat] = useState<'All' | EventCategory>('All');
   const [activeSlug, setActiveSlug] = useState<string>(EVENTS_DATA[0].slug);
@@ -43,6 +46,12 @@ export function EventsPage() {
 
   const activeEvent: EventEntry =
     EVENTS_DATA.find((e) => e.slug === activeSlug) || EVENTS_DATA[0];
+  const activeAvail = byCode[activeEvent.code];
+  const activeIsFull = Boolean(activeAvail?.is_full);
+  const activePriceLabel = formatInrFromPaise(activeAvail?.price_paise ?? 15000);
+  const activeSeatLabel = activeIsFull
+    ? `Event is Filled (${activeAvail?.seat_cap ?? 100}/${activeAvail?.seat_cap ?? 100})`
+    : `${activeAvail?.remaining_seats ?? 100} / ${activeAvail?.seat_cap ?? 100} Seats Open`;
 
   // Auto-scroll active tick in mobile horizontal ruler cleanly into view
   useEffect(() => {
@@ -238,8 +247,10 @@ export function EventsPage() {
                   <dd>{activeEvent.schedule}</dd>
                 </div>
                 <div>
-                  <dt>Format</dt>
-                  <dd>{activeEvent.teamSize}</dd>
+                  <dt>Fee &amp; Seats</dt>
+                  <dd className={activeIsFull ? 'seat-badge--full' : undefined}>
+                    {activePriceLabel} · {activeSeatLabel}
+                  </dd>
                 </div>
               </dl>
 
@@ -256,7 +267,7 @@ export function EventsPage() {
                   className="arena-btn-subtle"
                   onClick={() => setRegOpen(true)}
                 >
-                  Register
+                  {activeIsFull ? 'Event is Filled · Other Events' : `Register · ${activePriceLabel}`}
                 </button>
               </div>
             </div>

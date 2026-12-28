@@ -191,21 +191,21 @@ export function Navbar({ visible, onReplayIntro }: NavbarProps) {
             to="/"
             className={`trinity-hotbar__item ${location.pathname === '/' ? 'trinity-hotbar__item--active' : ''}`}
           >
-            <HomeIcon size={17} aria-hidden="true" />
+            <HomeIcon size={14} aria-hidden="true" />
             <span>Home</span>
           </Link>
           <Link
             to="/events"
             className={`trinity-hotbar__item ${isArena ? 'trinity-hotbar__item--active' : ''}`}
           >
-            <Calendar size={17} aria-hidden="true" />
+            <Calendar size={14} aria-hidden="true" />
             <span>Events</span>
           </Link>
           <Link
             to="/workshops"
             className={`trinity-hotbar__item ${isAtlas ? 'trinity-hotbar__item--active' : ''}`}
           >
-            <Activity size={17} aria-hidden="true" />
+            <Activity size={14} aria-hidden="true" />
             <span>Workshops</span>
           </Link>
           <Link

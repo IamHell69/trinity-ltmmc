@@ -11,17 +11,25 @@ import {
   SuturingExhibitComposition,
 } from '../components/atlas/AtlasExhibits';
 import { RegistrationDrawer } from '../components/RegistrationDrawer';
+import { formatInrFromPaise, useAvailability } from '../hooks/useAvailability';
 import { NotFoundPage } from './NotFoundPage';
 import '../styles/atlas.css';
 
 export function WorkshopDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { byCode } = useAvailability();
   const idx = WORKSHOPS_DATA.findIndex((w) => w.slug === slug);
   const [regOpen, setRegOpen] = useState(false);
 
   if (idx === -1) return <NotFoundPage />;
 
   const workshop: WorkshopEntry = WORKSHOPS_DATA[idx];
+  const avail = byCode[workshop.code];
+  const isFull = Boolean(avail?.is_full);
+  const feeLabel = formatInrFromPaise(avail?.price_paise ?? 15000);
+  const seatLabel = isFull
+    ? `Event is Filled (${avail?.seat_cap ?? 100}/${avail?.seat_cap ?? 100})`
+    : `${avail?.remaining_seats ?? 100} / ${avail?.seat_cap ?? 100} seats open`;
   const prevWorkshop = WORKSHOPS_DATA[(idx - 1 + WORKSHOPS_DATA.length) % WORKSHOPS_DATA.length];
   const nextWorkshop = WORKSHOPS_DATA[(idx + 1) % WORKSHOPS_DATA.length];
 
@@ -71,7 +79,7 @@ export function WorkshopDetailPage() {
                 className="atlas-btn-primary"
                 onClick={() => setRegOpen(true)}
               >
-                Register for Workshop
+                {isFull ? 'Event is Filled · Other Tracks' : `Register · ${feeLabel}`}
                 <ArrowUpRight size={16} />
               </button>
               <Link to="/workshops" className="atlas-btn-secondary">
@@ -94,6 +102,9 @@ export function WorkshopDetailPage() {
           <div>
             <span className="atlas-schematic-tag">Confirmed Schedule</span>
             <p>{workshop.schedule}</p>
+            <p className={isFull ? 'seat-badge--full' : undefined} style={{ marginTop: '0.45rem', fontWeight: 600 }}>
+              {feeLabel} · {seatLabel}
+            </p>
           </div>
           <div>
             <span className="atlas-schematic-tag">Workshop Highlights</span>

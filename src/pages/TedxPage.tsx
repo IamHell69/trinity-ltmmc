@@ -9,6 +9,7 @@ import { TedxXNavigator } from '../components/tedx/TedxXNavigator';
 import '../styles/tedx.css';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function TedxPage() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -38,26 +39,33 @@ export function TedxPage() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-    const lenis = new Lenis({
-      duration: reducedMotion ? 0.01 : 0.45,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: !reducedMotion,
-    });
-    lenisRef.current = lenis;
+    let lenis: Lenis | null = null;
+    let tickerFn: ((time: number) => void) | null = null;
 
-    lenis.on('scroll', ScrollTrigger.update);
+    if (!isCoarsePointer && !reducedMotion) {
+      lenis = new Lenis({
+        duration: 0.45,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      lenisRef.current = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
 
-    const tickerFn = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tickerFn);
-    gsap.ticker.lagSmoothing(0);
+      tickerFn = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(tickerFn);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const onOverlayLock = (e: Event) => {
       const detail = (e as CustomEvent<{ locked?: boolean }>).detail;
-      if (detail?.locked) lenis.stop();
-      else lenis.start();
+      if (lenis) {
+        if (detail?.locked) lenis.stop();
+        else lenis.start();
+      }
     };
     window.addEventListener('trinity:overlay-lock', onOverlayLock);
 
@@ -212,8 +220,8 @@ export function TedxPage() {
     return () => {
       window.removeEventListener('trinity:overlay-lock', onOverlayLock);
       ctx.revert();
-      gsap.ticker.remove(tickerFn);
-      lenis.destroy();
+      if (tickerFn) gsap.ticker.remove(tickerFn);
+      lenis?.destroy();
       lenisRef.current = null;
     };
   }, []);

@@ -4,17 +4,25 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { EVENTS_DATA } from '../data/trinityData';
 import { ArenaTectonics } from '../components/arena/ArenaTectonics';
 import { RegistrationDrawer } from '../components/RegistrationDrawer';
+import { formatInrFromPaise, useAvailability } from '../hooks/useAvailability';
 import { NotFoundPage } from './NotFoundPage';
 import '../styles/arena.css';
 
 export function EventDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { byCode } = useAvailability();
   const idx = EVENTS_DATA.findIndex((e) => e.slug === slug);
   const [regOpen, setRegOpen] = useState(false);
 
   if (idx === -1) return <NotFoundPage />;
 
   const event = EVENTS_DATA[idx];
+  const avail = byCode[event.code];
+  const isFull = Boolean(avail?.is_full);
+  const feeLabel = formatInrFromPaise(avail?.price_paise ?? 15000);
+  const seatLabel = isFull
+    ? `Event is Filled (${avail?.seat_cap ?? 100}/${avail?.seat_cap ?? 100})`
+    : `${avail?.remaining_seats ?? 100} / ${avail?.seat_cap ?? 100} seats available`;
   const prevEvent = EVENTS_DATA[(idx - 1 + EVENTS_DATA.length) % EVENTS_DATA.length];
   const nextEvent = EVENTS_DATA[(idx + 1) % EVENTS_DATA.length];
 
@@ -45,7 +53,7 @@ export function EventDetailPage() {
                 className="arena-btn-primary"
                 onClick={() => setRegOpen(true)}
               >
-                Register for Event
+                {isFull ? 'Event is Filled · Choose Another' : `Register · ${feeLabel}`}
                 <ArrowUpRight size={17} />
               </button>
               <Link to="/events" className="arena-btn-subtle">
@@ -77,6 +85,12 @@ export function EventDetailPage() {
             <div>
               <span className="arena-dossier__spec-lbl">Entry Format</span>
               <span className="arena-dossier__spec-val">{event.teamSize}</span>
+            </div>
+            <div>
+              <span className="arena-dossier__spec-lbl">Registration Fee &amp; Seats</span>
+              <span className={`arena-dossier__spec-val ${isFull ? 'seat-badge--full' : ''}`}>
+                {feeLabel} · {seatLabel}
+              </span>
             </div>
             {event.deadline && (
               <div>

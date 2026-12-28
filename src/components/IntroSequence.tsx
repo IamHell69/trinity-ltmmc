@@ -1,6 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { OrientationPrompt } from './OrientationPrompt';
 
 const GlassShatterCanvas = lazy(() =>
   import('./GlassShatterCanvas').then((m) => ({ default: m.GlassShatterCanvas }))
@@ -36,7 +35,6 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
   const [stage, setStage] = useState<IntroStage>('ecg');
   const [shatterPainted, setShatterPainted] = useState(false);
   const [readyToShatter, setReadyToShatter] = useState(false);
-  const [scrollPct, setScrollPct] = useState(0);
   const [impactPt, setImpactPt] = useState<{ x: number; y: number }>({ x: 0.5, y: 0.5 });
 
   const ecgCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -45,10 +43,14 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
 
   const trackRef = useRef<HTMLDivElement>(null);
   const skullCanvasRef = useRef<HTMLCanvasElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const scrollCueRef = useRef<HTMLDivElement>(null);
 
   const framesRef = useRef<Array<HTMLImageElement | null>>(new Array(TOTAL_ZIP_FRAMES).fill(null));
   const finalImgRef = useRef<HTMLImageElement | null>(null);
   const targetProgressRef = useRef(0);
+  const lastDrawnRef = useRef<{ progress: number; w: number; h: number }>({ progress: -1, w: 0, h: 0 });
+  const readyRef = useRef(false);
 
   useEffect(() => {
     if (stage === 'skull_scroll') {
@@ -321,7 +323,8 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
       const track = trackRef.current;
       if (!track) return;
       const rect = track.getBoundingClientRect();
-      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const vh = window.visualViewport?.height ?? window.innerHeight;
+      const scrollable = Math.max(1, track.offsetHeight - vh);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       targetProgressRef.current = raw;
     };
@@ -330,12 +333,31 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
       if (stage === 'shattering' || stage === 'done') return;
 
       const p = targetProgressRef.current;
-      drawFrameToCanvas(p);
-      setScrollPct(p);
+      const canvas = skullCanvasRef.current;
+      const cw = canvas ? canvas.clientWidth : 0;
+      const ch = canvas ? canvas.clientHeight : 0;
 
-      if (p >= 0.96) {
+      if (
+        Math.abs(p - lastDrawnRef.current.progress) > 0.0008 ||
+        cw !== lastDrawnRef.current.w ||
+        ch !== lastDrawnRef.current.h
+      ) {
+        drawFrameToCanvas(p);
+        lastDrawnRef.current = { progress: p, w: cw, h: ch };
+
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${p})`;
+        }
+        if (scrollCueRef.current) {
+          scrollCueRef.current.style.opacity = String(Math.max(0, 1 - p * 1.4));
+        }
+      }
+
+      if (p >= 0.96 && !readyRef.current) {
+        readyRef.current = true;
         setReadyToShatter(true);
-      } else if (p < 0.92) {
+      } else if (p < 0.92 && readyRef.current) {
+        readyRef.current = false;
         setReadyToShatter(false);
       }
 
@@ -392,7 +414,6 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
 
   return (
     <div className="intro-root">
-      <OrientationPrompt active={stage === 'skull_scroll'} />
       {stage !== 'shattering' && stage !== 'done' && (
         <button
           type="button"
@@ -431,16 +452,17 @@ export function IntroSequence({ onStartShatter, onEnterDashboard }: IntroSequenc
             aria-label={readyToShatter ? 'Tap screen to shatter glass and enter TRINITY' : undefined}
           >
             <div
+              ref={progressBarRef}
               className="skull-progress-bar"
-              style={{ width: '100%', transform: `scaleX(${scrollPct})` }}
+              style={{ width: '100%', transform: 'scaleX(0)' }}
             />
             <canvas ref={skullCanvasRef} className="skull-canvas" />
             <div className="skull-vignette skull-vignette--light" />
 
             {!readyToShatter && (
               <div
+                ref={scrollCueRef}
                 className="skull-scroll-cue"
-                style={{ opacity: Math.max(0, 1 - scrollPct * 1.4) }}
               >
                 <span className="skull-scroll-cue__text">Scroll</span>
                 <span className="skull-scroll-cue__line" />
